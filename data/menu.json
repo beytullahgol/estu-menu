@@ -1,15 +1,53 @@
 {
   "ok": true,
-  "status": "weekend_closed",
-  "date": "29.11.2026",
-  "isoDate": "2026-11-29",
-  "weekday": 7,
-  "isWeekend": true,
-  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
-  "retrySchedule": [],
-  "anaYemekhane": [],
+  "status": "partial",
+  "date": "30.11.2026",
+  "isoDate": "2026-11-30",
+  "weekday": 1,
+  "isWeekend": false,
+  "message": "Menülerin bir kısmı henüz yayımlanmadı veya yerel cache'te hazır değil. İlgili yayın gününde 08:03–16:33 arasında yeniden kontrol edilecektir.",
+  "retrySchedule": [
+    "08:03",
+    "08:33",
+    "09:03",
+    "09:33",
+    "10:03",
+    "10:33",
+    "11:03",
+    "11:33",
+    "12:03",
+    "12:33",
+    "13:03",
+    "13:33",
+    "14:03",
+    "14:33",
+    "15:03",
+    "15:33",
+    "16:03"
+  ],
+  "anaYemekhane": [
+    "YÜKSÜK ÇORBA",
+    "SOSLU ET DÖNER+Garn.",
+    "ZY. BRÜKSEL LAHANA*",
+    "PİRİNÇ PİLAVI",
+    "AYRAN",
+    "*ETSİZ"
+  ],
   "akademikKulup": [],
-  "generatedAt": "2026-11-29T17:03:08+03:00",
-  "sources": {},
-  "errors": []
+  "generatedAt": "2026-11-30T19:45:13+03:00",
+  "sources": {
+    "collectionMode": "auto",
+    "refreshSources": [
+      "club"
+    ],
+    "cacheOnly": false,
+    "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
+    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/KASIM%202026%20MEN%c3%9c(1).pdf",
+    "anaYemekhanePdfUsedCache": true,
+    "anaYemekhanePageUsedCache": true,
+    "anaYemekhanePdfLinkLabel": "Yemek Menüsü (Kasım-2026)"
+  },
+  "errors": [
+    "Akademik Kulüp: Akademik Kulüp için haftalık PDF bağlantısı bulunamadı."
+  ]
 }
