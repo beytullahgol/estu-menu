@@ -1,22 +1,15 @@
 {
-  "ok": false,
-  "status": "not_published",
-  "date": "04.12.2026",
-  "isoDate": "2026-12-04",
-  "weekday": 5,
-  "isWeekend": false,
-  "message": "Bugünün yemek listesi ESTÜ sitesinde henüz yayımlanmadı veya yerel cache'te hazır değil. Yayın günlerinde 08:03–16:03 arasında yeniden kontrol edilecektir.",
+  "ok": true,
+  "status": "weekend_closed",
+  "date": "05.12.2026",
+  "isoDate": "2026-12-05",
+  "weekday": 6,
+  "isWeekend": true,
+  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
   "retrySchedule": [],
   "anaYemekhane": [],
   "akademikKulup": [],
-  "generatedAt": "2026-12-04T08:49:47+03:00",
-  "sources": {
-    "collectionMode": "auto",
-    "refreshSources": [],
-    "cacheOnly": true
-  },
-  "errors": [
-    "Ana yemekhane: Ana yemekhane PDF'sinde hedef tarih için yemek bulunamadı.",
-    "Akademik Kulüp: Akademik Kulüp PDF'sinde hedef tarih için yemek bulunamadı."
-  ]
+  "generatedAt": "2026-12-05T17:08:50+03:00",
+  "sources": {},
+  "errors": []
 }
