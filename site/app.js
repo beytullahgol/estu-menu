@@ -9,7 +9,6 @@
   const state = {
     calendar: null,
     selectedIso: getIstanbulTodayIso(),
-    showPrices: localStorage.getItem("estu_show_prices") !== "0",
     deferredPrompt: null
   };
 
@@ -221,7 +220,7 @@
       });
 
       renderDishList(clubList, clubItems, {
-        showPrices: state.showPrices,
+        showPrices: true,
         prices: clubPrices,
         emptyMessage: weekLoaded
           ? "Bu gün için Akademik Kulüp menüsü bulunmuyor (tatil/kapalı gün olabilir)."
@@ -231,19 +230,16 @@
 
     const mainSrc = cal.sources?.anaYemekhane;
     const clubSrc = cal.sources?.akademikKulup;
-    const mainMeta = document.getElementById("mainMeta");
-    const clubMeta = document.getElementById("clubMeta");
     const mainLink = document.getElementById("mainSourceLink");
     const clubLink = document.getElementById("clubSourceLink");
 
-    if (mainMeta && mainSrc?.pdfLabel) mainMeta.textContent = mainSrc.pdfLabel;
-    if (mainLink && mainSrc?.pdfUrl) mainLink.href = mainSrc.pdfUrl;
-    if (clubMeta && clubSrc?.weekLabel) clubMeta.textContent = `${clubSrc.weekLabel} · 12.00–14.00`;
-    if (clubLink && clubSrc?.pageUrl) clubLink.href = clubSrc.pageUrl;
-
-    const updatedFooter = document.getElementById("updatedFooter");
-    if (updatedFooter && cal.updatedAt) {
-      updatedFooter.textContent = `Son güncelleme: ${cal.updatedAt.replace("T", " ").slice(0, 16)} (TR)`;
+    if (mainLink) {
+      if (mainSrc?.pdfLabel) mainLink.textContent = `${mainSrc.pdfLabel} ↗`;
+      if (mainSrc?.pdfUrl) mainLink.href = mainSrc.pdfUrl;
+    }
+    if (clubLink) {
+      if (clubSrc?.weekLabel) clubLink.textContent = `${clubSrc.weekLabel} ↗`;
+      if (clubSrc?.pageUrl) clubLink.href = clubSrc.pageUrl;
     }
   }
 
@@ -331,16 +327,6 @@
     }
 
     setupInstallPrompts();
-
-    const priceToggle = document.getElementById("showPricesToggle");
-    if (priceToggle) {
-      priceToggle.checked = state.showPrices;
-      priceToggle.addEventListener("change", () => {
-        state.showPrices = priceToggle.checked;
-        localStorage.setItem("estu_show_prices", state.showPrices ? "1" : "0");
-        render();
-      });
-    }
 
     document.getElementById("prevDayBtn")?.addEventListener("click", () => {
       state.selectedIso = shiftIso(state.selectedIso, -1);
