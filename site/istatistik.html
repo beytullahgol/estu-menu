@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#911D0E">
+  <title>İstatistikler — ESTÜ Menü</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <style>
+    .login-wrap {
+      max-width: 400px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .login-wrap h1 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+    .login-wrap p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+    .field:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .login-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .err-msg {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dash-toolbar h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      letter-spacing: -0.02em;
+    }
+    .dash-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .dash-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .select-month {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-note {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .panel-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 24 saatlik dikey çubuk grafik */
+    .hour-chart {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 150px;
+      padding-top: 16px;
+    }
+    .hour-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+    .hour-bar-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hour-bar {
+      width: 100%;
+      min-height: 3px;
+      border-radius: 5px 5px 2px 2px;
+      background: var(--border);
+      transition: height 0.3s ease, background-color 0.2s ease;
+    }
+    .hour-bar.has-val {
+      background: color-mix(in srgb, var(--accent) 68%, transparent);
+    }
+    .hour-bar.is-peak {
+      background: var(--accent);
+    }
+    .hour-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 580px) {
+      .hour-lbl:nth-child(odd) {
+        opacity: 0;
+      }
+      .hour-col:nth-child(even) .hour-lbl {
+        visibility: hidden;
+      }
+    }
+
+    /* Günlük trend */
+    .daily-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 118px;
+      overflow-x: auto;
+      padding-top: 14px;
+    }
+    .daily-col {
+      flex: 1 0 22px;
+      max-width: 44px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+    }
+    .daily-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+    .daily-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .daily-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Yatay dağılım listeleri */
+    .bar-list {
+      display: grid;
+      gap: 10px;
+    }
+    .bar-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .bar-item-name {
+      font-weight: 600;
+    }
+    .bar-item-stat {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="32" height="32">
+        <span>
+          ESTÜ Menü
+          <span class="brand-sub">Özel İstatistik Paneli</span>
+        </span>
+      </a>
+      <nav class="top-actions">
+        <a class="btn" href="./">← Menü</a>
+        <button id="logoutBtn" class="btn btn-ghost" type="button" hidden>Çıkış</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Giriş Ekranı -->
+    <section id="loginView" class="login-wrap" hidden>
+      <h1>🔒 Yönetici İstatistikleri</h1>
+      <p>Bu cihazda parolayı bir kez girip hatırlattığında sonraki açılışlarda doğrudan tek tıkla açılır.</p>
+      <form id="loginForm">
+        <input id="keyInput" class="field" type="password" placeholder="Parola" autocomplete="current-password" required>
+        <div class="login-row">
+          <label class="toggle-label">
+            <input id="rememberCheck" type="checkbox" checked>
+            Bu cihazda hatırla
+          </label>
+        </div>
+        <button id="loginSubmit" class="btn btn-primary" type="submit" style="width:100%;">Giriş Yap</button>
+        <div id="loginError" class="err-msg" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- İstatistik Paneli -->
+    <section id="dashView" hidden>
+      <div class="dash-toolbar">
+        <div>
+          <h1>Kullanım İstatistikleri</h1>
+          <p id="updatedAtLabel" class="dash-sub">Yükleniyor…</p>
+        </div>
+        <div class="dash-controls">
+          <select id="monthSelect" class="select-month" aria-label="Dönem seç"></select>
+          <button id="refreshBtn" class="btn btn-primary" type="button">↻ Yenile</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">👤 Aktif Kullanıcı</div>
+          <div id="kpiUsers" class="kpi-value">—</div>
+          <div id="kpiUsersNote" class="kpi-note">Tekil anonim cihaz</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">📊 Toplam İstek</div>
+          <div id="kpiHits" class="kpi-value">—</div>
+          <div class="kpi-note">Seçili dönem</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">⏰ En Yoğun Saat</div>
+          <div id="kpiPeak" class="kpi-value">—</div>
+          <div id="kpiPeakNote" class="kpi-note">Türkiye saati</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🔋 Ortalama Pil</div>
+          <div id="kpiBattery" class="kpi-value">—</div>
+          <div id="kpiBatteryNote" class="kpi-note">Android / Chromium</div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>⏰ Saatlik Kullanım Yoğunluğu (TR)</h2>
+          <span id="hourSummary" class="panel-meta">00:00 – 23:59</span>
+        </div>
+        <div id="hourChart" class="hour-chart" role="img" aria-label="24 saatlik kullanım grafiği"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>📱 Platform &amp; Kanal Dağılımı</h2>
+          <span class="panel-meta">Aktif kullanıcı · Toplam istek</span>
+        </div>
+        <div id="channelList" class="bar-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>📅 Günlük Kullanım</h2>
+          <span id="dailyMeta" class="panel-meta">Gün bazlı istek</span>
+        </div>
+        <div id="dailyChart" class="daily-chart"></div>
+      </section>
+
+      <div class="detail-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>💻 İşletim Sistemi</h2>
+          </div>
+          <div id="dimOs" class="bar-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🌐 Tarayıcı / İstemci</h2>
+          </div>
+          <div id="dimBrowser" class="bar-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>📍 Şehir / Ülke</h2>
+          </div>
+          <div id="dimCity" class="bar-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🎨 Tema &amp; Dil</h2>
+          </div>
+          <div id="dimTheme" class="bar-list"></div>
+          <div id="dimLang" class="bar-list" style="margin-top:14px;"></div>
+        </section>
+
+        <section class="panel" style="grid-column: 1 / -1;">
+          <div class="panel-head">
+            <h2>🔋 Pil &amp; Şarj Durumu</h2>
+            <span class="panel-meta">Android Chrome / Chromium</span>
+          </div>
+          <div class="detail-grid">
+            <div id="dimCharging" class="bar-list"></div>
+            <div id="dimBattery" class="bar-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const STATS_API = "https://estu-menu.beytullahgol.workers.dev/stats";
+      const STORAGE_KEY = "estu_stats_key";
+      const TR_MONTHS = [
+        "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+      ];
+      const CHANNEL_LABELS = {
+        ios_shortcut: "⚡ iPhone Kestirmesi (/text)",
+        ios_shortcut_json: "⚡ iPhone Kestirmesi (JSON)",
+        ios_pwa: "🍎 iPhone Uygulama (PWA)",
+        ios_web: "🍎 iPhone Safari (Web)",
+        android_pwa: "🤖 Android Uygulama (PWA)",
+        android_web: "🤖 Android Chrome (Web)",
+        android_shortcut: "🤖 Android Kestirme",
+        desktop_web: "💻 Masaüstü Web",
+        apple_calendar: "📅 Apple Takvim (.ics)",
+        google_calendar: "📅 Google Takvim (.ics)",
+        calendar_ics: "📅 Takvim (.ics)",
+        shortcut_text: "📝 Düz Metin (/text)",
+        api_json: "🔗 JSON API",
+      };
+      const THEME_LABELS = { dark: "🌙 Karanlık Tema", light: "☀️ Aydınlık Tema" };
+      const CHG_LABELS = { "şarjda": "⚡ Şarjda", pil: "🔋 Pilde" };
+
+      const loginView = document.getElementById("loginView");
+      const dashView = document.getElementById("dashView");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginForm = document.getElementById("loginForm");
+      const keyInput = document.getElementById("keyInput");
+      const rememberCheck = document.getElementById("rememberCheck");
+      const loginError = document.getElementById("loginError");
+      const monthSelect = document.getElementById("monthSelect");
+      const refreshBtn = document.getElementById("refreshBtn");
+
+      let activeKey = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || "";
+      let selectedYm = "";
+
+      function formatMonthLabel(ym) {
+        if (ym === "all") return "Tüm Zamanlar";
+        const [y, m] = ym.split("-").map(Number);
+        return `${TR_MONTHS[(m || 1) - 1]} ${y}`;
+      }
+
+      function showLogin(errText = "") {
+        loginView.hidden = false;
+        dashView.hidden = true;
+        logoutBtn.hidden = true;
+        loginError.textContent = errText;
+        keyInput.focus();
+      }
+
+      function showDash() {
+        loginView.hidden = true;
+        dashView.hidden = false;
+        logoutBtn.hidden = false;
+      }
+
+      function renderBars(containerId, items, options = {}) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = "";
+        if (!items || !items.length) {
+          el.innerHTML = `<p class="empty-msg">${options.empty || "Henüz veri yok."}</p>`;
+          return;
+        }
+        const total = items.reduce((acc, it) => acc + (Number(it.hits) || 0), 0) || 1;
+        const max = Math.max(...items.map((it) => Number(it.hits) || 0), 1);
+
+        for (const it of items.slice(0, options.limit || 12)) {
+          const hits = Number(it.hits) || 0;
+          const pct = Math.round((hits / total) * 100);
+          const width = Math.max(4, Math.round((hits / max) * 100));
+          const label = options.mapLabel ? options.mapLabel(it.val) : it.val;
+          const row = document.createElement("div");
+          row.innerHTML = `
+            <div class="bar-item-top">
+              <span class="bar-item-name"></span>
+              <span class="bar-item-stat">${hits} (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
+          `;
+          row.querySelector(".bar-item-name").textContent = label;
+          el.appendChild(row);
+        }
+      }
+
+      function renderChannels(channels) {
+        const el = document.getElementById("channelList");
+        el.innerHTML = "";
+        if (!channels || !channels.length) {
+          el.innerHTML = `<p class="empty-msg">Bu dönem için henüz kullanım kaydı yok.</p>`;
+          return;
+        }
+        const maxUsers = Math.max(...channels.map((c) => Number(c.active_users) || 0), 1);
+        for (const c of channels) {
+          const users = Number(c.active_users) || 0;
+          const hits = Number(c.total_hits) || 0;
+          const width = Math.max(5, Math.round((users / maxUsers) * 100));
+          const name = CHANNEL_LABELS[c.channel] || c.channel;
+          const row = document.createElement("div");
+          row.innerHTML = `
+            <div class="bar-item-top">
+              <span class="bar-item-name"></span>
+              <span class="bar-item-stat"><b>${users}</b> kullanıcı · ${hits} istek</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
+          `;
+          row.querySelector(".bar-item-name").textContent = name;
+          el.appendChild(row);
+        }
+      }
+
+      function renderHourly(hourly, peakHour) {
+        const el = document.getElementById("hourChart");
+        el.innerHTML = "";
+        const maxHits = Math.max(...hourly.map((h) => h.hits), 1);
+        for (const slot of hourly) {
+          const pct = slot.hits > 0 ? Math.max(8, Math.round((slot.hits / maxHits) * 100)) : 0;
+          const hh = String(slot.hour).padStart(2, "0");
+          const col = document.createElement("div");
+          col.className = "hour-col";
+          col.title = `${hh}:00 – ${hh}:59 TR: ${slot.hits} istek`;
+          const barCls =
+            slot.hits === 0 ? "hour-bar" : slot.hour === peakHour ? "hour-bar is-peak" : "hour-bar has-val";
+          col.innerHTML = `
+            <div class="hour-bar-wrap">
+              <div class="${barCls}" style="height:${pct}%"></div>
+            </div>
+            <span class="hour-lbl">${hh}</span>
+          `;
+          el.appendChild(col);
+        }
+      }
+
+      function renderDaily(daily) {
+        const el = document.getElementById("dailyChart");
+        el.innerHTML = "";
+        if (!daily || !daily.length) {
+          el.innerHTML = `<p class="empty-msg">Henüz günlük veri yok.</p>`;
+          return;
+        }
+        const maxHits = Math.max(...daily.map((d) => d.hits), 1);
+        for (const d of daily) {
+          const pct = Math.max(10, Math.round((d.hits / maxHits) * 100));
+          const shortDate = `${d.day.slice(8, 10)}.${d.day.slice(5, 7)}`;
+          const col = document.createElement("div");
+          col.className = "daily-col";
+          col.title = `${d.day}: ${d.hits} istek`;
+          col.innerHTML = `
+            <span class="daily-val">${d.hits}</span>
+            <div class="daily-bar" style="height:${pct}%"></div>
+            <span class="daily-lbl">${shortDate}</span>
+          `;
+          el.appendChild(col);
+        }
+      }
+
+      function renderDashboard(data) {
+        showDash();
+        document.getElementById("updatedAtLabel").textContent =
+          `Son güncelleme: ${data.generatedAt.replace("T", " ").slice(0, 16)} (TR)`;
+
+        // Ay seçici
+        monthSelect.innerHTML = "";
+        for (const m of data.availableMonths || []) {
+          const opt = document.createElement("option");
+          opt.value = m;
+          opt.textContent = formatMonthLabel(m);
+          if (m === data.ym) opt.selected = true;
+          monthSelect.appendChild(opt);
+        }
+        const allOpt = document.createElement("option");
+        allOpt.value = "all";
+        allOpt.textContent = "Tüm Zamanlar";
+        if (data.ym === "all") allOpt.selected = true;
+        monthSelect.appendChild(allOpt);
+
+        // KPI kartları
+        const s = data.summary || {};
+        document.getElementById("kpiUsers").textContent = String(s.activeUsers ?? 0);
+        document.getElementById("kpiUsersNote").textContent =
+          data.ym === "all" ? "Aylık tekil toplam" : `${formatMonthLabel(data.ym)} tekil`;
+        document.getElementById("kpiHits").textContent = String(s.totalHits ?? 0);
+
+        if (s.peakHour !== null && s.peakHour !== undefined) {
+          const hh = String(s.peakHour).padStart(2, "0");
+          document.getElementById("kpiPeak").textContent = `${hh}:00`;
+          document.getElementById("kpiPeakNote").textContent = `${s.peakHourHits} istek (TR)`;
+        } else {
+          document.getElementById("kpiPeak").textContent = "—";
+          document.getElementById("kpiPeakNote").textContent = "Veri bekleniyor";
+        }
+
+        if (s.avgBattery !== null && s.avgBattery !== undefined) {
+          document.getElementById("kpiBattery").textContent = `%${s.avgBattery}`;
+          document.getElementById("kpiBatteryNote").textContent =
+            s.chargingPct !== null ? `Şarjda: %${s.chargingPct} (${s.batterySamples} ölçüm)` : `${s.batterySamples} ölçüm`;
+        } else {
+          document.getElementById("kpiBattery").textContent = "—";
+          document.getElementById("kpiBatteryNote").textContent = "Android / Chromium bekleniyor";
+        }
+
+        renderHourly(data.hourly || [], s.peakHour);
+        renderChannels(data.channels || []);
+        renderDaily(data.daily || []);
+
+        const d = data.dimensions || {};
+        renderBars("dimOs", d.os);
+        renderBars("dimBrowser", d.browser);
+        renderBars("dimCity", d.city);
+        renderBars("dimTheme", d.theme, { mapLabel: (v) => THEME_LABELS[v] || v });
+        renderBars("dimLang", d.lang, {
+          mapLabel: (v) => `🗣️ Dil: ${v.toUpperCase()}`,
+          empty: "Dil verisi yok.",
+        });
+        renderBars("dimCharging", d.charging, {
+          mapLabel: (v) => CHG_LABELS[v] || v,
+          empty: "Şarj verisi bekleniyor.",
+        });
+        renderBars("dimBattery", d.battery, {
+          limit: 10,
+          empty: "Pil yüzdesi verisi bekleniyor.",
+        });
+      }
+
+      async function loadStats(key, ym = "") {
+        refreshBtn.disabled = true;
+        try {
+          const url = ym ? `${STATS_API}?ym=${encodeURIComponent(ym)}` : STATS_API;
+          const res = await fetch(url, {
+            headers: { "X-Stats-Key": key },
+            cache: "no-store",
+          });
+          if (res.status === 401) {
+            localStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(STORAGE_KEY);
+            activeKey = "";
+            showLogin("Parola hatalı, lütfen tekrar dene.");
+            return false;
+          }
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          selectedYm = data.ym;
+          renderDashboard(data);
+          return true;
+        } catch (err) {
+          if (dashView.hidden) {
+            showLogin("Bağlantı hatası: istatistik sunucusuna ulaşılamadı.");
+          } else {
+            document.getElementById("updatedAtLabel").textContent = `Yenileme hatası: ${err.message}`;
+          }
+          return false;
+        } finally {
+          refreshBtn.disabled = false;
+        }
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const entered = keyInput.value.trim();
+        if (!entered) return;
+        loginError.textContent = "Kontrol ediliyor…";
+        const ok = await loadStats(entered);
+        if (ok) {
+          activeKey = entered;
+          if (rememberCheck.checked) {
+            localStorage.setItem(STORAGE_KEY, entered);
+          } else {
+            sessionStorage.setItem(STORAGE_KEY, entered);
+          }
+          keyInput.value = "";
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
+        activeKey = "";
+        showLogin("");
+      });
+
+      monthSelect.addEventListener("change", () => {
+        if (activeKey) loadStats(activeKey, monthSelect.value);
+      });
+
+      refreshBtn.addEventListener("click", () => {
+        if (activeKey) loadStats(activeKey, monthSelect.value || selectedYm);
+      });
+
+      if (activeKey) {
+        loadStats(activeKey);
+      } else {
+        showLogin("");
+      }
+    })();
+  </script>
+</body>
+</html>

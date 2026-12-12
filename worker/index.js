@@ -402,12 +402,217 @@ function buildDailyPayload(cal, isoDate, generatedAt) {
   };
 }
 
+async function constantTimeEqual(a, b) {
+  if (!a || !b) return false;
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  const ba = new Uint8Array(ha);
+  const bb = new Uint8Array(hb);
+  let diff = 0;
+  for (let i = 0; i < ba.length; i++) {
+    diff |= ba[i] ^ bb[i];
+  }
+  return diff === 0;
+}
+
+async function handleStatsRequest(request, env, url, now, cors) {
+  const jsonHeaders = {
+    ...cors,
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+  };
+
+  const expected = env && env.STATS_KEY ? String(env.STATS_KEY) : "";
+  const provided = request.headers.get("X-Stats-Key") || "";
+  if (!expected || !(await constantTimeEqual(provided, expected))) {
+    return new Response(JSON.stringify({ ok: false, error: "Yetkisiz erişim" }), {
+      status: 401,
+      headers: jsonHeaders,
+    });
+  }
+
+  if (!env || !env.DB) {
+    return new Response(JSON.stringify({ ok: false, error: "D1 bağlı değil" }), {
+      status: 500,
+      headers: jsonHeaders,
+    });
+  }
+
+  const rawYm = (url.searchParams.get("ym") || now.ym).trim().toLowerCase();
+  const isAll = rawYm === "all";
+  const selectedYm = isAll || /^\d{4}-\d{2}$/.test(rawYm) ? rawYm : now.ym;
+
+  const db = env.DB;
+  const queries = isAll
+    ? [
+        db.prepare("SELECT DISTINCT ym FROM monthly_users ORDER BY ym DESC"),
+        db.prepare(
+          `SELECT channel, COUNT(DISTINCT ym || ':' || anon_id) AS active_users,
+                  SUM(hits) AS total_hits, MAX(last_seen) AS last_seen
+           FROM monthly_users GROUP BY channel ORDER BY active_users DESC, total_hits DESC`
+        ),
+        db.prepare(
+          `SELECT COUNT(DISTINCT ym || ':' || anon_id) AS distinct_users,
+                  COALESCE(SUM(hits), 0) AS total_hits
+           FROM monthly_users`
+        ),
+        db.prepare(
+          `SELECT hour_tr, channel, SUM(hits) AS hits
+           FROM hourly_hits GROUP BY hour_tr, channel ORDER BY hour_tr ASC`
+        ),
+        db.prepare(
+          `SELECT day, channel, hits FROM daily_hits
+           WHERE day >= date('now', '-30 days') ORDER BY day ASC`
+        ),
+        db.prepare(
+          `SELECT dim, val, SUM(hits) AS hits
+           FROM monthly_dimensions GROUP BY dim, val ORDER BY dim ASC, hits DESC`
+        ),
+      ]
+    : [
+        db.prepare("SELECT DISTINCT ym FROM monthly_users ORDER BY ym DESC"),
+        db
+          .prepare(
+            `SELECT channel, COUNT(*) AS active_users,
+                    SUM(hits) AS total_hits, MAX(last_seen) AS last_seen
+             FROM monthly_users WHERE ym = ?1
+             GROUP BY channel ORDER BY active_users DESC, total_hits DESC`
+          )
+          .bind(selectedYm),
+        db
+          .prepare(
+            `SELECT COUNT(DISTINCT anon_id) AS distinct_users,
+                    COALESCE(SUM(hits), 0) AS total_hits
+             FROM monthly_users WHERE ym = ?1`
+          )
+          .bind(selectedYm),
+        db
+          .prepare(
+            `SELECT hour_tr, channel, hits FROM hourly_hits
+             WHERE ym = ?1 ORDER BY hour_tr ASC`
+          )
+          .bind(selectedYm),
+        db
+          .prepare(
+            `SELECT day, channel, hits FROM daily_hits
+             WHERE day LIKE ?1 ORDER BY day ASC`
+          )
+          .bind(`${selectedYm}-%`),
+        db
+          .prepare(
+            `SELECT dim, val, hits FROM monthly_dimensions
+             WHERE ym = ?1 ORDER BY dim ASC, hits DESC`
+          )
+          .bind(selectedYm),
+      ];
+
+  const [monthsRes, channelsRes, totalsRes, hourlyRes, dailyRes, dimsRes] = await db.batch(queries);
+
+  const monthSet = new Set((monthsRes.results || []).map((r) => r.ym));
+  monthSet.add(now.ym);
+  const availableMonths = Array.from(monthSet).sort().reverse();
+
+  const channels = channelsRes.results || [];
+  const totalsRow = (totalsRes.results && totalsRes.results[0]) || { distinct_users: 0, total_hits: 0 };
+
+  const hourly = Array.from({ length: 24 }, (_, hour) => ({ hour, hits: 0, byChannel: {} }));
+  for (const row of hourlyRes.results || []) {
+    const h = Number(row.hour_tr);
+    if (h >= 0 && h < 24) {
+      const hits = Number(row.hits) || 0;
+      hourly[h].hits += hits;
+      hourly[h].byChannel[row.channel] = (hourly[h].byChannel[row.channel] || 0) + hits;
+    }
+  }
+
+  let peakHour = null;
+  let peakHourHits = 0;
+  for (const slot of hourly) {
+    if (slot.hits > peakHourHits) {
+      peakHourHits = slot.hits;
+      peakHour = slot.hour;
+    }
+  }
+
+  const dailyMap = new Map();
+  for (const row of dailyRes.results || []) {
+    if (!dailyMap.has(row.day)) {
+      dailyMap.set(row.day, { day: row.day, hits: 0, byChannel: {} });
+    }
+    const item = dailyMap.get(row.day);
+    const hits = Number(row.hits) || 0;
+    item.hits += hits;
+    item.byChannel[row.channel] = (item.byChannel[row.channel] || 0) + hits;
+  }
+  const daily = Array.from(dailyMap.values());
+
+  const dimensions = {
+    os: [],
+    browser: [],
+    city: [],
+    theme: [],
+    lang: [],
+    battery: [],
+    charging: [],
+  };
+  let batWeightedSum = 0;
+  let batSamples = 0;
+  let chgYes = 0;
+  let chgTotal = 0;
+
+  for (const row of dimsRes.results || []) {
+    const hits = Number(row.hits) || 0;
+    if (dimensions[row.dim]) {
+      dimensions[row.dim].push({ val: row.val, hits });
+    }
+    if (row.dim === "battery") {
+      const m = /^(\d+)%$/.exec(row.val);
+      if (m) {
+        batWeightedSum += Number(m[1]) * hits;
+        batSamples += hits;
+      }
+    }
+    if (row.dim === "charging") {
+      chgTotal += hits;
+      if (row.val === "şarjda") chgYes += hits;
+    }
+  }
+
+  return new Response(
+    JSON.stringify({
+      ok: true,
+      ym: selectedYm,
+      currentYm: now.ym,
+      availableMonths,
+      generatedAt: now.generatedAt,
+      summary: {
+        activeUsers: Number(totalsRow.distinct_users) || 0,
+        totalHits: Number(totalsRow.total_hits) || 0,
+        peakHour,
+        peakHourHits,
+        avgBattery: batSamples > 0 ? Math.round(batWeightedSum / batSamples) : null,
+        batterySamples: batSamples,
+        chargingPct: chgTotal > 0 ? Math.round((chgYes / chgTotal) * 100) : null,
+      },
+      channels,
+      hourly,
+      daily,
+      dimensions,
+    }),
+    { headers: jsonHeaders }
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cors = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+      "Access-Control-Allow-Headers": "X-Stats-Key",
     };
 
     if (request.method === "OPTIONS") {
@@ -415,6 +620,12 @@ export default {
     }
 
     const now = getIstanbulNow();
+
+    // Özel istatistik ucu: kendini istatistiklere saymaz ve STATS_KEY gerektirir.
+    if (url.pathname === "/stats" || url.pathname === "/stats/") {
+      return handleStatsRequest(request, env, url, now, cors);
+    }
+
     if (env && env.DB && ctx) {
       ctx.waitUntil(recordUsage(env.DB, request, url, now));
     }
