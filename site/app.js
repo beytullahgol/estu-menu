@@ -310,6 +310,22 @@
     }
   }
 
+  async function getCoarseBattery() {
+    try {
+      if (typeof navigator.getBattery !== "function") return null;
+      const b = await Promise.race([
+        navigator.getBattery(),
+        new Promise((resolve) => setTimeout(() => resolve(null), 150)),
+      ]);
+      if (!b || typeof b.level !== "number") return null;
+      const pct = Math.round(b.level * 100);
+      const bucket = pct <= 20 ? "0-20%" : pct <= 50 ? "21-50%" : pct <= 80 ? "51-80%" : "81-100%";
+      return { bat: bucket, chg: b.charging ? "şarjda" : "pil" };
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function init() {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -340,9 +356,21 @@
       render();
     });
 
-    const channel = detectPwaChannel();
+    const params = new URLSearchParams({
+      src: detectPwaChannel(),
+      theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+    });
     const uid = getAnonUid();
-    const workerCalUrl = `https://estu-menu.beytullahgol.workers.dev/calendar.json?src=${encodeURIComponent(channel)}${uid ? `&uid=${encodeURIComponent(uid)}` : ""}`;
+    if (uid) params.set("uid", uid);
+    const lang = (navigator.language || "").slice(0, 2).toLowerCase();
+    if (/^[a-z]{2}$/.test(lang)) params.set("lang", lang);
+    const battery = await getCoarseBattery();
+    if (battery) {
+      params.set("bat", battery.bat);
+      params.set("chg", battery.chg);
+    }
+
+    const workerCalUrl = `https://estu-menu.beytullahgol.workers.dev/calendar.json?${params.toString()}`;
 
     const cal = await loadJsonWithFallback([workerCalUrl, "./data/calendar.json", "../data/calendar.json"]);
     if (cal) {

@@ -189,6 +189,54 @@ function detectChannel(url, ua) {
   return "api_json";
 }
 
+const VALID_THEMES = new Set(["dark", "light"]);
+const VALID_BATTERIES = new Set(["0-20%", "21-50%", "51-80%", "81-100%"]);
+const VALID_CHARGING = new Set(["şarjda", "pil"]);
+
+function parseOS(ua) {
+  let m;
+  if ((m = /(?:iPhone OS|CPU OS)\s+(\d+)/i.exec(ua))) return `iOS ${m[1]}`;
+  if ((m = /\biOS\/(\d+)/i.exec(ua))) return `iOS ${m[1]}`;
+  if ((m = /Android\s+(\d+)/i.exec(ua))) return `Android ${m[1]}`;
+  if (/Windows NT 10\.0/i.test(ua)) return "Windows 10/11";
+  if ((m = /Windows NT\s+(\d+\.\d+)/i.exec(ua))) return `Windows ${m[1]}`;
+  if ((m = /Mac OS X\s+(\d+)/i.exec(ua))) return `macOS ${m[1]}`;
+  if (/CFNetwork|Darwin/i.test(ua)) return "iOS / Apple";
+  if (/CrOS/i.test(ua)) return "ChromeOS";
+  if (/Linux/i.test(ua)) return "Linux";
+  return "Diğer";
+}
+
+function parseBrowser(ua, channel) {
+  if (channel === "ios_shortcut" || channel === "ios_shortcut_json") return "iOS Kestirmeler";
+  if (channel === "apple_calendar") return "Apple Takvim";
+  if (channel === "google_calendar") return "Google Takvim";
+  let m;
+  if ((m = /Edg(?:A|iOS)?\/(\d+)/i.exec(ua))) return `Edge ${m[1]}`;
+  if ((m = /OPR\/(\d+)/i.exec(ua))) return `Opera ${m[1]}`;
+  if ((m = /SamsungBrowser\/(\d+)/i.exec(ua))) return `Samsung Internet ${m[1]}`;
+  if ((m = /(?:Firefox|FxiOS)\/(\d+)/i.exec(ua))) return `Firefox ${m[1]}`;
+  if ((m = /(?:Chrome|CriOS)\/(\d+)/i.exec(ua))) return `Chrome ${m[1]}`;
+  if ((m = /Version\/(\d+).*Safari/i.exec(ua))) return `Safari ${m[1]}`;
+  if (/Safari/i.test(ua)) return "Safari";
+  return "Diğer";
+}
+
+function extractCity(request) {
+  const cf = request.cf || {};
+  if (cf.city && cf.country) return `${cf.city}, ${cf.country}`;
+  if (cf.country) return String(cf.country);
+  return null;
+}
+
+function extractLang(request, url) {
+  const param = (url.searchParams.get("lang") || "").trim().toLowerCase();
+  if (/^[a-z]{2}$/.test(param)) return param;
+  const header = request.headers.get("Accept-Language") || "";
+  const m = /^([a-z]{2})\b/i.exec(header.trim());
+  return m ? m[1].toLowerCase() : null;
+}
+
 async function computeAnonId(rawSeed) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawSeed));
   const bytes = new Uint8Array(buf);
@@ -217,6 +265,31 @@ async function recordUsage(db, request, url, now) {
     : `net:${ip}:${ua.slice(0, 80)}:${now.ym}`;
   const anonId = await computeAnonId(seed);
 
+  // Kişiyle eşleşmeyen toplu boyut sayaçları (monthly_dimensions)
+  const dims = [
+    ["os", parseOS(ua)],
+    ["browser", parseBrowser(ua, channel)],
+  ];
+  const city = extractCity(request);
+  if (city) dims.push(["city", city]);
+  const lang = extractLang(request, url);
+  if (lang) dims.push(["lang", lang]);
+
+  const theme = (url.searchParams.get("theme") || "").trim().toLowerCase();
+  if (VALID_THEMES.has(theme)) dims.push(["theme", theme]);
+
+  const bat = (url.searchParams.get("bat") || "").trim();
+  if (VALID_BATTERIES.has(bat)) dims.push(["battery", bat]);
+
+  const chg = (url.searchParams.get("chg") || "").trim().toLowerCase();
+  if (VALID_CHARGING.has(chg)) dims.push(["charging", chg]);
+
+  const dimStmt = db.prepare(
+    `INSERT INTO monthly_dimensions (ym, dim, val, hits)
+     VALUES (?1, ?2, ?3, 1)
+     ON CONFLICT(ym, dim, val) DO UPDATE SET hits = hits + 1`
+  );
+
   try {
     await db.batch([
       db
@@ -242,6 +315,7 @@ async function recordUsage(db, request, url, now) {
            ON CONFLICT(day, channel) DO UPDATE SET hits = hits + 1`
         )
         .bind(now.isoDate, channel),
+      ...dims.map(([dim, val]) => dimStmt.bind(now.ym, dim, val)),
     ]);
   } catch (_) {
     // İstatistik yazımı hiçbir zaman kullanıcı yanıtını etkilemez.
