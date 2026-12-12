@@ -190,7 +190,7 @@ function detectChannel(url, ua) {
 }
 
 const VALID_THEMES = new Set(["dark", "light"]);
-const VALID_BATTERIES = new Set(["0-20%", "21-50%", "51-80%", "81-100%"]);
+const BATTERY_PCT_RE = /^(?:100|[1-9]?\d)%$/;
 const VALID_CHARGING = new Set(["şarjda", "pil"]);
 
 function parseOS(ua) {
@@ -279,7 +279,7 @@ async function recordUsage(db, request, url, now) {
   if (VALID_THEMES.has(theme)) dims.push(["theme", theme]);
 
   const bat = (url.searchParams.get("bat") || "").trim();
-  if (VALID_BATTERIES.has(bat)) dims.push(["battery", bat]);
+  if (BATTERY_PCT_RE.test(bat)) dims.push(["battery", bat]);
 
   const chg = (url.searchParams.get("chg") || "").trim().toLowerCase();
   if (VALID_CHARGING.has(chg)) dims.push(["charging", chg]);

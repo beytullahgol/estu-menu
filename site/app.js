@@ -319,8 +319,7 @@
       ]);
       if (!b || typeof b.level !== "number") return null;
       const pct = Math.round(b.level * 100);
-      const bucket = pct <= 20 ? "0-20%" : pct <= 50 ? "21-50%" : pct <= 80 ? "51-80%" : "81-100%";
-      return { bat: bucket, chg: b.charging ? "şarjda" : "pil" };
+      return { bat: `${pct}%`, chg: b.charging ? "şarjda" : "pil" };
     } catch (_) {
       return null;
     }
