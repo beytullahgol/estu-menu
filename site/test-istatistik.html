@@ -651,7 +651,7 @@
           <rect x="0" y="0" width="${avgX}" height="${H}" fill="currentColor" opacity="0.035"/>
           <path d="${areaD}" fill="url(#batGrad1)"/>
           <path d="${lineD}" fill="none" stroke="url(#batStroke1)" stroke-width="2.2"/>
-          <line x1="${avgX}" y1="6" x2="${avgX}" y2="${baseY + 4}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="${avgX}" y1="19" x2="${avgX}" y2="${baseY + 4}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
           <text x="${Math.min(545, Math.max(36, Number(avgX)))}" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Ort. %${st.avg}</text>
           ${dotsHtml}
         `;
@@ -914,6 +914,14 @@
         renderConcept3(data, st);
         renderConcept4(data, st);
         renderConcept5(data, st);
+        document.getElementById("readout2").innerHTML =
+          `<span>En yoğun kare: <b>%${st.modePct}</b> (${st.maxCount} kişi)</span><span class="muted">Bir kareye dokunarak tam sayıyı incele</span>`;
+        document.getElementById("readout3").innerHTML =
+          `<span>Ortalama <b>%${st.avg}</b> · Şarjda <b>%${st.chgPct}</b></span><span class="muted">Dış halkadaki çizgilere dokunarak incele</span>`;
+        document.getElementById("readout4").innerHTML =
+          `<span>Ortalama <b>%${st.avg}</b> · En sık <b>%${st.modePct}</b> (${st.maxCount} kişi)</span><span class="muted">Çubuklara dokunarak tam yüzdeyi incele</span>`;
+        document.getElementById("readout5").innerHTML =
+          `<span>Medyan <b>%${st.median}</b> · Orta %50 dilim <b>%${st.q25}–%${st.q75}</b></span><span class="muted">Baloncuklara dokunarak tam sayıyı gör</span>`;
       }
 
       const btn1000 = document.getElementById("btn1000");
