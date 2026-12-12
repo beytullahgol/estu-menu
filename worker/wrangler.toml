@@ -2,3 +2,8 @@ name = "estu-menu"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "estu-menu-stats"
+database_id = "49bc9d65-75ba-4c7d-a822-dc5e7b14b78c"

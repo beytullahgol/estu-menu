@@ -285,6 +285,31 @@
     }
   }
 
+  function detectPwaChannel() {
+    const ua = navigator.userAgent || "";
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    if (/iphone|ipad|ipod/i.test(ua)) return isStandalone ? "ios_pwa" : "ios_web";
+    if (/android/i.test(ua)) return isStandalone ? "android_pwa" : "android_web";
+    return "desktop_web";
+  }
+
+  function getAnonUid() {
+    try {
+      let uid = localStorage.getItem("estu_anon_uid");
+      if (!uid) {
+        const bytes = new Uint8Array(6);
+        crypto.getRandomValues(bytes);
+        uid = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        localStorage.setItem("estu_anon_uid", uid);
+      }
+      return uid;
+    } catch (_) {
+      return "";
+    }
+  }
+
   async function init() {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -315,7 +340,11 @@
       render();
     });
 
-    const cal = await loadJsonWithFallback(["./data/calendar.json", "../data/calendar.json"]);
+    const channel = detectPwaChannel();
+    const uid = getAnonUid();
+    const workerCalUrl = `https://estu-menu.beytullahgol.workers.dev/calendar.json?src=${encodeURIComponent(channel)}${uid ? `&uid=${encodeURIComponent(uid)}` : ""}`;
+
+    const cal = await loadJsonWithFallback([workerCalUrl, "./data/calendar.json", "../data/calendar.json"]);
     if (cal) {
       state.calendar = cal;
     } else {
