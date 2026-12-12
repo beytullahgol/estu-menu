@@ -10,22 +10,98 @@
   <link rel="apple-touch-icon" href="./icon.svg">
   <link rel="stylesheet" href="./styles.css?v=6">
   <style>
+    /* Sıfır kaydırma çubuğu — tüm tarayıcılar ve ekran boyutları */
+    html,
+    body {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+    * {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Üst çubuk — tek satır, kompakt */
+    .stats-topbar {
+      flex-shrink: 0;
+    }
+    .stats-topbar-inner {
+      max-width: 1480px;
+      padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+      gap: 10px;
+    }
+    .stats-topbar .brand {
+      gap: 8px;
+      font-size: 14.5px;
+      flex: 0 1 auto;
+    }
+    .stats-topbar .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .dash-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .select-month {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      max-width: 142px;
+      cursor: pointer;
+    }
+    .btn-compact {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      min-height: 32px;
+    }
+
+    /* Ana kapsayıcı — kalan yüksekliğin %100'ü */
+    .stats-main {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Giriş ekranı (ekran ortasında, sıfır scroll) */
     .login-wrap {
-      max-width: 400px;
-      margin: 48px auto;
+      width: 100%;
+      max-width: 390px;
+      margin: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 22px;
+      padding: 24px 20px;
       box-shadow: var(--shadow);
     }
     .login-wrap h1 {
       margin: 0 0 6px;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       letter-spacing: -0.02em;
     }
     .login-wrap p {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 13.5px;
       color: var(--text-muted);
     }
@@ -61,111 +137,143 @@
       min-height: 18px;
     }
 
-    .dash-toolbar {
+    /* Dashboard tam ekran kabuğu */
+    .dash-shell {
+      flex: 1 1 0;
+      min-height: 0;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .dash-toolbar h1 {
-      margin: 0;
-      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
-      letter-spacing: -0.02em;
-    }
-    .dash-sub {
-      margin: 2px 0 0;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .dash-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .select-month {
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
+      flex-direction: column;
+      overflow: hidden;
     }
 
+    /* =========================================================
+       MASAÜSTÜ TAM EKRAN BENTO IZGARASI (> 860px ve yükseklik > 540px)
+       ========================================================= */
+    .bento-deck {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto minmax(0, 0.9fr) minmax(0, 1.22fr) minmax(0, 0.92fr);
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .deck-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .area-kpi {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .area-hour { grid-column: 1 / 7; grid-row: 2; }
+    .area-daily { grid-column: 7 / 13; grid-row: 2; }
+    .area-globe { grid-column: 1 / 7; grid-row: 3; }
+    .area-battery { grid-column: 7 / 13; grid-row: 3; }
+    .area-channel { grid-column: 1 / 4; grid-row: 4; }
+    .area-os { grid-column: 4 / 7; grid-row: 4; }
+    .area-browser { grid-column: 7 / 10; grid-row: 4; }
+    .area-theme { grid-column: 10 / 13; grid-row: 4; }
+
+    .mobile-only-head {
+      display: none;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .panel-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* KPI Şeridi (Masaüstü: 4 yatay kart) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 720px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      gap: 10px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
+      border-radius: 13px;
+      padding: 9px 12px;
       box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .kpi-text {
+      min-width: 0;
     }
     .kpi-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
     }
     .kpi-value {
-      font-size: 1.65rem;
+      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-    .kpi-note {
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .panel-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .panel-head h2 {
-      margin: 0;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-    }
-    .panel-meta {
-      font-size: 12px;
-      color: var(--text-muted);
+      line-height: 1.1;
+      flex-shrink: 0;
     }
 
     /* 24 saatlik dikey çubuk grafik */
     .hour-chart {
+      flex: 1 1 0;
+      min-height: 0;
       display: grid;
       grid-template-columns: repeat(24, minmax(0, 1fr));
-      gap: 4px;
+      gap: 3px;
       align-items: end;
-      height: 150px;
-      padding-top: 16px;
+      padding-top: 4px;
     }
     .hour-col {
       height: 100%;
@@ -173,19 +281,20 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      gap: 5px;
-      position: relative;
+      gap: 3px;
+      min-width: 0;
     }
     .hour-bar-wrap {
       width: 100%;
-      flex: 1;
+      flex: 1 1 0;
+      min-height: 0;
       display: flex;
       align-items: flex-end;
     }
     .hour-bar {
       width: 100%;
       min-height: 3px;
-      border-radius: 5px 5px 2px 2px;
+      border-radius: 4px 4px 2px 2px;
       background: var(--border);
       transition: height 0.3s ease, background-color 0.2s ease;
     }
@@ -196,82 +305,101 @@
       background: var(--accent);
     }
     .hour-lbl {
-      font-size: 10px;
+      font-size: 9px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
-    @media (max-width: 580px) {
-      .hour-lbl:nth-child(odd) {
-        opacity: 0;
-      }
-      .hour-col:nth-child(even) .hour-lbl {
-        visibility: hidden;
-      }
+    .hour-col:nth-child(even) .hour-lbl {
+      opacity: 0.45;
     }
 
-    /* Günlük trend */
+    /* Günlük trend — sıfır yatay scroll, orantılı ızgara */
     .daily-chart {
-      display: flex;
-      align-items: flex-end;
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
       gap: 6px;
-      height: 118px;
-      overflow-x: auto;
-      padding-top: 14px;
+      align-items: end;
+      padding-top: 4px;
+      overflow: hidden;
     }
     .daily-col {
-      flex: 1 0 22px;
-      max-width: 44px;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
+      min-width: 0;
+    }
+    .daily-bar-wrap {
+      width: 100%;
+      max-width: 34px;
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      align-items: flex-end;
     }
     .daily-bar {
       width: 100%;
       min-height: 4px;
-      border-radius: 6px 6px 2px 2px;
+      border-radius: 5px 5px 2px 2px;
       background: var(--accent);
-      opacity: 0.85;
+      opacity: 0.86;
     }
     .daily-val {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
     .daily-lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      line-height: 1;
     }
 
     /* Yatay dağılım listeleri */
     .bar-list {
-      display: grid;
-      gap: 10px;
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 5px;
+      overflow: hidden;
     }
     .bar-item-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
-      font-size: 13.5px;
-      margin-bottom: 4px;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      margin-bottom: 2px;
     }
     .bar-item-name {
       font-weight: 600;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .bar-item-stat {
-      font-size: 12.5px;
+      font-size: 10.5px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .bar-track {
-      height: 7px;
+      height: 4px;
       border-radius: 999px;
       background: var(--surface-subtle);
       overflow: hidden;
@@ -282,82 +410,107 @@
       background: var(--accent);
     }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    .theme-lang-split {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      overflow: hidden;
     }
-    @media (max-width: 720px) {
-      .detail-grid {
-        grid-template-columns: 1fr;
-      }
+    .theme-lang-split .bar-list {
+      flex: 0 1 auto;
+      gap: 4px;
     }
+    .theme-lang-divider {
+      height: 1px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
     .empty-msg {
       color: var(--text-muted);
-      font-size: 13.5px;
-      margin: 4px 0;
+      font-size: 12.5px;
+      margin: auto 0;
+      text-align: center;
     }
 
     /* Pil Gövdesi İçi Yoğunluk Eğrisi + Nokta İzi + Mini Donut */
     .bat-viz-grid {
+      flex: 1 1 0;
+      min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 156px;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 118px;
+      gap: 12px;
       align-items: center;
+      overflow: hidden;
     }
-    @media (max-width: 680px) {
-      .bat-viz-grid {
-        grid-template-columns: 1fr;
-      }
+    .bat-left {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .battery-shell-wrap {
       display: flex;
       align-items: center;
+      flex: 1 1 0;
+      min-height: 0;
     }
     .battery-shell {
       flex: 1;
-      border: 2.5px solid var(--border);
-      border-radius: 18px;
-      padding: 6px;
+      height: 100%;
+      max-height: 118px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 4px;
       background: var(--bg);
       position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
     }
     .battery-nub {
-      width: 9px;
-      height: 44px;
-      border-radius: 0 7px 7px 0;
+      width: 7px;
+      height: 36px;
+      border-radius: 0 6px 6px 0;
       background: var(--border);
       flex-shrink: 0;
-      margin-left: 3px;
+      margin-left: 2px;
     }
     .battery-svg {
       display: block;
       width: 100%;
-      height: 128px;
+      height: 100%;
+      max-height: 110px;
       overflow: visible;
     }
     .bat-axis {
       display: flex;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 3px;
       padding: 0 4px;
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
     .bat-readout {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
       background: var(--surface-subtle);
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px 8px;
+      flex-shrink: 0;
     }
     .bat-readout .muted {
       color: var(--text-muted);
@@ -367,41 +520,51 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 10px;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
       border-radius: var(--radius-sm);
       background: var(--surface-subtle);
+      height: 100%;
+      max-height: 158px;
+    }
+    .donut-box svg {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
     }
     .donut-legend {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     /* 3D Dönen Dünya Haritası (Şehir / Ülke) */
     .globe-layout {
+      flex: 1 1 0;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
-      gap: 20px;
-      align-items: center;
-    }
-    @media (max-width: 720px) {
-      .globe-layout {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+      grid-template-columns: minmax(140px, 44%) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+      overflow: hidden;
     }
     .globe-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 4px;
       min-width: 0;
+      min-height: 0;
+      height: 100%;
     }
     .globe-stage {
       position: relative;
-      width: 296px;
+      flex: 1 1 0;
+      min-height: 0;
+      height: 100%;
       max-width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
@@ -417,30 +580,26 @@
       touch-action: none;
       -webkit-tap-highlight-color: transparent;
     }
-    .globe-canvas.is-dragging {
-      cursor: grabbing;
-    }
-    .globe-canvas.is-pin-hover {
-      cursor: pointer;
-    }
+    .globe-canvas.is-dragging { cursor: grabbing; }
+    .globe-canvas.is-pin-hover { cursor: pointer; }
     .globe-tooltip {
       position: absolute;
       left: 0;
       top: 0;
-      transform: translate(-50%, calc(-100% - 12px));
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: rgba(20, 22, 28, 0.92);
+      transform: translate(-50%, calc(-100% - 10px));
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: rgba(20, 22, 28, 0.93);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      font-size: 12px;
-      line-height: 1.3;
+      font-size: 11.5px;
+      line-height: 1.25;
       white-space: nowrap;
       pointer-events: none;
-      z-index: 5;
+      z-index: 6;
       display: flex;
       flex-direction: column;
       gap: 1px;
@@ -460,27 +619,28 @@
       flex-shrink: 0;
     }
     .globe-tooltip span {
-      font-size: 11px;
+      font-size: 10.5px;
       color: rgba(255, 255, 255, 0.78);
       font-variant-numeric: tabular-nums;
     }
     .globe-reset-btn {
       position: absolute;
-      right: 4px;
-      top: 4px;
-      width: 30px;
-      height: 30px;
+      right: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: grid;
       place-items: center;
       padding: 0;
       box-shadow: var(--shadow);
+      z-index: 4;
       transition: color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .globe-reset-btn:hover {
@@ -488,18 +648,23 @@
       border-color: var(--accent);
     }
     .globe-reset-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
     .globe-hint {
-      font-size: 11.5px;
+      font-size: 10px;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.35;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      flex-shrink: 0;
     }
     .city-row {
-      padding: 6px 8px;
-      margin: -4px -8px;
-      border-radius: 10px;
+      padding: 3px 6px;
+      margin: 0 -6px;
+      border-radius: 8px;
       cursor: pointer;
       transition: background-color 0.15s ease;
     }
@@ -510,37 +675,297 @@
     .city-name-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
     }
     .city-pin-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #e53935;
       box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.2);
       flex-shrink: 0;
     }
+
+    /* Alt kart gezinti çubuğu — masaüstünde gizli */
+    .deck-nav {
+      display: none;
+    }
+
+    /* =========================================================
+       MOBİL & DAR/KISA EKRAN: SONSUZ DÖNGÜLÜ KAYDIRMALI KARTLAR
+       (≤ 860px genişlik veya ≤ 540px yükseklik — sıfır scroll!)
+       ========================================================= */
+    @media (max-width: 860px), (max-height: 540px) {
+      .stats-topbar-inner {
+        padding: 7px max(12px, env(safe-area-inset-right)) 7px max(12px, env(safe-area-inset-left));
+        gap: 6px;
+      }
+      .stats-topbar .brand {
+        font-size: 13.5px;
+      }
+      .stats-topbar .brand-sub {
+        display: none;
+      }
+      .select-month {
+        font-size: 12px;
+        padding: 5px 8px;
+        max-width: 118px;
+      }
+      .btn-compact {
+        padding: 5px 9px;
+        font-size: 12px;
+        min-height: 30px;
+      }
+      .hide-xs {
+        display: none;
+      }
+
+      .stats-main {
+        padding: 10px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }
+
+      .bento-deck {
+        display: block;
+        position: relative;
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .deck-card {
+        position: absolute;
+        inset: 0;
+        padding: 16px 15px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        will-change: transform;
+      }
+      .area-kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 16px 15px;
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .mobile-only-head {
+        display: flex;
+      }
+      .panel-head {
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        gap: 2px 8px;
+      }
+      .panel-head h2 {
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .panel-meta {
+        font-size: 11px;
+      }
+
+      /* Slide 1: 2x2 tam ekran KPI ızgarası */
+      .kpi-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi-card {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 14px;
+        background: var(--surface-subtle);
+        box-shadow: none;
+      }
+      .kpi-label {
+        font-size: 12.5px;
+      }
+      .kpi-value {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+      }
+      .kpi-note {
+        font-size: 11.5px;
+      }
+
+      /* Mobil saatlik / günlük etiketler */
+      .hour-lbl {
+        font-size: 9px;
+      }
+      .hour-col:nth-child(even) .hour-lbl {
+        visibility: hidden;
+      }
+      .bar-list {
+        gap: 11px;
+        justify-content: flex-start;
+      }
+      .bar-item-top {
+        font-size: 13.5px;
+        margin-bottom: 4px;
+      }
+      .bar-item-stat {
+        font-size: 12px;
+      }
+      .bar-track {
+        height: 7px;
+      }
+      .theme-lang-split {
+        justify-content: flex-start;
+        gap: 16px;
+      }
+      .theme-lang-split .bar-list {
+        gap: 10px;
+      }
+
+      /* Mobil 3D Dünya Slaytı */
+      .globe-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(170px, 56%) minmax(0, 1fr);
+        gap: 12px;
+      }
+      .globe-stage {
+        max-height: 268px;
+      }
+      .globe-hint {
+        font-size: 11px;
+      }
+
+      /* Mobil Pil Slaytı */
+      .bat-viz-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+      .battery-shell {
+        max-height: 150px;
+      }
+      .battery-svg {
+        max-height: 140px;
+      }
+      .bat-readout {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+      .donut-box {
+        flex-direction: row;
+        justify-content: center;
+        gap: 16px;
+        padding: 10px 14px;
+        height: auto;
+      }
+      .donut-box svg {
+        width: 86px;
+        height: 86px;
+      }
+      .donut-legend {
+        font-size: 12.5px;
+        text-align: left;
+      }
+
+      /* Alt sonsuz döngü kontrol çubuğu */
+      .deck-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 2px 2px;
+        flex-shrink: 0;
+      }
+      .deck-arrow {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: var(--shadow);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: transform 0.12s ease, border-color 0.15s ease;
+      }
+      .deck-arrow:active {
+        transform: scale(0.92);
+        border-color: var(--accent);
+      }
+      .deck-nav-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        flex: 1;
+      }
+      .deck-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .deck-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        border: none;
+        padding: 0;
+        background: var(--border);
+        cursor: pointer;
+        transition: width 0.22s ease, background-color 0.22s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .deck-dot.is-active {
+        width: 22px;
+        background: var(--accent);
+      }
+      .deck-counter {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="topbar stats-topbar">
+    <div class="topbar-inner stats-topbar-inner">
       <a class="brand" href="./">
-        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="32" height="32">
+        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="28" height="28">
         <span>
           ESTÜ Menü
-          <span class="brand-sub">Özel İstatistik Paneli</span>
+          <span id="updatedAtLabel" class="brand-sub">Özel İstatistik Paneli</span>
         </span>
       </a>
+      <div id="dashControls" class="dash-controls" hidden>
+        <select id="monthSelect" class="select-month" aria-label="Dönem seç"></select>
+        <button id="refreshBtn" class="btn btn-primary btn-compact" type="button" title="Yenile" aria-label="Yenile">↻</button>
+      </div>
       <nav class="top-actions">
-        <a class="btn" href="./">← Menü</a>
-        <button id="logoutBtn" class="btn btn-ghost" type="button" hidden>Çıkış</button>
+        <a class="btn btn-compact" href="./">←<span class="hide-xs"> Menü</span></a>
+        <button id="logoutBtn" class="btn btn-ghost btn-compact" type="button" hidden>Çıkış</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="stats-main">
     <!-- Giriş Ekranı -->
     <section id="loginView" class="login-wrap" hidden>
       <h1>🔒 Yönetici İstatistikleri</h1>
@@ -558,96 +983,67 @@
       </form>
     </section>
 
-    <!-- İstatistik Paneli -->
-    <section id="dashView" hidden>
-      <div class="dash-toolbar">
-        <div>
-          <h1>Kullanım İstatistikleri</h1>
-          <p id="updatedAtLabel" class="dash-sub">Yükleniyor…</p>
-        </div>
-        <div class="dash-controls">
-          <select id="monthSelect" class="select-month" aria-label="Dönem seç"></select>
-          <button id="refreshBtn" class="btn btn-primary" type="button">↻ Yenile</button>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">👤 Aktif Kullanıcı</div>
-          <div id="kpiUsers" class="kpi-value">—</div>
-          <div id="kpiUsersNote" class="kpi-note">Tekil anonim cihaz</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">📊 Toplam İstek</div>
-          <div id="kpiHits" class="kpi-value">—</div>
-          <div class="kpi-note">Seçili dönem</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">⏰ En Yoğun Saat</div>
-          <div id="kpiPeak" class="kpi-value">—</div>
-          <div id="kpiPeakNote" class="kpi-note">Türkiye saati</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">🔋 Ortalama Pil</div>
-          <div id="kpiBattery" class="kpi-value">—</div>
-          <div id="kpiBatteryNote" class="kpi-note">Android / Chromium</div>
-        </div>
-      </div>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>⏰ Saatlik Kullanım Yoğunluğu (TR)</h2>
-          <span id="hourSummary" class="panel-meta">00:00 – 23:59</span>
-        </div>
-        <div id="hourChart" class="hour-chart" role="img" aria-label="24 saatlik kullanım grafiği"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>📱 Platform &amp; Kanal Dağılımı</h2>
-          <span class="panel-meta">Aktif kullanıcı · Toplam istek</span>
-        </div>
-        <div id="channelList" class="bar-list"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>📅 Günlük Kullanım</h2>
-          <span id="dailyMeta" class="panel-meta">Gün bazlı istek</span>
-        </div>
-        <div id="dailyChart" class="daily-chart"></div>
-      </section>
-
-      <div class="detail-grid">
-        <section class="panel">
-          <div class="panel-head">
-            <h2>💻 İşletim Sistemi</h2>
+    <!-- İstatistik Paneli (Sıfır Scroll: Masaüstü Bento / Mobil Sonsuz Kaydırmalı Kartlar) -->
+    <section id="dashView" class="dash-shell" hidden>
+      <div id="bentoDeck" class="bento-deck">
+        <!-- 1) Genel Özet (KPI) -->
+        <article class="deck-card area-kpi" data-slide-title="Genel Özet">
+          <div class="panel-head mobile-only-head">
+            <h2>📊 Genel Özet</h2>
+            <span id="kpiPeriodMeta" class="panel-meta">Seçili dönem</span>
           </div>
-          <div id="dimOs" class="bar-list"></div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <h2>🌐 Tarayıcı / İstemci</h2>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-text">
+                <div class="kpi-label">👤 Aktif Kullanıcı</div>
+                <div id="kpiUsersNote" class="kpi-note">Tekil anonim cihaz</div>
+              </div>
+              <div id="kpiUsers" class="kpi-value">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-text">
+                <div class="kpi-label">📊 Toplam İstek</div>
+                <div class="kpi-note">Seçili dönem</div>
+              </div>
+              <div id="kpiHits" class="kpi-value">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-text">
+                <div class="kpi-label">⏰ En Yoğun Saat</div>
+                <div id="kpiPeakNote" class="kpi-note">Türkiye saati</div>
+              </div>
+              <div id="kpiPeak" class="kpi-value">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-text">
+                <div class="kpi-label">🔋 Ortalama Pil</div>
+                <div id="kpiBatteryNote" class="kpi-note">Android / Chromium</div>
+              </div>
+              <div id="kpiBattery" class="kpi-value">—</div>
+            </div>
           </div>
-          <div id="dimBrowser" class="bar-list"></div>
-        </section>
+        </article>
 
-        <section class="panel">
+        <!-- 2) Saatlik Yoğunluk -->
+        <article class="deck-card area-hour" data-slide-title="Saatlik Yoğunluk">
           <div class="panel-head">
-            <h2>🎨 Tema</h2>
+            <h2>⏰ Saatlik Yoğunluk (TR)</h2>
+            <span id="hourSummary" class="panel-meta">00:00 – 23:59</span>
           </div>
-          <div id="dimTheme" class="bar-list"></div>
-        </section>
+          <div id="hourChart" class="hour-chart" role="img" aria-label="24 saatlik kullanım grafiği"></div>
+        </article>
 
-        <section class="panel">
+        <!-- 3) Günlük Kullanım -->
+        <article class="deck-card area-daily" data-slide-title="Günlük Kullanım">
           <div class="panel-head">
-            <h2>🗣️ Dil</h2>
+            <h2>📅 Günlük Kullanım</h2>
+            <span id="dailyMeta" class="panel-meta">Gün bazlı istek</span>
           </div>
-          <div id="dimLang" class="bar-list"></div>
-        </section>
+          <div id="dailyChart" class="daily-chart"></div>
+        </article>
 
-        <section class="panel" style="grid-column: 1 / -1;">
+        <!-- 4) 3D Dünya + Şehir / Ülke -->
+        <article class="deck-card area-globe" data-slide-title="3D Dünya">
           <div class="panel-head">
             <h2>🌍 Şehir / Ülke</h2>
             <span id="cityMeta" class="panel-meta">Etkileşimli 3D küre</span>
@@ -663,16 +1059,17 @@
             </div>
             <div id="dimCity" class="bar-list"></div>
           </div>
-        </section>
+        </article>
 
-        <section class="panel" style="grid-column: 1 / -1;">
+        <!-- 5) Pil & Şarj Durumu -->
+        <article class="deck-card area-battery" data-slide-title="Pil &amp; Şarj">
           <div class="panel-head">
-            <h2>🔋 Pil &amp; Şarj Durumu</h2>
-            <span id="batteryMeta" class="panel-meta">Android Chrome / Chromium</span>
+            <h2>🔋 Pil &amp; Şarj</h2>
+            <span id="batteryMeta" class="panel-meta">Android / Chromium</span>
           </div>
           <p id="batteryEmpty" class="empty-msg" hidden>Henüz pil verisi yok (Android / Chromium kullanıcılarından toplanır).</p>
           <div id="batteryViz" class="bat-viz-grid">
-            <div>
+            <div class="bat-left">
               <div class="battery-shell-wrap">
                 <div class="battery-shell">
                   <svg id="svgBattery" class="battery-svg" viewBox="0 0 600 130" role="img" aria-label="Pil yüzdesi yoğunluk grafiği"></svg>
@@ -689,8 +1086,55 @@
               <div id="chargingLegend" class="donut-legend"></div>
             </div>
           </div>
-        </section>
+        </article>
+
+        <!-- 6) Platform & Kanal -->
+        <article class="deck-card area-channel" data-slide-title="Platform &amp; Kanal">
+          <div class="panel-head">
+            <h2>📱 Platform &amp; Kanal</h2>
+            <span class="panel-meta">Tekil · İstek</span>
+          </div>
+          <div id="channelList" class="bar-list"></div>
+        </article>
+
+        <!-- 7) İşletim Sistemi -->
+        <article class="deck-card area-os" data-slide-title="İşletim Sistemi">
+          <div class="panel-head">
+            <h2>💻 İşletim Sistemi</h2>
+          </div>
+          <div id="dimOs" class="bar-list"></div>
+        </article>
+
+        <!-- 8) Tarayıcı / İstemci -->
+        <article class="deck-card area-browser" data-slide-title="Tarayıcı">
+          <div class="panel-head">
+            <h2>🌐 Tarayıcı</h2>
+          </div>
+          <div id="dimBrowser" class="bar-list"></div>
+        </article>
+
+        <!-- 9) Tema & Dil -->
+        <article class="deck-card area-theme" data-slide-title="Tema &amp; Dil">
+          <div class="panel-head">
+            <h2>🎨 Tema &amp; 🗣️ Dil</h2>
+          </div>
+          <div class="theme-lang-split">
+            <div id="dimTheme" class="bar-list"></div>
+            <div class="theme-lang-divider"></div>
+            <div id="dimLang" class="bar-list"></div>
+          </div>
+        </article>
       </div>
+
+      <!-- Mobil sonsuz döngülü kart gezinti çubuğu -->
+      <nav id="deckNav" class="deck-nav" aria-label="İstatistik kartları">
+        <button id="deckPrev" class="deck-arrow" type="button" aria-label="Önceki kart">‹</button>
+        <div class="deck-nav-center">
+          <div id="deckDots" class="deck-dots" role="tablist"></div>
+          <span id="deckCounter" class="deck-counter">1 / 9 · Genel Özet</span>
+        </div>
+        <button id="deckNext" class="deck-arrow" type="button" aria-label="Sonraki kart">›</button>
+      </nav>
     </section>
   </main>
 
@@ -721,6 +1165,7 @@
 
       const loginView = document.getElementById("loginView");
       const dashView = document.getElementById("dashView");
+      const dashControls = document.getElementById("dashControls");
       const logoutBtn = document.getElementById("logoutBtn");
       const loginForm = document.getElementById("loginForm");
       const keyInput = document.getElementById("keyInput");
@@ -729,8 +1174,12 @@
       const monthSelect = document.getElementById("monthSelect");
       const refreshBtn = document.getElementById("refreshBtn");
 
+      const deckQuery = window.matchMedia("(max-width: 860px), (max-height: 540px)");
+      const isCompactDeck = () => deckQuery.matches;
+
       let activeKey = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || "";
       let selectedYm = "";
+      let lastDashboardData = null;
 
       function formatMonthLabel(ym) {
         if (ym === "all") return "Tüm Zamanlar";
@@ -741,6 +1190,7 @@
       function showLogin(errText = "") {
         loginView.hidden = false;
         dashView.hidden = true;
+        if (dashControls) dashControls.hidden = true;
         logoutBtn.hidden = true;
         loginError.textContent = errText;
         keyInput.focus();
@@ -749,6 +1199,7 @@
       function showDash() {
         loginView.hidden = true;
         dashView.hidden = false;
+        if (dashControls) dashControls.hidden = false;
         logoutBtn.hidden = false;
       }
 
@@ -780,7 +1231,7 @@
         }
       }
 
-      function renderChannels(channels) {
+      function renderChannels(channels, limit = 8) {
         const el = document.getElementById("channelList");
         el.innerHTML = "";
         if (!channels || !channels.length) {
@@ -788,7 +1239,7 @@
           return;
         }
         const totalUsers = channels.reduce((acc, c) => acc + (Number(c.active_users) || 0), 0) || 1;
-        for (const c of channels) {
+        for (const c of channels.slice(0, limit)) {
           const users = Number(c.active_users) || 0;
           const hits = Number(c.total_hits) || 0;
           const pct = Math.round((users / totalUsers) * 100);
@@ -798,7 +1249,7 @@
           row.innerHTML = `
             <div class="bar-item-top">
               <span class="bar-item-name"></span>
-              <span class="bar-item-stat"><b>${users}</b> kullanıcı (${pct}%) · ${hits} istek</span>
+              <span class="bar-item-stat"><b>${users}</b> (${pct}%) · ${hits}</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
           `;
@@ -836,8 +1287,10 @@
           el.innerHTML = `<p class="empty-msg">Henüz günlük veri yok.</p>`;
           return;
         }
-        const maxHits = Math.max(...daily.map((d) => d.hits), 1);
-        for (const d of daily) {
+        const maxCols = isCompactDeck() ? 10 : 14;
+        const slice = daily.slice(-maxCols);
+        const maxHits = Math.max(...slice.map((d) => d.hits), 1);
+        for (const d of slice) {
           const pct = Math.max(10, Math.round((d.hits / maxHits) * 100));
           const shortDate = `${d.day.slice(8, 10)}.${d.day.slice(5, 7)}`;
           const col = document.createElement("div");
@@ -845,7 +1298,7 @@
           col.title = `${d.day}: ${d.hits} istek`;
           col.innerHTML = `
             <span class="daily-val">${d.hits}</span>
-            <div class="daily-bar" style="height:${pct}%"></div>
+            <div class="daily-bar-wrap"><div class="daily-bar" style="height:${pct}%"></div></div>
             <span class="daily-lbl">${shortDate}</span>
           `;
           el.appendChild(col);
@@ -1255,7 +1708,8 @@
 
         function syncCanvasSize() {
           const rect = stage.getBoundingClientRect();
-          const s = Math.max(220, Math.round(rect.width || 296));
+          const raw = Math.min(rect.width || 0, rect.height || 0) || rect.width || rect.height || 180;
+          const s = Math.max(116, Math.round(raw));
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           if (canvas.width !== Math.round(s * dpr) || canvas.height !== Math.round(s * dpr)) {
             canvas.width = Math.round(s * dpr);
@@ -1291,8 +1745,9 @@
           tooltip.appendChild(strong);
           tooltip.appendChild(sub);
 
-          const clampedX = Math.max(66, Math.min(sizeCss - 66, marker.sx));
-          const clampedY = Math.max(46, Math.min(sizeCss - 12, marker.sy));
+          const padX = Math.min(62, sizeCss * 0.28);
+          const clampedX = Math.max(padX, Math.min(sizeCss - padX, marker.sx));
+          const clampedY = Math.max(42, Math.min(sizeCss - 10, marker.sy));
           tooltip.style.left = `${clampedX.toFixed(1)}px`;
           tooltip.style.top = `${clampedY.toFixed(1)}px`;
         }
@@ -1690,9 +2145,10 @@
 
         const total = items.reduce((acc, it) => acc + (Number(it.hits) || 0), 0) || 1;
         if (meta) meta.textContent = `${items.length} konum · ${total.toLocaleString("tr-TR")} istek`;
-        if (hint) hint.textContent = "Üzerine gelince durur · Tutarak çevir · Noktalara gel";
+        if (hint) hint.textContent = "Üzerine gelince durur · Tutarak çevir";
 
-        for (const it of items.slice(0, 10)) {
+        const maxRows = isCompactDeck() ? 4 : 5;
+        for (const it of items.slice(0, maxRows)) {
           const hits = Number(it.hits) || 0;
           const pct = Math.round((hits / total) * 100);
           const width = hits > 0 ? Math.max(2, pct) : 0;
@@ -1716,10 +2172,282 @@
         }
       }
 
+      /* =========================================================
+         MOBİL SONSUZ DÖNGÜLÜ KAYDIRMALI KART MOTORU (Universal)
+         ========================================================= */
+      let swipeDeck = null;
+
+      function createSwipeDeck() {
+        const deckEl = document.getElementById("bentoDeck");
+        const dotsEl = document.getElementById("deckDots");
+        const counterEl = document.getElementById("deckCounter");
+        const prevBtn = document.getElementById("deckPrev");
+        const nextBtn = document.getElementById("deckNext");
+        if (!deckEl) return null;
+
+        const cards = Array.from(deckEl.querySelectorAll(".deck-card"));
+        const N = cards.length;
+        let activeIdx = 0;
+        let isDeck = isCompactDeck();
+        let snapTimer = null;
+
+        let isSwiping = false;
+        let activePointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let dx = 0;
+        let lockedAxis = null;
+
+        // Alt nokta göstergelerini oluştur
+        const dotBtns = [];
+        if (dotsEl) {
+          dotsEl.innerHTML = "";
+          cards.forEach((card, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "deck-dot";
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-label", card.dataset.slideTitle || `Kart ${idx + 1}`);
+            b.addEventListener("click", () => goTo(idx));
+            dotsEl.appendChild(b);
+            dotBtns.push(b);
+          });
+        }
+
+        function updateChrome() {
+          dotBtns.forEach((b, i) => {
+            const on = i === activeIdx;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          if (counterEl) {
+            const title = cards[activeIdx]?.dataset.slideTitle || "";
+            counterEl.textContent = `${activeIdx + 1} / ${N} · ${title}`;
+          }
+        }
+
+        function positionSlots(animate = false) {
+          clearTimeout(snapTimer);
+          if (!isDeck) {
+            for (const card of cards) {
+              card.style.transition = "";
+              card.style.transform = "";
+              card.style.visibility = "";
+              card.style.zIndex = "";
+              card.style.pointerEvents = "";
+            }
+            return;
+          }
+          const prevIdx = (activeIdx - 1 + N) % N;
+          const nextIdx = (activeIdx + 1) % N;
+          const tr = animate ? "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+
+          for (let i = 0; i < N; i++) {
+            const card = cards[i];
+            card.style.transition = tr;
+            if (i === activeIdx) {
+              card.style.transform = "translate3d(0, 0, 0)";
+              card.style.visibility = "visible";
+              card.style.zIndex = "3";
+              card.style.pointerEvents = "auto";
+            } else if (i === prevIdx) {
+              card.style.transform = "translate3d(calc(-100% - 14px), 0, 0)";
+              card.style.visibility = "visible";
+              card.style.zIndex = "2";
+              card.style.pointerEvents = "none";
+            } else if (i === nextIdx) {
+              card.style.transform = "translate3d(calc(100% + 14px), 0, 0)";
+              card.style.visibility = "visible";
+              card.style.zIndex = "2";
+              card.style.pointerEvents = "none";
+            } else {
+              card.style.transform = "translate3d(120%, 0, 0)";
+              card.style.visibility = "hidden";
+              card.style.zIndex = "1";
+              card.style.pointerEvents = "none";
+            }
+          }
+          updateChrome();
+        }
+
+        function animateToIndex(targetIdx, dir) {
+          if (!isDeck || targetIdx === activeIdx) return;
+          clearTimeout(snapTimer);
+          const outgoing = cards[activeIdx];
+          const incoming = cards[targetIdx];
+
+          // Gelen kartı başlangıç tarafına yerleştir
+          for (let i = 0; i < N; i++) {
+            if (i !== activeIdx && i !== targetIdx) {
+              cards[i].style.transition = "none";
+              cards[i].style.visibility = "hidden";
+              cards[i].style.pointerEvents = "none";
+            }
+          }
+          incoming.style.transition = "none";
+          incoming.style.visibility = "visible";
+          incoming.style.zIndex = "3";
+          incoming.style.transform = dir > 0
+            ? "translate3d(calc(100% + 14px), 0, 0)"
+            : "translate3d(calc(-100% - 14px), 0, 0)";
+
+          outgoing.style.transition = "none";
+          outgoing.style.visibility = "visible";
+          outgoing.style.zIndex = "2";
+
+          void deckEl.offsetWidth;
+
+          const tr = "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)";
+          outgoing.style.transition = tr;
+          incoming.style.transition = tr;
+          outgoing.style.transform = dir > 0
+            ? "translate3d(calc(-100% - 14px), 0, 0)"
+            : "translate3d(calc(100% + 14px), 0, 0)";
+          incoming.style.transform = "translate3d(0, 0, 0)";
+
+          activeIdx = targetIdx;
+          updateChrome();
+          snapTimer = setTimeout(() => positionSlots(false), 330);
+        }
+
+        function stepBy(dir) {
+          if (!isDeck) return;
+          const next = (activeIdx + dir + N) % N;
+          animateToIndex(next, dir);
+        }
+
+        function goTo(targetIdx) {
+          if (!isDeck || targetIdx === activeIdx) return;
+          const fwd = (targetIdx - activeIdx + N) % N;
+          const bwd = (activeIdx - targetIdx + N) % N;
+          animateToIndex(targetIdx, fwd <= bwd ? 1 : -1);
+        }
+
+        // Parmağı 1:1 takip eden yatay kaydırma (3D küre içi dokunmaları korur)
+        deckEl.addEventListener("pointerdown", (e) => {
+          if (!isDeck) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (e.target.closest("#globeCanvas, #globeResetBtn, button, select, input, a")) return;
+          clearTimeout(snapTimer);
+          isSwiping = true;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          startTime = performance.now();
+          dx = 0;
+          lockedAxis = null;
+        });
+
+        deckEl.addEventListener("pointermove", (e) => {
+          if (!isSwiping || e.pointerId !== activePointerId) return;
+          const mx = e.clientX - startX;
+          const my = e.clientY - startY;
+          if (!lockedAxis) {
+            if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+            if (Math.abs(mx) >= Math.abs(my)) {
+              lockedAxis = "x";
+              positionSlots(false);
+              try { deckEl.setPointerCapture(e.pointerId); } catch (_) {}
+            } else {
+              lockedAxis = "y";
+              isSwiping = false;
+              return;
+            }
+          }
+          dx = mx;
+          const prevIdx = (activeIdx - 1 + N) % N;
+          const nextIdx = (activeIdx + 1) % N;
+          cards[activeIdx].style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
+          cards[prevIdx].style.transform = `translate3d(calc(-100% - 14px + ${dx.toFixed(1)}px), 0, 0)`;
+          cards[nextIdx].style.transform = `translate3d(calc(100% + 14px + ${dx.toFixed(1)}px), 0, 0)`;
+        });
+
+        function finishSwipe(e) {
+          if (!isSwiping || e.pointerId !== activePointerId) return;
+          isSwiping = false;
+          try { deckEl.releasePointerCapture(e.pointerId); } catch (_) {}
+          if (lockedAxis !== "x") return;
+
+          const elapsed = Math.max(16, performance.now() - startTime);
+          const velocity = dx / elapsed;
+          const threshold = Math.max(46, deckEl.clientWidth * 0.18);
+          const prevIdx = (activeIdx - 1 + N) % N;
+          const nextIdx = (activeIdx + 1) % N;
+          const tr = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+
+          if (dx < -threshold || velocity < -0.35) {
+            cards[activeIdx].style.transition = tr;
+            cards[nextIdx].style.transition = tr;
+            cards[activeIdx].style.transform = "translate3d(calc(-100% - 14px), 0, 0)";
+            cards[nextIdx].style.transform = "translate3d(0, 0, 0)";
+            activeIdx = nextIdx;
+            updateChrome();
+            snapTimer = setTimeout(() => positionSlots(false), 310);
+          } else if (dx > threshold || velocity > 0.35) {
+            cards[activeIdx].style.transition = tr;
+            cards[prevIdx].style.transition = tr;
+            cards[activeIdx].style.transform = "translate3d(calc(100% + 14px), 0, 0)";
+            cards[prevIdx].style.transform = "translate3d(0, 0, 0)";
+            activeIdx = prevIdx;
+            updateChrome();
+            snapTimer = setTimeout(() => positionSlots(false), 310);
+          } else {
+            positionSlots(true);
+          }
+        }
+        deckEl.addEventListener("pointerup", finishSwipe);
+        deckEl.addEventListener("pointercancel", finishSwipe);
+
+        prevBtn?.addEventListener("click", () => stepBy(-1));
+        nextBtn?.addEventListener("click", () => stepBy(1));
+
+        document.addEventListener("keydown", (e) => {
+          if (!isDeck || dashView.hidden) return;
+          if (e.key === "ArrowRight") stepBy(1);
+          else if (e.key === "ArrowLeft") stepBy(-1);
+        });
+
+        function handleModeChange() {
+          const nextMode = isCompactDeck();
+          if (nextMode !== isDeck) {
+            isDeck = nextMode;
+            positionSlots(false);
+            if (lastDashboardData) renderDashboard(lastDashboardData);
+          } else if (isDeck) {
+            positionSlots(false);
+          }
+        }
+        if (typeof deckQuery.addEventListener === "function") {
+          deckQuery.addEventListener("change", handleModeChange);
+        } else if (typeof deckQuery.addListener === "function") {
+          deckQuery.addListener(handleModeChange);
+        }
+
+        positionSlots(false);
+        return {
+          sync: () => {
+            isDeck = isCompactDeck();
+            positionSlots(false);
+          },
+          stepBy,
+          goTo,
+        };
+      }
+
       function renderDashboard(data) {
+        lastDashboardData = data;
         showDash();
-        document.getElementById("updatedAtLabel").textContent =
-          `Son güncelleme: ${data.generatedAt.replace("T", " ").slice(0, 16)} (TR)`;
+        if (!swipeDeck) {
+          swipeDeck = createSwipeDeck();
+        } else {
+          swipeDeck.sync();
+        }
+
+        const updatedTxt = `Güncelleme: ${data.generatedAt.replace("T", " ").slice(0, 16)} (TR)`;
+        document.getElementById("updatedAtLabel").textContent = updatedTxt;
+        const kpiMeta = document.getElementById("kpiPeriodMeta");
+        if (kpiMeta) kpiMeta.textContent = formatMonthLabel(data.ym);
 
         // Ay seçici
         monthSelect.innerHTML = "";
@@ -1758,19 +2486,25 @@
             s.chargingPct !== null ? `Şarjda: %${s.chargingPct} (${s.batterySamples} ölçüm)` : `${s.batterySamples} ölçüm`;
         } else {
           document.getElementById("kpiBattery").textContent = "—";
-          document.getElementById("kpiBatteryNote").textContent = "Android / Chromium bekleniyor";
+          document.getElementById("kpiBatteryNote").textContent = "Android / Chromium";
         }
 
+        const mobileMode = isCompactDeck();
+        const rowLimit = mobileMode ? 8 : 4;
         renderHourly(data.hourly || [], s.peakHour);
-        renderChannels(data.channels || []);
+        renderChannels(data.channels || [], rowLimit);
         renderDaily(data.daily || []);
 
         const d = data.dimensions || {};
-        renderBars("dimOs", d.os);
-        renderBars("dimBrowser", d.browser);
-        renderBars("dimTheme", d.theme, { mapLabel: (v) => THEME_LABELS[v] || v });
+        renderBars("dimOs", d.os, { limit: rowLimit });
+        renderBars("dimBrowser", d.browser, { limit: rowLimit });
+        renderBars("dimTheme", d.theme, {
+          limit: 2,
+          mapLabel: (v) => THEME_LABELS[v] || v,
+        });
         renderBars("dimLang", d.lang, {
-          mapLabel: (v) => `🗣️ Dil: ${v.toUpperCase()}`,
+          limit: mobileMode ? 5 : 2,
+          mapLabel: (v) => `🗣️ ${v.toUpperCase()}`,
           empty: "Dil verisi yok.",
         });
         renderCitiesWithGlobe(d.city);
