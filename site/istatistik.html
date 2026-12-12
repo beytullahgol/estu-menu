@@ -506,12 +506,11 @@
           return;
         }
         const total = items.reduce((acc, it) => acc + (Number(it.hits) || 0), 0) || 1;
-        const max = Math.max(...items.map((it) => Number(it.hits) || 0), 1);
 
         for (const it of items.slice(0, options.limit || 12)) {
           const hits = Number(it.hits) || 0;
           const pct = Math.round((hits / total) * 100);
-          const width = Math.max(4, Math.round((hits / max) * 100));
+          const width = hits > 0 ? Math.max(2, pct) : 0;
           const label = options.mapLabel ? options.mapLabel(it.val) : it.val;
           const row = document.createElement("div");
           row.innerHTML = `
@@ -533,17 +532,18 @@
           el.innerHTML = `<p class="empty-msg">Bu dönem için henüz kullanım kaydı yok.</p>`;
           return;
         }
-        const maxUsers = Math.max(...channels.map((c) => Number(c.active_users) || 0), 1);
+        const totalUsers = channels.reduce((acc, c) => acc + (Number(c.active_users) || 0), 0) || 1;
         for (const c of channels) {
           const users = Number(c.active_users) || 0;
           const hits = Number(c.total_hits) || 0;
-          const width = Math.max(5, Math.round((users / maxUsers) * 100));
+          const pct = Math.round((users / totalUsers) * 100);
+          const width = users > 0 ? Math.max(2, pct) : 0;
           const name = CHANNEL_LABELS[c.channel] || c.channel;
           const row = document.createElement("div");
           row.innerHTML = `
             <div class="bar-item-top">
               <span class="bar-item-name"></span>
-              <span class="bar-item-stat"><b>${users}</b> kullanıcı · ${hits} istek</span>
+              <span class="bar-item-stat"><b>${users}</b> kullanıcı (${pct}%) · ${hits} istek</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
           `;
