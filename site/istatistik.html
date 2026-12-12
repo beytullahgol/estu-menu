@@ -378,6 +378,149 @@
       text-align: center;
       line-height: 1.45;
     }
+
+    /* 3D Dönen Dünya Haritası (Şehir / Ülke) */
+    .globe-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .globe-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    .globe-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .globe-stage {
+      position: relative;
+      width: 296px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+    .globe-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .globe-canvas.is-dragging {
+      cursor: grabbing;
+    }
+    .globe-canvas.is-pin-hover {
+      cursor: pointer;
+    }
+    .globe-tooltip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, calc(-100% - 12px));
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(20, 22, 28, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 12px;
+      line-height: 1.3;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .globe-tooltip strong {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .globe-tooltip .gt-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3b30;
+      box-shadow: 0 0 8px #ff3b30;
+      flex-shrink: 0;
+    }
+    .globe-tooltip span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      font-variant-numeric: tabular-nums;
+    }
+    .globe-reset-btn {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      box-shadow: var(--shadow);
+      transition: color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .globe-reset-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .globe-reset-btn:active {
+      transform: scale(0.94);
+    }
+    .globe-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.35;
+    }
+    .city-row {
+      padding: 6px 8px;
+      margin: -4px -8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .city-row:hover,
+    .city-row.is-active {
+      background: var(--surface-subtle);
+    }
+    .city-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .city-pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e53935;
+      box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.2);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -492,17 +635,34 @@
 
         <section class="panel">
           <div class="panel-head">
-            <h2>📍 Şehir / Ülke</h2>
+            <h2>🎨 Tema</h2>
           </div>
-          <div id="dimCity" class="bar-list"></div>
+          <div id="dimTheme" class="bar-list"></div>
         </section>
 
         <section class="panel">
           <div class="panel-head">
-            <h2>🎨 Tema &amp; Dil</h2>
+            <h2>🗣️ Dil</h2>
           </div>
-          <div id="dimTheme" class="bar-list"></div>
-          <div id="dimLang" class="bar-list" style="margin-top:14px;"></div>
+          <div id="dimLang" class="bar-list"></div>
+        </section>
+
+        <section class="panel" style="grid-column: 1 / -1;">
+          <div class="panel-head">
+            <h2>🌍 Şehir / Ülke</h2>
+            <span id="cityMeta" class="panel-meta">Etkileşimli 3D küre</span>
+          </div>
+          <div class="globe-layout">
+            <div class="globe-col">
+              <div id="globeStage" class="globe-stage">
+                <canvas id="globeCanvas" class="globe-canvas" role="img" aria-label="Konumların kırmızı noktalarla işaretlendiği dönen 3D dünya"></canvas>
+                <div id="globeTooltip" class="globe-tooltip" hidden></div>
+                <button id="globeResetBtn" class="globe-reset-btn" type="button" title="Türkiye’ye odaklan" aria-label="Türkiye’ye odaklan">↻</button>
+              </div>
+              <div id="globeHint" class="globe-hint">Tutarak çevir · Kırmızı noktaların üzerine gel</div>
+            </div>
+            <div id="dimCity" class="bar-list"></div>
+          </div>
         </section>
 
         <section class="panel" style="grid-column: 1 / -1;">
@@ -866,6 +1026,696 @@
         }
       }
 
+      /* =========================================================
+         3D DÖNEN DÜNYA HARİTASI (Sıfır dış kütüphane · HiDPI Canvas)
+         ========================================================= */
+      const CITY_COORDS = {
+        // Türkiye — 81 il + sık görülen ilçeler
+        eskisehir: [39.7767, 30.5206], tepebasi: [39.79, 30.50], odunpazari: [39.76, 30.53],
+        istanbul: [41.0082, 28.9784], kadikoy: [40.99, 29.03], besiktas: [41.04, 29.00],
+        uskudar: [41.02, 29.02], sisli: [41.06, 28.99], fatih: [41.01, 28.95],
+        bakirkoy: [40.98, 28.87], pendik: [40.88, 29.23], kartal: [40.89, 29.19],
+        umraniye: [41.02, 29.12], atasehir: [40.98, 29.13], maltepe: [40.93, 29.13],
+        beyoglu: [41.03, 28.98], sariyer: [41.17, 29.05], basaksehir: [41.09, 28.80],
+        ankara: [39.9334, 32.8597], cankaya: [39.90, 32.86], kecioren: [40.00, 32.86],
+        yenimahalle: [39.97, 32.81], mamak: [39.92, 32.92], etimesgut: [39.95, 32.68],
+        izmir: [38.4237, 27.1428], bornova: [38.47, 27.22], karsiyaka: [38.46, 27.11],
+        konak: [38.42, 27.13], buca: [38.39, 27.17], cesme: [38.32, 26.30],
+        bursa: [40.1885, 29.0610], nilufer: [40.21, 28.95], osmangazi: [40.20, 29.06], inegol: [40.08, 29.51],
+        antalya: [36.8969, 30.7133], alanya: [36.54, 32.00],
+        adana: [37.0000, 35.3213], konya: [37.8746, 32.4932], gaziantep: [37.0662, 37.3833],
+        kocaeli: [40.8533, 29.8815], izmit: [40.76, 29.92], gebze: [40.80, 29.43],
+        mersin: [36.8121, 34.6415], tarsus: [36.92, 34.89],
+        kayseri: [38.7312, 35.4787], samsun: [41.2867, 36.3300], denizli: [37.7765, 29.0864],
+        sakarya: [40.7569, 30.3781], adapazari: [40.78, 30.40],
+        trabzon: [41.0027, 39.7168], malatya: [38.3552, 38.3095], erzurum: [39.9043, 41.2679],
+        diyarbakir: [37.9144, 40.2306], sanliurfa: [37.1674, 38.7955], urfa: [37.17, 38.79],
+        manisa: [38.6191, 27.4289], balikesir: [39.6484, 27.8826], bandirma: [40.35, 27.97],
+        kutahya: [39.4167, 29.9833], bilecik: [40.1451, 29.9799], bozuyuk: [39.91, 30.04],
+        afyonkarahisar: [38.7507, 30.5567], afyon: [38.75, 30.56],
+        bolu: [40.7392, 31.6089], mugla: [37.2153, 28.3636], bodrum: [37.03, 27.43], fethiye: [36.62, 29.12],
+        aydin: [37.8560, 27.8416], kusadasi: [37.86, 27.26],
+        tekirdag: [40.9781, 27.5117], corlu: [41.16, 27.80],
+        edirne: [41.6771, 26.5557], canakkale: [40.1553, 26.4142],
+        hatay: [36.2023, 36.1613], antakya: [36.20, 36.16], iskenderun: [36.59, 36.17],
+        kahramanmaras: [37.5858, 36.9371], maras: [37.59, 36.94],
+        sivas: [39.7477, 37.0179], elazig: [38.6810, 39.2264], van: [38.4942, 43.3800],
+        mardin: [37.3212, 40.7245], batman: [37.8812, 41.1351], isparta: [37.7648, 30.5566],
+        burdur: [37.7204, 30.2908], usak: [38.6823, 29.4082], yalova: [40.6500, 29.2667],
+        duzce: [40.8438, 31.1565], zonguldak: [41.4564, 31.7987], karabuk: [41.2061, 32.6204],
+        bartin: [41.6344, 32.3375], kastamonu: [41.3887, 33.7827], sinop: [42.0231, 35.1531],
+        corum: [40.5506, 34.9556], amasya: [40.6499, 35.8353], tokat: [40.3167, 36.5500],
+        ordu: [40.9839, 37.8764], giresun: [40.9128, 38.3895], rize: [41.0201, 40.5234],
+        artvin: [41.1828, 41.8183], kars: [40.6013, 43.0975], agri: [39.7191, 43.0503],
+        igdir: [39.9237, 44.0450], ardahan: [41.1105, 42.7022], erzincan: [39.7500, 39.5000],
+        tunceli: [39.1079, 39.5401], bingol: [38.8855, 40.4966], mus: [38.7432, 41.5064],
+        bitlis: [38.4006, 42.1095], siirt: [37.9333, 41.9500], sirnak: [37.5164, 42.4611],
+        hakkari: [37.5744, 43.7408], adiyaman: [37.7648, 38.2786], kilis: [36.7184, 37.1212],
+        osmaniye: [37.0742, 36.2478], nigde: [37.9667, 34.6833], aksaray: [38.3687, 34.0370],
+        nevsehir: [38.6244, 34.7239], kirsehir: [39.1425, 34.1709], kirikkale: [39.8468, 33.5153],
+        cankiri: [40.6013, 33.6134], yozgat: [39.8181, 34.8147], karaman: [37.1759, 33.2287],
+        gumushane: [40.4603, 39.4814], bayburt: [40.2552, 40.2249], kirklareli: [41.7333, 27.2167],
+        // Başlıca dünya şehirleri
+        london: [51.5074, -0.1278], manchester: [53.48, -2.24], dublin: [53.35, -6.26],
+        berlin: [52.5200, 13.4050], munich: [48.14, 11.58], frankfurt: [50.11, 8.68],
+        "frankfurt am main": [50.11, 8.68], hamburg: [53.55, 9.99], cologne: [50.94, 6.96],
+        stuttgart: [48.78, 9.18], dusseldorf: [51.23, 6.78],
+        amsterdam: [52.37, 4.90], rotterdam: [51.92, 4.48], brussels: [50.85, 4.35],
+        paris: [48.86, 2.35], lyon: [45.76, 4.84], marseille: [43.30, 5.37],
+        madrid: [40.42, -3.70], barcelona: [41.39, 2.17], lisbon: [38.72, -9.14],
+        rome: [41.90, 12.50], milan: [45.46, 9.19], zurich: [47.37, 8.54], geneva: [46.20, 6.14],
+        vienna: [48.21, 16.37], prague: [50.08, 14.44], warsaw: [52.23, 21.01],
+        budapest: [47.50, 19.04], bucharest: [44.43, 26.10], sofia: [42.70, 23.32],
+        athens: [37.98, 23.73], thessaloniki: [40.64, 22.94], stockholm: [59.33, 18.07],
+        oslo: [59.91, 10.75], copenhagen: [55.68, 12.57], helsinki: [60.17, 24.94],
+        kyiv: [50.45, 30.52], moscow: [55.76, 37.62], baku: [40.41, 49.87], tbilisi: [41.72, 44.83],
+        nicosia: [35.19, 33.38], lefkosa: [35.19, 33.38], girne: [35.34, 33.32], gazimagusa: [35.12, 33.94],
+        "new york": [40.71, -74.01], ashburn: [39.04, -77.49], washington: [38.91, -77.04],
+        boston: [42.36, -71.06], chicago: [41.88, -87.63], dallas: [32.78, -96.80],
+        miami: [25.76, -80.19], atlanta: [33.75, -84.39], seattle: [47.61, -122.33],
+        "san francisco": [37.77, -122.42], "san jose": [37.34, -121.89],
+        "mountain view": [37.39, -122.08], "los angeles": [34.05, -118.24],
+        "council bluffs": [41.26, -95.86], toronto: [43.65, -79.38], montreal: [45.50, -73.57],
+        vancouver: [49.28, -123.12], tokyo: [35.68, 139.65], seoul: [37.57, 126.98],
+        singapore: [1.35, 103.82], "hong kong": [22.32, 114.17], sydney: [-33.87, 151.21],
+        melbourne: [-37.81, 144.96], dubai: [25.20, 55.27], doha: [25.29, 51.53],
+        riyadh: [24.71, 46.68], cairo: [30.04, 31.24], "sao paulo": [-23.55, -46.63],
+        mumbai: [19.08, 72.88], bengaluru: [12.97, 77.59], beijing: [39.90, 116.41], shanghai: [31.23, 121.47],
+      };
+
+      const COUNTRY_COORDS = {
+        TR: [39.0, 35.2], US: [39.5, -98.3], DE: [51.2, 10.4], GB: [54.0, -2.5],
+        NL: [52.1, 5.3], FR: [46.6, 2.2], IT: [42.8, 12.8], ES: [40.4, -3.7],
+        CH: [46.8, 8.2], AT: [47.5, 14.5], BE: [50.5, 4.5], SE: [60.1, 18.6],
+        NO: [60.5, 8.5], DK: [56.2, 9.5], FI: [61.9, 25.7], PL: [51.9, 19.1],
+        CZ: [49.8, 15.5], RO: [45.9, 24.9], BG: [42.7, 25.5], GR: [39.1, 21.8],
+        UA: [48.4, 31.2], RU: [61.5, 95.0], AZ: [40.1, 47.6], GE: [42.3, 43.4],
+        CY: [35.1, 33.4], CA: [56.1, -106.3], MX: [23.6, -102.5], BR: [-14.2, -51.9],
+        AR: [-38.4, -63.6], AU: [-25.3, 133.8], NZ: [-40.9, 174.9], JP: [36.2, 138.3],
+        KR: [35.9, 127.8], CN: [35.9, 104.2], HK: [22.3, 114.2], TW: [23.7, 121.0],
+        SG: [1.35, 103.8], IN: [20.6, 79.0], ID: [-0.8, 113.9], TH: [15.9, 100.9],
+        VN: [14.1, 108.3], MY: [4.2, 101.9], PH: [12.9, 121.8], AE: [23.4, 53.8],
+        SA: [23.9, 45.1], QA: [25.3, 51.2], IL: [31.0, 34.8], EG: [26.8, 30.8],
+        ZA: [-30.6, 22.9], NG: [9.1, 8.7], KE: [-0.0, 37.9], IE: [53.1, -7.7],
+        PT: [39.4, -8.2], HU: [47.2, 19.5], SK: [48.7, 19.7], HR: [45.1, 15.2],
+        RS: [44.0, 21.0], BA: [43.9, 17.7], AL: [41.2, 20.2], MK: [41.6, 21.7],
+        MD: [47.4, 28.4], BY: [53.7, 27.9], KZ: [48.0, 66.9], UZ: [41.4, 64.6],
+        PK: [30.4, 69.3], IR: [32.4, 53.7], IQ: [33.2, 43.7], JO: [30.6, 36.2],
+        MA: [31.8, -7.1], TN: [33.9, 9.5], DZ: [28.0, 1.7], CL: [-35.7, -71.5],
+        CO: [4.6, -74.3], PE: [-9.2, -75.0],
+      };
+
+      function normalizeGeoKey(str) {
+        return String(str || "")
+          .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
+          .replace(/Ş/g, "s").replace(/ş/g, "s")
+          .replace(/Ğ/g, "g").replace(/ğ/g, "g")
+          .replace(/Ü/g, "u").replace(/ü/g, "u")
+          .replace(/Ö/g, "o").replace(/ö/g, "o")
+          .replace(/Ç/g, "c").replace(/ç/g, "c")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase().trim();
+      }
+
+      function resolveGeoCoord(label) {
+        const raw = String(label || "").trim();
+        if (!raw) return null;
+        const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
+        const cityNorm = normalizeGeoKey(parts[0] || "");
+        const countryCode = (parts.length > 1 ? parts[parts.length - 1] : raw).toUpperCase().trim();
+
+        if (cityNorm && CITY_COORDS[cityNorm]) {
+          return { lat: CITY_COORDS[cityNorm][0], lon: CITY_COORDS[cityNorm][1] };
+        }
+        if (COUNTRY_COORDS[countryCode]) {
+          // Aynı ülkeye düşen bilinmeyen ilçeleri üst üste bindirmemek için ufak sabit sapma
+          let hash = 0;
+          for (let i = 0; i < raw.length; i++) hash = (hash * 31 + raw.charCodeAt(i)) | 0;
+          const jLat = parts.length > 1 ? (((hash & 15) - 7.5) * 0.08) : 0;
+          const jLon = parts.length > 1 ? ((((hash >> 4) & 15) - 7.5) * 0.08) : 0;
+          return {
+            lat: COUNTRY_COORDS[countryCode][0] + jLat,
+            lon: COUNTRY_COORDS[countryCode][1] + jLon,
+          };
+        }
+        return null;
+      }
+
+      // Basitleştirilmiş kıta poligonları ([lon, lat]) — Fibonacci kara nokta matrisi üretimi için
+      const WORLD_LAND_POLYGONS = [
+        [[-168,66],[-162,70],[-140,70],[-125,70],[-110,68],[-95,62],[-82,63],[-78,53],[-64,60],[-55,52],[-66,44],[-70,42],[-75,35],[-81,25],[-83,30],[-90,29],[-97,26],[-96,19],[-88,21],[-84,10],[-78,8],[-80,9],[-85,11],[-93,15],[-105,20],[-112,30],[-117,32],[-124,40],[-124,49],[-135,57],[-152,60],[-166,60]],
+        [[-52,60],[-42,60],[-34,68],[-20,76],[-22,82],[-48,83],[-68,77],[-56,70]],
+        [[-78,9],[-70,12],[-60,8],[-50,0],[-35,-6],[-38,-14],[-41,-22],[-48,-28],[-54,-35],[-62,-39],[-66,-46],[-68,-55],[-74,-52],[-73,-40],[-71,-30],[-71,-18],[-81,-5],[-79,2]],
+        [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[6,53],[9,55],[10,58],[5,61],[12,67],[20,70],[30,70],[40,66],[50,67],[60,68],[60,55],[50,48],[40,47],[36,45],[29,46],[28,41],[26,41],[23,38],[20,40],[16,44],[13,45],[18,40],[15,38],[10,44],[5,43],[3,42],[-5,36]],
+        [[-6,50],[1,51],[1,54],[-2,58],[-6,58],[-5,54]],
+        [[-10,51.5],[-6,51.8],[-6,55.2],[-10,54.8]],
+        [[-24,63.5],[-13.5,64],[-14,66.4],[-24,66]],
+        [[26,40],[29,41.3],[35,42],[41.5,41.5],[44.5,39.5],[44.5,37.3],[40,37],[36,36.2],[32,36.3],[27,37],[26,38.8]],
+        [[-17,15],[-13,28],[-6,36],[10,37],[11,33],[25,32],[33,31],[39,20],[43,12],[51,12],[49,5],[41,-2],[40,-14],[35,-24],[28,-33],[18,-34],[15,-26],[12,-14],[9,-4],[9,4],[2,6],[-8,5],[-16,11]],
+        [[44,-25],[47,-25],[50,-14],[49,-12],[44,-18]],
+        [[26,40],[29,41.3],[35,42],[41.5,41.5],[48,40],[50,46],[60,55],[60,68],[75,72],[105,76],[135,72],[165,67],[176,65],[162,56],[155,51],[141,54],[136,44],[129,40],[126,35],[121,39],[118,37],[122,31],[118,24],[110,20],[108,12],[103,2],[100,6],[98,16],[91,22],[86,21],[80,10],[77,8],[72,20],[67,25],[60,25],[56,26],[50,29],[48,30],[59,22],[52,15],[44,13],[39,21],[35,29],[36,36.2],[32,36.3],[27,37]],
+        [[130,31],[136,34],[141,36],[145,43],[141,45],[139,39],[131,34]],
+        [[95,5],[105,-6],[115,-8],[125,-8],[120,-2],[106,-1]],
+        [[114,-22],[122,-17],[131,-12],[136,-13],[142,-11],[146,-18],[153,-27],[150,-37],[140,-38],[132,-32],[122,-34],[115,-34],[113,-26]],
+        [[167,-46],[174,-41],[178,-37],[173,-35],[170,-43]],
+      ];
+
+      function pointInPoly(lon, lat, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi) {
+            inside = !inside;
+          }
+        }
+        return inside;
+      }
+
+      function buildLandDots(samples = 2800) {
+        const dots = [];
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < samples; i++) {
+          const y = 1 - (i / (samples - 1)) * 2;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i;
+          const x = Math.cos(theta) * r;
+          const z = Math.sin(theta) * r;
+          const lat = Math.asin(y) * (180 / Math.PI);
+          const lon = Math.atan2(x, z) * (180 / Math.PI);
+          let isLand = false;
+          for (let k = 0; k < WORLD_LAND_POLYGONS.length; k++) {
+            if (pointInPoly(lon, lat, WORLD_LAND_POLYGONS[k])) {
+              isLand = true;
+              break;
+            }
+          }
+          if (isLand) dots.push([x, y, z]);
+        }
+        return dots;
+      }
+
+      const TO_RAD = Math.PI / 180;
+      const DEFAULT_ROT_LON = 32 * TO_RAD; // Başlangıçta Türkiye / Eskişehir odaklı
+      const DEFAULT_ROT_LAT = 36 * TO_RAD;
+
+      let globeController = null;
+
+      function createGlobeController() {
+        const stage = document.getElementById("globeStage");
+        const canvas = document.getElementById("globeCanvas");
+        const tooltip = document.getElementById("globeTooltip");
+        const resetBtn = document.getElementById("globeResetBtn");
+        if (!stage || !canvas) return null;
+
+        const ctx = canvas.getContext("2d");
+        const landDots = buildLandDots(2800);
+        const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+        let rotLon = DEFAULT_ROT_LON;
+        let rotLat = DEFAULT_ROT_LAT;
+        let velLon = 0;
+        let velLat = 0;
+        let targetRot = null;
+
+        let isHovering = false;
+        let isDragging = false;
+        let dragMoved = false;
+        let lastPx = 0;
+        let lastPy = 0;
+        let pointerX = -999;
+        let pointerY = -999;
+
+        let markers = [];
+        let projectedMarkers = [];
+        let hoveredMarker = null;
+        let activeMarker = null;
+        let activeClearTimer = null;
+        let sizeCss = 296;
+
+        function syncCanvasSize() {
+          const rect = stage.getBoundingClientRect();
+          const s = Math.max(220, Math.round(rect.width || 296));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== Math.round(s * dpr) || canvas.height !== Math.round(s * dpr)) {
+            canvas.width = Math.round(s * dpr);
+            canvas.height = Math.round(s * dpr);
+          }
+          sizeCss = s;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function projectVec(ux, uy, uz, cY, sY, cX, sX) {
+          const x1 = ux * cY - uz * sY;
+          const z1 = ux * sY + uz * cY;
+          const y2 = uy * cX - z1 * sX;
+          const z2 = uy * sX + z1 * cX;
+          return [x1, y2, z2];
+        }
+
+        function updateTooltip(marker) {
+          if (!tooltip) return;
+          if (!marker || marker.z <= -0.05) {
+            tooltip.hidden = true;
+            return;
+          }
+          tooltip.hidden = false;
+          tooltip.innerHTML = "";
+          const strong = document.createElement("strong");
+          const dot = document.createElement("span");
+          dot.className = "gt-dot";
+          strong.appendChild(dot);
+          strong.appendChild(document.createTextNode(marker.label));
+          const sub = document.createElement("span");
+          sub.textContent = `${marker.hits} istek (%${marker.sharePct})`;
+          tooltip.appendChild(strong);
+          tooltip.appendChild(sub);
+
+          const clampedX = Math.max(66, Math.min(sizeCss - 66, marker.sx));
+          const clampedY = Math.max(46, Math.min(sizeCss - 12, marker.sy));
+          tooltip.style.left = `${clampedX.toFixed(1)}px`;
+          tooltip.style.top = `${clampedY.toFixed(1)}px`;
+        }
+
+        function hitTest(mx, my) {
+          let best = null;
+          let bestDist = Infinity;
+          for (const m of projectedMarkers) {
+            if (m.z <= -0.05) continue;
+            const dx = mx - m.sx;
+            const dy = my - m.sy;
+            const d = Math.hypot(dx, dy);
+            const hitR = Math.max(14, m.r + 7);
+            if (d <= hitR && d < bestDist) {
+              bestDist = d;
+              best = m;
+            }
+          }
+          return best;
+        }
+
+        function draw(nowMs) {
+          syncCanvasSize();
+          const cx = sizeCss / 2;
+          const cy = sizeCss / 2;
+          const R = sizeCss * 0.43;
+          const isDark = darkMedia.matches;
+
+          // 1) Dönüş güncellemesi
+          if (targetRot) {
+            let dLon = ((targetRot.lon - rotLon + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+            const dLat = targetRot.lat - rotLat;
+            rotLon += dLon * 0.12;
+            rotLat += dLat * 0.12;
+            if (Math.abs(dLon) < 0.004 && Math.abs(dLat) < 0.004) {
+              rotLon = targetRot.lon;
+              rotLat = targetRot.lat;
+              targetRot = null;
+            }
+          } else if (!isDragging) {
+            if (Math.abs(velLon) > 0.0002 || Math.abs(velLat) > 0.0002) {
+              rotLon += velLon;
+              rotLat = Math.max(-1.15, Math.min(1.15, rotLat + velLat));
+              velLon *= 0.92;
+              velLat *= 0.92;
+            } else if (!isHovering && !activeMarker) {
+              rotLon += 0.0028;
+            }
+          }
+
+          ctx.clearRect(0, 0, sizeCss, sizeCss);
+
+          // 2) Atmosferik dış parıltı
+          const halo = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.15);
+          halo.addColorStop(0, isDark ? "rgba(217, 75, 58, 0.14)" : "rgba(145, 29, 14, 0.10)");
+          halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 1.15, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 3) 3D okyanus küresi gölgelendirmesi
+          const sphereGrad = ctx.createRadialGradient(
+            cx - R * 0.34,
+            cy - R * 0.34,
+            R * 0.08,
+            cx,
+            cy,
+            R
+          );
+          if (isDark) {
+            sphereGrad.addColorStop(0, "#273042");
+            sphereGrad.addColorStop(0.58, "#181d29");
+            sphereGrad.addColorStop(1, "#0f121a");
+          } else {
+            sphereGrad.addColorStop(0, "#ffffff");
+            sphereGrad.addColorStop(0.55, "#f0ece3");
+            sphereGrad.addColorStop(1, "#ddd6c7");
+          }
+          ctx.fillStyle = sphereGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fill();
+
+          const cY = Math.cos(rotLon);
+          const sY = Math.sin(rotLon);
+          const cX = Math.cos(rotLat);
+          const sX = Math.sin(rotLat);
+
+          // 4) İnce enlem / boylam ağ çizgileri (graticule)
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.clip();
+
+          ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(24, 26, 31, 0.07)";
+          ctx.lineWidth = 0.8;
+          for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
+            const p = latDeg * TO_RAD;
+            const cP = Math.cos(p), sP = Math.sin(p);
+            let started = false;
+            ctx.beginPath();
+            for (let lonDeg = -180; lonDeg <= 180; lonDeg += 6) {
+              const l = lonDeg * TO_RAD;
+              const [vx, vy, vz] = projectVec(cP * Math.sin(l), sP, cP * Math.cos(l), cY, sY, cX, sX);
+              if (vz > 0) {
+                const sx = cx + vx * R;
+                const sy = cy - vy * R;
+                if (!started) { ctx.moveTo(sx, sy); started = true; }
+                else ctx.lineTo(sx, sy);
+              } else {
+                started = false;
+              }
+            }
+            ctx.stroke();
+          }
+          for (let lonDeg = -180; lonDeg < 180; lonDeg += 30) {
+            const l = lonDeg * TO_RAD;
+            const sL = Math.sin(l), cL = Math.cos(l);
+            let started = false;
+            ctx.beginPath();
+            for (let latDeg = -84; latDeg <= 84; latDeg += 6) {
+              const p = latDeg * TO_RAD;
+              const cP = Math.cos(p), sP = Math.sin(p);
+              const [vx, vy, vz] = projectVec(cP * sL, sP, cP * cL, cY, sY, cX, sX);
+              if (vz > 0) {
+                const sx = cx + vx * R;
+                const sy = cy - vy * R;
+                if (!started) { ctx.moveTo(sx, sy); started = true; }
+                else ctx.lineTo(sx, sy);
+              } else {
+                started = false;
+              }
+            }
+            ctx.stroke();
+          }
+
+          // 5) Fibonacci kara nokta matrisi (kıtalar)
+          const landRgb = isDark ? "162, 179, 206" : "94, 86, 74";
+          for (let i = 0; i < landDots.length; i++) {
+            const d = landDots[i];
+            const [vx, vy, vz] = projectVec(d[0], d[1], d[2], cY, sY, cX, sX);
+            if (vz < -0.15) continue;
+            const sx = cx + vx * R;
+            const sy = cy - vy * R;
+            if (vz <= 0) {
+              ctx.fillStyle = `rgba(${landRgb}, 0.06)`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, 1.0, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              const alpha = 0.28 + vz * 0.56;
+              const dotR = 1.05 + vz * 1.05;
+              ctx.fillStyle = `rgba(${landRgb}, ${alpha.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          // 6) Küre dış çerçevesi
+          ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(24, 26, 31, 0.14)";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // 7) Kırmızı konum işaretçileri
+          projectedMarkers = markers.map((m) => {
+            const [vx, vy, vz] = projectVec(m.ux, m.uy, m.uz, cY, sY, cX, sX);
+            return {
+              ...m,
+              sx: cx + vx * R,
+              sy: cy - vy * R,
+              z: vz,
+            };
+          });
+          projectedMarkers.sort((a, b) => a.z - b.z);
+
+          if (!isDragging && isHovering) {
+            hoveredMarker = hitTest(pointerX, pointerY);
+            canvas.classList.toggle("is-pin-hover", Boolean(hoveredMarker));
+          } else if (!isHovering) {
+            hoveredMarker = null;
+            canvas.classList.remove("is-pin-hover");
+          }
+
+          const pulse = (Math.sin(nowMs * 0.0042) + 1) * 0.5;
+          const focusPin = hoveredMarker || activeMarker;
+
+          for (const m of projectedMarkers) {
+            const isFocused = focusPin && focusPin.label === m.label;
+            if (m.z <= -0.05) {
+              // Arka yarımküredeki nokta çok silik ipucu olarak
+              ctx.fillStyle = "rgba(229, 57, 53, 0.14)";
+              ctx.beginPath();
+              ctx.arc(m.sx, m.sy, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+              continue;
+            }
+
+            const depthAlpha = Math.min(1, 0.45 + Math.max(0, m.z) * 0.65);
+            const baseR = isFocused ? m.r + 1.8 : m.r;
+
+            // Nabız atan kırmızı halka
+            const ringR = baseR + 2.5 + pulse * (isFocused ? 9 : 6.5);
+            ctx.strokeStyle = `rgba(235, 47, 47, ${((1 - pulse) * 0.55 * depthAlpha).toFixed(2)})`;
+            ctx.lineWidth = isFocused ? 2 : 1.4;
+            ctx.beginPath();
+            ctx.arc(m.sx, m.sy, ringR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Yumuşak kırmızı parıltı
+            const glow = ctx.createRadialGradient(m.sx, m.sy, 0, m.sx, m.sy, baseR * 2.4);
+            glow.addColorStop(0, `rgba(255, 59, 48, ${(0.55 * depthAlpha).toFixed(2)})`);
+            glow.addColorStop(1, "rgba(255, 59, 48, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(m.sx, m.sy, baseR * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ana kırmızı çekirdek + beyaz kenarlık
+            ctx.fillStyle = isFocused ? "#ff2d20" : "#e53935";
+            ctx.globalAlpha = depthAlpha;
+            ctx.beginPath();
+            ctx.arc(m.sx, m.sy, baseR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = isFocused ? 2 : 1.4;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+
+          if (isDragging) {
+            updateTooltip(null);
+          } else {
+            const shown = hoveredMarker || (activeMarker ? projectedMarkers.find((p) => p.label === activeMarker.label) : null);
+            updateTooltip(shown);
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        // Etkileşimler: fare gelince dur, tutarak çevir, nokta üstünde sayı göster
+        canvas.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse") {
+            isHovering = true;
+          }
+        });
+
+        canvas.addEventListener("pointerleave", () => {
+          if (!isDragging) {
+            isHovering = false;
+            pointerX = -999;
+            pointerY = -999;
+            hoveredMarker = null;
+            canvas.classList.remove("is-pin-hover");
+          }
+        });
+
+        canvas.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          dragMoved = false;
+          targetRot = null;
+          activeMarker = null;
+          clearTimeout(activeClearTimer);
+          velLon = 0;
+          velLat = 0;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          canvas.classList.add("is-dragging");
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointerX = e.clientX - rect.left;
+          pointerY = e.clientY - rect.top;
+
+          if (!isDragging) return;
+          const dx = e.clientX - lastPx;
+          const dy = e.clientY - lastPy;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+
+          const sens = 0.0085;
+          velLon = -dx * sens;
+          velLat = dy * sens;
+          rotLon += velLon;
+          rotLat = Math.max(-1.15, Math.min(1.15, rotLat + velLat));
+        });
+
+        function endDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          canvas.classList.remove("is-dragging");
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          const rect = canvas.getBoundingClientRect();
+          const inside =
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom;
+          if (!inside) {
+            isHovering = false;
+            pointerX = -999;
+            pointerY = -999;
+            hoveredMarker = null;
+            canvas.classList.remove("is-pin-hover");
+          }
+          if (!dragMoved) {
+            // Dokunma / tıklama ile kırmızı noktayı seç
+            const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+            if (hit) {
+              activeMarker = hit;
+              clearTimeout(activeClearTimer);
+              activeClearTimer = setTimeout(() => { activeMarker = null; }, 5000);
+            } else {
+              activeMarker = null;
+            }
+          }
+        }
+        canvas.addEventListener("pointerup", endDrag);
+        canvas.addEventListener("pointercancel", endDrag);
+
+        resetBtn?.addEventListener("click", () => {
+          activeMarker = null;
+          velLon = 0;
+          velLat = 0;
+          targetRot = { lon: DEFAULT_ROT_LON, lat: DEFAULT_ROT_LAT };
+        });
+
+        requestAnimationFrame(draw);
+
+        return {
+          setLocations(items) {
+            const total = (items || []).reduce((acc, it) => acc + (Number(it.hits) || 0), 0) || 1;
+            const maxHits = Math.max(...(items || []).map((it) => Number(it.hits) || 0), 1);
+            markers = [];
+            for (const it of items || []) {
+              const hits = Number(it.hits) || 0;
+              if (!hits) continue;
+              const coord = resolveGeoCoord(it.val);
+              if (!coord) continue;
+              const phi = coord.lat * TO_RAD;
+              const lam = coord.lon * TO_RAD;
+              markers.push({
+                label: it.val,
+                hits,
+                sharePct: Math.round((hits / total) * 100),
+                lat: coord.lat,
+                lon: coord.lon,
+                ux: Math.cos(phi) * Math.sin(lam),
+                uy: Math.sin(phi),
+                uz: Math.cos(phi) * Math.cos(lam),
+                r: 4 + Math.sqrt(hits / maxHits) * 4.5,
+              });
+            }
+            activeMarker = null;
+          },
+          focusLocation(label) {
+            const found = markers.find((m) => m.label === label);
+            if (!found) return;
+            velLon = 0;
+            velLat = 0;
+            targetRot = { lon: found.lon * TO_RAD, lat: Math.max(-1.1, Math.min(1.1, found.lat * TO_RAD)) };
+            activeMarker = found;
+            clearTimeout(activeClearTimer);
+            activeClearTimer = setTimeout(() => { activeMarker = null; }, 4500);
+          },
+        };
+      }
+
+      function renderCitiesWithGlobe(cityItems) {
+        if (!globeController) {
+          globeController = createGlobeController();
+        }
+        const items = cityItems || [];
+        globeController?.setLocations(items);
+
+        const el = document.getElementById("dimCity");
+        const meta = document.getElementById("cityMeta");
+        const hint = document.getElementById("globeHint");
+        if (!el) return;
+
+        el.innerHTML = "";
+        if (!items.length) {
+          if (meta) meta.textContent = "Etkileşimli 3D küre";
+          if (hint) hint.textContent = "Konum verisi geldikçe kırmızı noktalar belirecek";
+          el.innerHTML = `<p class="empty-msg">Henüz konum verisi yok.</p>`;
+          return;
+        }
+
+        const total = items.reduce((acc, it) => acc + (Number(it.hits) || 0), 0) || 1;
+        if (meta) meta.textContent = `${items.length} konum · ${total.toLocaleString("tr-TR")} istek`;
+        if (hint) hint.textContent = "Üzerine gelince durur · Tutarak çevir · Noktalara gel";
+
+        for (const it of items.slice(0, 10)) {
+          const hits = Number(it.hits) || 0;
+          const pct = Math.round((hits / total) * 100);
+          const width = hits > 0 ? Math.max(2, pct) : 0;
+          const row = document.createElement("div");
+          row.className = "city-row";
+          row.title = `${it.val} konumuna odaklan`;
+          row.innerHTML = `
+            <div class="bar-item-top">
+              <span class="bar-item-name city-name-wrap"><span class="city-pin-dot"></span><span class="city-label-txt"></span></span>
+              <span class="bar-item-stat">${hits} (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
+          `;
+          row.querySelector(".city-label-txt").textContent = it.val;
+          row.addEventListener("click", () => {
+            el.querySelectorAll(".city-row.is-active").forEach((r) => r.classList.remove("is-active"));
+            row.classList.add("is-active");
+            globeController?.focusLocation(it.val);
+          });
+          el.appendChild(row);
+        }
+      }
+
       function renderDashboard(data) {
         showDash();
         document.getElementById("updatedAtLabel").textContent =
@@ -918,12 +1768,12 @@
         const d = data.dimensions || {};
         renderBars("dimOs", d.os);
         renderBars("dimBrowser", d.browser);
-        renderBars("dimCity", d.city);
         renderBars("dimTheme", d.theme, { mapLabel: (v) => THEME_LABELS[v] || v });
         renderBars("dimLang", d.lang, {
           mapLabel: (v) => `🗣️ Dil: ${v.toUpperCase()}`,
           empty: "Dil verisi yok.",
         });
+        renderCitiesWithGlobe(d.city);
         renderBattery(d.battery, d.charging);
       }
 
