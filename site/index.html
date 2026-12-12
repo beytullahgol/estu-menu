@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#911D0E">
+  <meta name="description" content="Eskişehir Teknik Üniversitesi (ESTÜ) Ana Yemekhane ve Akademik Kulüp günlük yemek listesi.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ESTÜ Menü">
+  <title>ESTÜ Yemekhane Menüsü</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="32" height="32">
+        <span>
+          ESTÜ Menü
+          <span class="brand-sub">Ana Yemekhane &amp; Akademik Kulüp</span>
+        </span>
+      </a>
+      <nav class="top-actions" aria-label="Üst menü">
+        <button id="installBtn" class="btn btn-primary" type="button" hidden>Uygulamayı Yükle</button>
+        <a class="btn" href="./kurulum.html">Telefona Ekle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="iosInstallBanner" class="install-banner" aria-label="Ana ekrana ekle">
+      <div class="install-banner-text">
+        <strong>iPhone Ana Ekranına Ekle</strong>
+        <span>Safari’de alt ortadaki <b>Paylaş</b> simgesine dokunup <b>Ana Ekrana Ekle</b>’yi seçin; internet yokken bile çalışır.</span>
+      </div>
+      <div class="install-banner-actions">
+        <a class="btn" href="./kurulum.html#ios">Rehber</a>
+        <button id="dismissIosBanner" class="btn btn-ghost" type="button" aria-label="Kapat">Kapat</button>
+      </div>
+    </section>
+
+    <section class="date-panel" aria-label="Tarih seçici">
+      <div class="date-header">
+        <div class="date-title-group">
+          <h1 id="selectedDateHeading">Yükleniyor…</h1>
+          <p id="selectedDateMeta" class="date-subtitle">Türkiye saatiyle güncel menü</p>
+        </div>
+        <div class="date-nav">
+          <button id="prevDayBtn" class="btn btn-icon" type="button" aria-label="Önceki gün" title="Önceki gün">‹</button>
+          <button id="todayBtn" class="btn" type="button">Bugün</button>
+          <button id="nextDayBtn" class="btn btn-icon" type="button" aria-label="Sonraki gün" title="Sonraki gün">›</button>
+        </div>
+      </div>
+      <div id="weekStrip" class="week-strip" role="tablist" aria-label="Haftanın günleri"></div>
+    </section>
+
+    <div id="statusNote" class="status-note" role="status" aria-live="polite"></div>
+
+    <section class="menu-grid" aria-label="Günün menüleri">
+      <article class="menu-card">
+        <div class="card-head">
+          <h2>Ana Yemekhane</h2>
+          <span id="mainMeta" class="card-meta">Aylık menü</span>
+        </div>
+        <ul id="mainList" class="menu-list">
+          <li class="empty-state">Menü yükleniyor…</li>
+        </ul>
+        <div class="card-foot">
+          <span>* işaretli yemekler etsizdir</span>
+          <a id="mainSourceLink" href="https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler" target="_blank" rel="noopener noreferrer">ESTÜ Kaynağı ↗</a>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="card-head">
+          <h2>Akademik Kulüp</h2>
+          <label class="toggle-label">
+            <input id="showPricesToggle" type="checkbox" checked>
+            Fiyatları göster
+          </label>
+        </div>
+        <ul id="clubList" class="menu-list">
+          <li class="empty-state">Menü yükleniyor…</li>
+        </ul>
+        <div class="card-foot">
+          <span id="clubMeta">Servis: 12.00 – 14.00</span>
+          <a id="clubSourceLink" href="https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu" target="_blank" rel="noopener noreferrer">ESTÜ Kaynağı ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="quick-links" aria-label="Kurulum ve veri bağlantıları">
+      <p><strong>Telefonunuza tek dokunuşla ekleyin:</strong> Android/iOS uygulama, iPhone Kestirmesi veya otomatik Takvim aboneliği.</p>
+      <div class="quick-links-actions">
+        <a class="btn btn-primary" href="./kurulum.html">Kurulum Rehberi</a>
+        <a class="btn" href="webcal://beytullahgol.github.io/estu-menu/estu-menu.ics">Takvime Abone Ol</a>
+        <a class="btn" href="./data/menu.json">menu.json</a>
+        <a class="btn" href="./data/calendar.json">calendar.json</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="updatedFooter">Veri kaynağı: ESTÜ SKS Daire Başkanlığı</span>
+    <span>
+      <a href="https://github.com/beytullahgol/estu-menu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      ·
+      <a href="./kurulum.html">Kurulum</a>
+    </span>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

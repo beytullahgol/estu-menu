@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 156" width="880" height="156" role="img" aria-label="ESTÜ Menü Çalışma Akışı">
+  <defs>
+    <style>
+      .t { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -28; }
+      }
+      @keyframes dotTravel1 {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(62px); opacity: 0; }
+      }
+      @keyframes dotTravel2 {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(62px); opacity: 0; }
+      }
+      .flow-line { stroke-dasharray: 7 7; animation: dashFlow 1.4s linear infinite; }
+      .p1 { animation: dotTravel1 2.2s ease-in-out infinite; }
+      .p2 { animation: dotTravel2 2.2s ease-in-out infinite 0.7s; }
+    </style>
+  </defs>
+
+  <rect width="880" height="156" rx="18" fill="#181A1F"/>
+
+  <!-- Adım 1 -->
+  <rect x="24" y="24" width="236" height="108" rx="14" fill="#23262E" stroke="#353A45" stroke-width="1.2"/>
+  <rect x="40" y="38" width="32" height="32" rx="9" fill="#911D0E"/>
+  <text x="56" y="59" text-anchor="middle" class="t" font-size="16">🏛️</text>
+  <text x="82" y="52" class="t" font-size="14" font-weight="700" fill="#FFFFFF">1. ESTÜ Resmi Sitesi</text>
+  <text x="82" y="69" class="t" font-size="11.5" fill="#A5ABB7">Sadece yeni liste gelince okunur</text>
+  <text x="40" y="96" class="t" font-size="11.5" fill="#D4D8E0">• Ana Yemekhane: Ayda 1 PDF</text>
+  <text x="40" y="114" class="t" font-size="11.5" fill="#D4D8E0">• Akademik Kulüp: Haftada 1 HTML</text>
+
+  <!-- Ok 1 -->
+  <line class="flow-line" x1="266" y1="78" x2="318" y2="78" stroke="#D94B3A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="318,72 328,78 318,84" fill="#D94B3A"/>
+  <circle class="p1" cx="266" cy="78" r="4" fill="#FF8C7A"/>
+
+  <!-- Adım 2 -->
+  <rect x="332" y="24" width="216" height="108" rx="14" fill="#23262E" stroke="#353A45" stroke-width="1.2"/>
+  <rect x="348" y="38" width="32" height="32" rx="9" fill="#2F3747"/>
+  <text x="364" y="59" text-anchor="middle" class="t" font-size="16">⚙️</text>
+  <text x="390" y="52" class="t" font-size="14" font-weight="700" fill="#FFFFFF">2. GitHub + Worker</text>
+  <text x="390" y="69" class="t" font-size="11.5" fill="#A5ABB7">Ayrıştırır · Anlık sunar</text>
+  <text x="348" y="96" class="t" font-size="11.5" fill="#D4D8E0">• Actions → calendar.json</text>
+  <text x="348" y="114" class="t" font-size="11.5" fill="#D4D8E0">• Cloudflare Worker → 0 gecikme</text>
+
+  <!-- Ok 2 -->
+  <line class="flow-line" x1="554" y1="78" x2="606" y2="78" stroke="#D94B3A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="606,72 616,78 606,84" fill="#D94B3A"/>
+  <circle class="p2" cx="554" cy="78" r="4" fill="#FF8C7A"/>
+
+  <!-- Adım 3 -->
+  <rect x="620" y="24" width="236" height="108" rx="14" fill="#23262E" stroke="#911D0E" stroke-width="1.5"/>
+  <rect x="636" y="38" width="32" height="32" rx="9" fill="#1C6B3A"/>
+  <text x="652" y="59" text-anchor="middle" class="t" font-size="16">📱</text>
+  <text x="678" y="52" class="t" font-size="14" font-weight="700" fill="#FFFFFF">3. Senin Telefonun</text>
+  <text x="678" y="69" class="t" font-size="11.5" fill="#A5ABB7">Sıfır gecikme, çevrimdışı destek</text>
+  <text x="636" y="96" class="t" font-size="11.5" fill="#D4D8E0">• Android &amp; iPhone Uygulama</text>
+  <text x="636" y="114" class="t" font-size="11.5" fill="#D4D8E0">• Siri Kestirmesi &amp; Takvim</text>
+</svg>

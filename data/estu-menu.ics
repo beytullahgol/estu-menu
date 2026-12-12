@@ -1,0 +1,280 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//beytullahgol//ESTU Yemekhane Menusu//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ESTÜ Yemek Menüsü
+X-WR-CALDESC:Eskişehir Teknik Üniversitesi Ana Yemekhane ve Akademik Kul
+ üp günlük menüleri
+X-WR-TIMEZONE:Europe/Istanbul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:estu-menu-2026-12-01@beytullahgol.github.io
+DTSTAMP:20261201T050000Z
+DTSTART:20261201T083000Z
+DTEND:20261201T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• YAYLA ÇORBA\n• FIRINDA TAVUK+SEBZE GARN.
+ \n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• MEYVE\n\nDetaylar: https://be
+ ytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-02@beytullahgol.github.io
+DTSTAMP:20261202T050000Z
+DTSTART:20261202T083000Z
+DTEND:20261202T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• DOMATES ÇORBA\n• ETLİ BAMYA YEMEĞİ\n
+ • ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MAKARNA\n• SUPANGLE\n\nDetaylar: 
+ https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-03@beytullahgol.github.io
+DTSTAMP:20261203T050000Z
+DTSTART:20261203T083000Z
+DTEND:20261203T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• SEBZE ÇORBA\n• SAHAN KÖFTE\n• PATATES
+  YEMEĞİ*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• YOĞURT\n\nDetaylar: h
+ ttps://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-04@beytullahgol.github.io
+DTSTAMP:20261204T050000Z
+DTSTART:20261204T083000Z
+DTEND:20261204T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• MERCİMEK ÇORBA\n• FIRINDA BALIK+ROKA\n
+ • ETSİZ KAPUSKA*\n• PİYAZ\n• İRMİK HELVASI\n\nDetaylar: https://
+ beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-07@beytullahgol.github.io
+DTSTAMP:20261207T050000Z
+DTSTART:20261207T083000Z
+DTEND:20261207T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• TARHANA ÇORBA\n• KIYMALI TAZE FASULYE\n
+ • ZY. TAZE FASULYE*\n• PİRİNÇ PİLAVI\n• AYRAN\n\nAKADEMİK KULÜ
+ P:\n• Kıymalı Arpa Şehriye Çorbası — 115 ₺\n• Izgara Antrikot
+  — 450 ₺\n• Mantarlı Piliç Pirzola — 260 ₺\n• Ayvalı Kerevi
+ z Yemeği — 150 ₺\n• Pirinç Pilavı (Tereyağlı) — 90 ₺\n\nDet
+ aylar: https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-08@beytullahgol.github.io
+DTSTAMP:20261208T050000Z
+DTSTART:20261208T083000Z
+DTEND:20261208T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• TERBİYELİ ŞEHRİYE ÇORBA\n• MANTARLI 
+ TAVUK ROTİ\n• MANTAR SOTE*\n• ŞEHRİYELİ BULGUR PİLAVI\n• MEVSİ
+ M SALATA\n\nAKADEMİK KULÜP:\n• Sebzeli Tavuk Suyu Çorbası — 115 
+ ₺\n• Mantılı Kebap — 400 ₺\n• Izgara Kanat — 260 ₺\n• Is
+ panak Yemeği — 150 ₺\n• Kuskus — 90 ₺\n\nDetaylar: https://beyt
+ ullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-09@beytullahgol.github.io
+DTSTAMP:20261209T050000Z
+DTSTART:20261209T083000Z
+DTEND:20261209T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• BROKOLİ ÇORBA\n• ROSTO KÖFTE\n• BEZE
+ LYE YEMEĞİ*\n• TEREYAĞLI ERİŞTE\n• MEYVE\n\nAKADEMİK KULÜP:\n
+ • Kaşarlı Köz Domates Çorbası — 90 ₺\n• Arnavut Ciğeri — 3
+ 20 ₺\n• Püreli Piliç Kavurma — 260 ₺\n• Barbunya Yemeği — 1
+ 50 ₺\n• Bulgur Pilavı — 90 ₺\n\nDetaylar: https://beytullahgol.gi
+ thub.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-10@beytullahgol.github.io
+DTSTAMP:20261210T050000Z
+DTSTART:20261210T083000Z
+DTEND:20261210T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• MERCİMEK ÇORBA\n• ALİNAZİK\n• ZY. P
+ IRASA YEMEĞİ*\n• NOHUTLU PİRİNÇ PİLAVI\n• MEYVE SUYU\n\nAKADEMİ
+ K KULÜP:\n• Ezogelin Çorbası — 90 ₺\n• Levrek — 375 ₺\n• 
+ Etli Keşkek Kebabı — 400 ₺\n• Pırasa Yemeği — 150 ₺\n• Spa
+ getti (Soslu) — 90 ₺\n\nDetaylar: https://beytullahgol.github.io/estu-
+ menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-11@beytullahgol.github.io
+DTSTAMP:20261211T050000Z
+DTSTART:20261211T083000Z
+DTEND:20261211T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• TOYGA ÇORBA\n• KIYMALI KARNABAHAR GRATEN
+ \n• KAŞARLI KARNABAHAR GRATEN*\n• SOSLU MAKARNA\n• TRİLEÇE\n\nAKA
+ DEMİK KULÜP:\n• Güveç Çorbası — 115 ₺\n• Sebzeli Köfte — 
+ 260 ₺\n• Piliç Topkapı — 260 ₺\n• Mantar Kavurma — 150 ₺\n
+ • Erişte (Cevizli) — 100 ₺\n\nDetaylar: https://beytullahgol.github
+ .io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-14@beytullahgol.github.io
+DTSTAMP:20261214T050000Z
+DTSTART:20261214T083000Z
+DTEND:20261214T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• G
+ EMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\nDetaylar: http
+ s://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-15@beytullahgol.github.io
+DTSTAMP:20261215T050000Z
+DTSTART:20261215T083000Z
+DTEND:20261215T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY.
+  BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\nDetaylar: https://beytullah
+ gol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-16@beytullahgol.github.io
+DTSTAMP:20261216T050000Z
+DTSTART:20261216T083000Z
+DTEND:20261216T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL
+  MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\nDetaylar: htt
+ ps://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-17@beytullahgol.github.io
+DTSTAMP:20261217T050000Z
+DTSTART:20261217T083000Z
+DTEND:20261217T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFT
+ E\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\nDeta
+ ylar: https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-18@beytullahgol.github.io
+DTSTAMP:20261218T050000Z
+DTSTART:20261218T083000Z
+DTEND:20261218T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA
+ \n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\nDetaylar: https://beyt
+ ullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-21@beytullahgol.github.io
+DTSTAMP:20261221T050000Z
+DTSTART:20261221T083000Z
+DTEND:20261221T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• 
+ ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\nDetaylar: https:
+ //beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-22@beytullahgol.github.io
+DTSTAMP:20261222T050000Z
+DTSTART:20261222T083000Z
+DTEND:20261222T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• 
+ ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\nDetaylar
+ : https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-23@beytullahgol.github.io
+DTSTAMP:20261223T050000Z
+DTSTART:20261223T083000Z
+DTEND:20261223T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• 
+ MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\nDetaylar: htt
+ ps://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-24@beytullahgol.github.io
+DTSTAMP:20261224T050000Z
+DTSTART:20261224T083000Z
+DTEND:20261224T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• Z
+ Y. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\nDetaylar: https://beytulla
+ hgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-25@beytullahgol.github.io
+DTSTAMP:20261225T050000Z
+DTSTART:20261225T083000Z
+DTEND:20261225T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n
+ • MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\nDet
+ aylar: https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-28@beytullahgol.github.io
+DTSTAMP:20261228T050000Z
+DTSTART:20261228T083000Z
+DTEND:20261228T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• KIŞ ÇORBA\n• ET DÖNER+GARN.\n• ZY. T
+ AZE FASULYE*\n• SEBZELİ BULGUR PİLAVI\n• AYRAN\n\nDetaylar: https://
+ beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-29@beytullahgol.github.io
+DTSTAMP:20261229T050000Z
+DTSTART:20261229T083000Z
+DTEND:20261229T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• YAYLA ÇORBA\n• TAVUK HAŞLAMA\n• GEMİ
+ Cİ BARBUNYA*\n• MISIRLI PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\nDetayl
+ ar: https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-30@beytullahgol.github.io
+DTSTAMP:20261230T050000Z
+DTSTART:20261230T083000Z
+DTEND:20261230T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• KREMALI MANTAR ÇORBA\n• KIRKAĞAÇ KÖFT
+ E\n• YOĞURTLU ISPANAK*\n• TEREYAĞLI MAKARNA\n• MEYVE\n\nDetaylar: 
+ https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+BEGIN:VEVENT
+UID:estu-menu-2026-12-31@beytullahgol.github.io
+DTSTAMP:20261231T050000Z
+DTSTART:20261231T083000Z
+DTEND:20261231T110000Z
+SUMMARY:ESTÜ Öğle Yemeği Menüsü
+DESCRIPTION:ANA YEMEKHANE:\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\
+ n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\nDetaylar:
+  https://beytullahgol.github.io/estu-menu/
+URL:https://beytullahgol.github.io/estu-menu/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,171 @@
+name: ESTÜ menü verisini güncelle
+
+on:
+  schedule:
+    # GitHub Actions UTC kullanır (TR = UTC+3).
+    # Saat başı kuyruğundan kaçınmak için :17 dakikası seçildi.
+    # Hafta içi 08:17 TR: günlük menu.json + eksik ay/hafta varsa otomatik yenileme.
+    - cron: "17 5 * * 1-5"
+    # Pazartesi 09:17–15:17 TR: geç yayımlanan Akademik Kulüp menüsü için kontrol (yüklendiyse 0 istek).
+    - cron: "17 6,8,10,12 * * 1"
+    # Ayın 1–3'ü 09:17–15:17 TR: geç yayımlanan aylık menü için kontrol (yüklendiyse 0 istek).
+    - cron: "17 6,8,10,12 1-3 * *"
+    # Cumartesi 08:17 TR: hafta sonu durumunu menu.json'a yaz (0 ESTÜ isteği).
+    - cron: "17 5 * * 6"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "İsteğe bağlı test tarihi (GG.AA.YYYY); boş bırakılırsa bugün"
+        required: false
+        type: string
+      force_refresh:
+        description: "Önbelleği yoksayıp ESTÜ kaynaklarını zorla yenile"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "estu-menu-pages"
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Menüyü güncelle ve Pages'e yayımla
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository'yi al
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: PDF ayrıştırıcı gerekip gerekmediğini kontrol et
+        id: check
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+          FORCE_REFRESH: ${{ inputs.force_refresh }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "needs_pdf=false" >> "$GITHUB_OUTPUT"
+            echo "run_collector=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "run_collector=true" >> "$GITHUB_OUTPUT"
+          MODE="auto"
+          if [ -n "$REQUESTED_DATE" ] || [ "$FORCE_REFRESH" = "true" ]; then
+            MODE="refresh"
+          fi
+          ARGS=(--mode "$MODE" --needs-pdf)
+          if [ -n "$REQUESTED_DATE" ]; then
+            ARGS+=(--date "$REQUESTED_DATE")
+          fi
+          NEEDS_PDF="$(python3 scripts/collect_menu.py "${ARGS[@]}")"
+          echo "needs_pdf=${NEEDS_PDF}" >> "$GITHUB_OUTPUT"
+          echo "Poppler/pdftotext gerekli mi: ${NEEDS_PDF} (mode=${MODE})"
+
+      - name: Poppler pdftotext'i kur (yalnızca yeni PDF gerekiyorsa)
+        if: steps.check.outputs.needs_pdf == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends poppler-utils
+          pdftotext -v
+
+      - name: Menü verilerini üret
+        if: steps.check.outputs.run_collector == 'true'
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+          FORCE_REFRESH: ${{ inputs.force_refresh }}
+        run: |
+          if [ -n "$REQUESTED_DATE" ]; then
+            python3 scripts/collect_menu.py \
+              --date "$REQUESTED_DATE" \
+              --mode refresh \
+              --output "data/test/${REQUESTED_DATE}.json"
+          elif [ "$FORCE_REFRESH" = "true" ]; then
+            python3 scripts/collect_menu.py --mode refresh
+          else
+            python3 scripts/collect_menu.py --mode auto
+          fi
+
+      - name: Manuel test çıktısını artifact olarak yükle
+        if: ${{ inputs.date }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: menu-test-${{ inputs.date }}
+          path: data/test/${{ inputs.date }}.json
+          if-no-files-found: error
+
+      - name: Manuel test JSON'unu commit et
+        if: ${{ inputs.date }}
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+        run: |
+          git config user.name "Beytullah GÖL"
+          git config user.email "17261033+beytullahgol@users.noreply.github.com"
+          git add "data/test/${REQUESTED_DATE}.json" data/calendar.json data/cache/source_state.json
+          if git diff --cached --quiet; then
+            echo "Test JSON'u değişmedi; commit atlandı."
+          else
+            git commit -m "test: ESTÜ menüsü ${REQUESTED_DATE}"
+            git push
+          fi
+
+      - name: Değişiklik varsa verileri commit et
+        id: commit
+        if: ${{ !inputs.date }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "deploy_pages=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "Beytullah GÖL"
+          git config user.email "17261033+beytullahgol@users.noreply.github.com"
+          git add data/menu.json data/calendar.json data/estu-menu.ics data/cache/source_state.json
+          if git diff --cached --quiet; then
+            echo "Verilerde değişiklik yok; commit ve Pages dağıtımı atlanıyor."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "deploy_pages=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "deploy_pages=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            git commit -m "chore: güncel ESTÜ menüsünü yayımla"
+            git push origin HEAD:main
+            echo "deploy_pages=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: GitHub Pages ayarını hazırla
+        if: ${{ !inputs.date && steps.commit.outputs.deploy_pages == 'true' }}
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Pages sitesini hazırla
+        if: ${{ !inputs.date && steps.commit.outputs.deploy_pages == 'true' }}
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -r site/. _site/
+          cp data/menu.json _site/data/menu.json
+          cp data/calendar.json _site/data/calendar.json
+          cp data/estu-menu.ics _site/estu-menu.ics
+          cp data/estu-menu.ics _site/data/estu-menu.ics
+
+      - name: Pages çıktısını yükle
+        if: ${{ !inputs.date && steps.commit.outputs.deploy_pages == 'true' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "_site"
+
+      - name: GitHub Pages'e dağıt
+        if: ${{ !inputs.date && steps.commit.outputs.deploy_pages == 'true' }}
+        id: deployment
+        uses: actions/deploy-pages@v5

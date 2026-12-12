@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" role="img" aria-label="ESTÜ Yemekhane Menüsü">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#911D0E"/>
+      <stop offset="55%" stop-color="#74160A"/>
+      <stop offset="100%" stop-color="#2A1412"/>
+    </linearGradient>
+    <linearGradient id="phoneBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7F4EE"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+    <style>
+      .t { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes floatPhone {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      @keyframes rowFade {
+        0%, 15% { opacity: 0.35; }
+        30%, 85% { opacity: 1; }
+        100% { opacity: 0.35; }
+      }
+      @keyframes livePulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.25); }
+      }
+      .phone-group { animation: floatPhone 4.5s ease-in-out infinite; }
+      .r1 { animation: rowFade 5s ease-in-out infinite 0s; }
+      .r2 { animation: rowFade 5s ease-in-out infinite 0.5s; }
+      .r3 { animation: rowFade 5s ease-in-out infinite 1s; }
+      .r4 { animation: rowFade 5s ease-in-out infinite 1.5s; }
+      .dot-live { transform-origin: 65px 46px; animation: livePulse 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="880" height="240" rx="22" fill="url(#bg)"/>
+  <circle cx="810" cy="40" r="110" fill="#FFFFFF" opacity="0.04"/>
+  <circle cx="720" cy="220" r="85" fill="#FFFFFF" opacity="0.035"/>
+
+  <!-- Sol içerik -->
+  <rect x="44" y="34" width="182" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.14"/>
+  <circle class="dot-live" cx="65" cy="46" r="4" fill="#6EE7A8"/>
+  <text x="78" y="50" class="t" font-size="11.5" font-weight="600" fill="#FDF8F2">Canlı · Ücretsiz · Reklamsız</text>
+
+  <text x="44" y="106" class="t" font-size="36" font-weight="800" letter-spacing="-0.8" fill="#FFFFFF">ESTÜ Yemekhane Menüsü</text>
+  <text x="44" y="138" class="t" font-size="15.5" font-weight="400" fill="#F3DFDC">Ana Yemekhane &amp; Akademik Kulüp — tek dokunuşla her gün cebinde.</text>
+
+  <!-- Özellik etiketleri -->
+  <g transform="translate(44, 166)">
+    <rect x="0" y="0" width="144" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="14" y="22" class="t" font-size="12.5" font-weight="600" fill="#FFFFFF">📱 iOS &amp; Android</text>
+
+    <rect x="156" y="0" width="144" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="170" y="22" class="t" font-size="12.5" font-weight="600" fill="#FFFFFF">⚡ Siri Kestirmesi</text>
+
+    <rect x="312" y="0" width="146" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="326" y="22" class="t" font-size="12.5" font-weight="600" fill="#FFFFFF">📅 Otomatik Takvim</text>
+  </g>
+
+  <!-- Sağ mini telefon önizleme -->
+  <g class="phone-group" filter="url(#shadow)">
+    <rect x="612" y="22" width="224" height="196" rx="22" fill="#181A1F"/>
+    <rect x="620" y="30" width="208" height="180" rx="16" fill="url(#phoneBg)"/>
+    <rect x="698" y="36" width="52" height="5" rx="2.5" fill="#181A1F" opacity="0.18"/>
+
+    <!-- Telefon üst bar -->
+    <rect x="630" y="48" width="188" height="28" rx="8" fill="#911D0E"/>
+    <text x="642" y="66" class="t" font-size="11" font-weight="700" fill="#FFFFFF">🍽️ Bugünün Menüsü</text>
+    <text x="774" y="66" class="t" font-size="9.5" font-weight="600" fill="#F9DCD8">12:00</text>
+
+    <!-- Menü satırları -->
+    <g class="r1">
+      <rect x="630" y="84" width="188" height="24" rx="6" fill="#FFFFFF" stroke="#E7E1D6" stroke-width="1"/>
+      <text x="640" y="100" class="t" font-size="10.5" font-weight="600" fill="#181A1F">Tarhana Çorbası</text>
+      <text x="780" y="100" class="t" font-size="10" font-weight="700" fill="#911D0E">115 ₺</text>
+    </g>
+    <g class="r2">
+      <rect x="630" y="114" width="188" height="24" rx="6" fill="#FFFFFF" stroke="#E7E1D6" stroke-width="1"/>
+      <text x="640" y="130" class="t" font-size="10.5" font-weight="600" fill="#181A1F">Sebzeli Köfte</text>
+      <text x="780" y="130" class="t" font-size="10" font-weight="700" fill="#911D0E">260 ₺</text>
+    </g>
+    <g class="r3">
+      <rect x="630" y="144" width="188" height="24" rx="6" fill="#FFFFFF" stroke="#E7E1D6" stroke-width="1"/>
+      <text x="640" y="160" class="t" font-size="10.5" font-weight="600" fill="#181A1F">Erişte (Cevizli)</text>
+      <text x="780" y="160" class="t" font-size="10" font-weight="700" fill="#911D0E">100 ₺</text>
+    </g>
+    <g class="r4">
+      <rect x="630" y="174" width="188" height="24" rx="6" fill="#EEF7F0" stroke="#CDE6D3" stroke-width="1"/>
+      <text x="640" y="190" class="t" font-size="10" font-weight="600" fill="#1C6B3A">✓ Çevrimdışı hazır · 0 sunucu yükü</text>
+    </g>
+  </g>
+</svg>

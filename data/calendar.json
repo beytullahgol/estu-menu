@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-12T04:08:07+03:00",
+  "monthsLoaded": [
+    "2026-12"
+  ],
+  "clubWeeksLoaded": [
+    "2026-12-07"
+  ],
+  "sources": {
+    "anaYemekhane": {
+      "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
+      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
+      "pdfLabel": "Yemek Menüsü (Aralık-2026)"
+    },
+    "akademikKulup": {
+      "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
+      "method": "html",
+      "weekLabel": "7 – 11 Aralık 2026",
+      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-07.pdf"
+    }
+  },
+  "days": {
+    "2026-12-01": {
+      "date": "01.12.2026",
+      "anaYemekhane": [
+        "YAYLA ÇORBA",
+        "FIRINDA TAVUK+SEBZE GARN.",
+        "ZY. BROKOLİ*",
+        "BULGUR PİLAVI",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "01.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• FIRINDA TAVUK+SEBZE GARN.\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "01.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• FIRINDA TAVUK+SEBZE GARN.\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-02": {
+      "date": "02.12.2026",
+      "anaYemekhane": [
+        "DOMATES ÇORBA",
+        "ETLİ BAMYA YEMEĞİ",
+        "ZY. BAMYA YEMEĞİ*",
+        "YOĞURTLU MAKARNA",
+        "SUPANGLE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "02.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• DOMATES ÇORBA\n• ETLİ BAMYA YEMEĞİ\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MAKARNA\n• SUPANGLE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "02.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• DOMATES ÇORBA\n• ETLİ BAMYA YEMEĞİ\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MAKARNA\n• SUPANGLE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-03": {
+      "date": "03.12.2026",
+      "anaYemekhane": [
+        "SEBZE ÇORBA",
+        "SAHAN KÖFTE",
+        "PATATES YEMEĞİ*",
+        "ŞEHRİYELİ PİRİNÇ PİLAVI",
+        "YOĞURT"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "03.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• SAHAN KÖFTE\n• PATATES YEMEĞİ*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "03.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• SAHAN KÖFTE\n• PATATES YEMEĞİ*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-04": {
+      "date": "04.12.2026",
+      "anaYemekhane": [
+        "MERCİMEK ÇORBA",
+        "FIRINDA BALIK+ROKA",
+        "ETSİZ KAPUSKA*",
+        "PİYAZ",
+        "İRMİK HELVASI"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "04.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• FIRINDA BALIK+ROKA\n• ETSİZ KAPUSKA*\n• PİYAZ\n• İRMİK HELVASI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "04.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• FIRINDA BALIK+ROKA\n• ETSİZ KAPUSKA*\n• PİYAZ\n• İRMİK HELVASI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-07": {
+      "date": "07.12.2026",
+      "anaYemekhane": [
+        "TARHANA ÇORBA",
+        "KIYMALI TAZE FASULYE",
+        "ZY. TAZE FASULYE*",
+        "PİRİNÇ PİLAVI",
+        "AYRAN"
+      ],
+      "akademikKulup": [
+        "Kıymalı Arpa Şehriye Çorbası",
+        "Izgara Antrikot",
+        "Mantarlı Piliç Pirzola",
+        "Ayvalı Kereviz Yemeği",
+        "Pirinç Pilavı (Tereyağlı)"
+      ],
+      "akademikKulupFiyatli": [
+        "Kıymalı Arpa Şehriye Çorbası — 115 ₺",
+        "Izgara Antrikot — 450 ₺",
+        "Mantarlı Piliç Pirzola — 260 ₺",
+        "Ayvalı Kereviz Yemeği — 150 ₺",
+        "Pirinç Pilavı (Tereyağlı) — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Kıymalı Arpa Şehriye Çorbası": "115 ₺",
+        "Izgara Antrikot": "450 ₺",
+        "Mantarlı Piliç Pirzola": "260 ₺",
+        "Ayvalı Kereviz Yemeği": "150 ₺",
+        "Pirinç Pilavı (Tereyağlı)": "90 ₺"
+      },
+      "shortcutText": "07.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• KIYMALI TAZE FASULYE\n• ZY. TAZE FASULYE*\n• PİRİNÇ PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\n• Kıymalı Arpa Şehriye Çorbası — 115 ₺\n• Izgara Antrikot — 450 ₺\n• Mantarlı Piliç Pirzola — 260 ₺\n• Ayvalı Kereviz Yemeği — 150 ₺\n• Pirinç Pilavı (Tereyağlı) — 90 ₺",
+      "shortcutTextSade": "07.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• KIYMALI TAZE FASULYE\n• ZY. TAZE FASULYE*\n• PİRİNÇ PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\n• Kıymalı Arpa Şehriye Çorbası\n• Izgara Antrikot\n• Mantarlı Piliç Pirzola\n• Ayvalı Kereviz Yemeği\n• Pirinç Pilavı (Tereyağlı)"
+    },
+    "2026-12-08": {
+      "date": "08.12.2026",
+      "anaYemekhane": [
+        "TERBİYELİ ŞEHRİYE ÇORBA",
+        "MANTARLI TAVUK ROTİ",
+        "MANTAR SOTE*",
+        "ŞEHRİYELİ BULGUR PİLAVI",
+        "MEVSİM SALATA"
+      ],
+      "akademikKulup": [
+        "Sebzeli Tavuk Suyu Çorbası",
+        "Mantılı Kebap",
+        "Izgara Kanat",
+        "Ispanak Yemeği",
+        "Kuskus"
+      ],
+      "akademikKulupFiyatli": [
+        "Sebzeli Tavuk Suyu Çorbası — 115 ₺",
+        "Mantılı Kebap — 400 ₺",
+        "Izgara Kanat — 260 ₺",
+        "Ispanak Yemeği — 150 ₺",
+        "Kuskus — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Sebzeli Tavuk Suyu Çorbası": "115 ₺",
+        "Mantılı Kebap": "400 ₺",
+        "Izgara Kanat": "260 ₺",
+        "Ispanak Yemeği": "150 ₺",
+        "Kuskus": "90 ₺"
+      },
+      "shortcutText": "08.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• TERBİYELİ ŞEHRİYE ÇORBA\n• MANTARLI TAVUK ROTİ\n• MANTAR SOTE*\n• ŞEHRİYELİ BULGUR PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\n• Sebzeli Tavuk Suyu Çorbası — 115 ₺\n• Mantılı Kebap — 400 ₺\n• Izgara Kanat — 260 ₺\n• Ispanak Yemeği — 150 ₺\n• Kuskus — 90 ₺",
+      "shortcutTextSade": "08.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• TERBİYELİ ŞEHRİYE ÇORBA\n• MANTARLI TAVUK ROTİ\n• MANTAR SOTE*\n• ŞEHRİYELİ BULGUR PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\n• Sebzeli Tavuk Suyu Çorbası\n• Mantılı Kebap\n• Izgara Kanat\n• Ispanak Yemeği\n• Kuskus"
+    },
+    "2026-12-09": {
+      "date": "09.12.2026",
+      "anaYemekhane": [
+        "BROKOLİ ÇORBA",
+        "ROSTO KÖFTE",
+        "BEZELYE YEMEĞİ*",
+        "TEREYAĞLI ERİŞTE",
+        "MEYVE"
+      ],
+      "akademikKulup": [
+        "Kaşarlı Köz Domates Çorbası",
+        "Arnavut Ciğeri",
+        "Püreli Piliç Kavurma",
+        "Barbunya Yemeği",
+        "Bulgur Pilavı"
+      ],
+      "akademikKulupFiyatli": [
+        "Kaşarlı Köz Domates Çorbası — 90 ₺",
+        "Arnavut Ciğeri — 320 ₺",
+        "Püreli Piliç Kavurma — 260 ₺",
+        "Barbunya Yemeği — 150 ₺",
+        "Bulgur Pilavı — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Kaşarlı Köz Domates Çorbası": "90 ₺",
+        "Arnavut Ciğeri": "320 ₺",
+        "Püreli Piliç Kavurma": "260 ₺",
+        "Barbunya Yemeği": "150 ₺",
+        "Bulgur Pilavı": "90 ₺"
+      },
+      "shortcutText": "09.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• BROKOLİ ÇORBA\n• ROSTO KÖFTE\n• BEZELYE YEMEĞİ*\n• TEREYAĞLI ERİŞTE\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Kaşarlı Köz Domates Çorbası — 90 ₺\n• Arnavut Ciğeri — 320 ₺\n• Püreli Piliç Kavurma — 260 ₺\n• Barbunya Yemeği — 150 ₺\n• Bulgur Pilavı — 90 ₺",
+      "shortcutTextSade": "09.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• BROKOLİ ÇORBA\n• ROSTO KÖFTE\n• BEZELYE YEMEĞİ*\n• TEREYAĞLI ERİŞTE\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Kaşarlı Köz Domates Çorbası\n• Arnavut Ciğeri\n• Püreli Piliç Kavurma\n• Barbunya Yemeği\n• Bulgur Pilavı"
+    },
+    "2026-12-10": {
+      "date": "10.12.2026",
+      "anaYemekhane": [
+        "MERCİMEK ÇORBA",
+        "ALİNAZİK",
+        "ZY. PIRASA YEMEĞİ*",
+        "NOHUTLU PİRİNÇ PİLAVI",
+        "MEYVE SUYU"
+      ],
+      "akademikKulup": [
+        "Ezogelin Çorbası",
+        "Levrek",
+        "Etli Keşkek Kebabı",
+        "Pırasa Yemeği",
+        "Spagetti (Soslu)"
+      ],
+      "akademikKulupFiyatli": [
+        "Ezogelin Çorbası — 90 ₺",
+        "Levrek — 375 ₺",
+        "Etli Keşkek Kebabı — 400 ₺",
+        "Pırasa Yemeği — 150 ₺",
+        "Spagetti (Soslu) — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Ezogelin Çorbası": "90 ₺",
+        "Levrek": "375 ₺",
+        "Etli Keşkek Kebabı": "400 ₺",
+        "Pırasa Yemeği": "150 ₺",
+        "Spagetti (Soslu)": "90 ₺"
+      },
+      "shortcutText": "10.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• ALİNAZİK\n• ZY. PIRASA YEMEĞİ*\n• NOHUTLU PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Ezogelin Çorbası — 90 ₺\n• Levrek — 375 ₺\n• Etli Keşkek Kebabı — 400 ₺\n• Pırasa Yemeği — 150 ₺\n• Spagetti (Soslu) — 90 ₺",
+      "shortcutTextSade": "10.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• ALİNAZİK\n• ZY. PIRASA YEMEĞİ*\n• NOHUTLU PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Ezogelin Çorbası\n• Levrek\n• Etli Keşkek Kebabı\n• Pırasa Yemeği\n• Spagetti (Soslu)"
+    },
+    "2026-12-11": {
+      "date": "11.12.2026",
+      "anaYemekhane": [
+        "TOYGA ÇORBA",
+        "KIYMALI KARNABAHAR GRATEN",
+        "KAŞARLI KARNABAHAR GRATEN*",
+        "SOSLU MAKARNA",
+        "TRİLEÇE"
+      ],
+      "akademikKulup": [
+        "Güveç Çorbası",
+        "Sebzeli Köfte",
+        "Piliç Topkapı",
+        "Mantar Kavurma",
+        "Erişte (Cevizli)"
+      ],
+      "akademikKulupFiyatli": [
+        "Güveç Çorbası — 115 ₺",
+        "Sebzeli Köfte — 260 ₺",
+        "Piliç Topkapı — 260 ₺",
+        "Mantar Kavurma — 150 ₺",
+        "Erişte (Cevizli) — 100 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Güveç Çorbası": "115 ₺",
+        "Sebzeli Köfte": "260 ₺",
+        "Piliç Topkapı": "260 ₺",
+        "Mantar Kavurma": "150 ₺",
+        "Erişte (Cevizli)": "100 ₺"
+      },
+      "shortcutText": "11.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• TOYGA ÇORBA\n• KIYMALI KARNABAHAR GRATEN\n• KAŞARLI KARNABAHAR GRATEN*\n• SOSLU MAKARNA\n• TRİLEÇE\n\n✨ AKADEMİK KULÜP\n• Güveç Çorbası — 115 ₺\n• Sebzeli Köfte — 260 ₺\n• Piliç Topkapı — 260 ₺\n• Mantar Kavurma — 150 ₺\n• Erişte (Cevizli) — 100 ₺",
+      "shortcutTextSade": "11.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• TOYGA ÇORBA\n• KIYMALI KARNABAHAR GRATEN\n• KAŞARLI KARNABAHAR GRATEN*\n• SOSLU MAKARNA\n• TRİLEÇE\n\n✨ AKADEMİK KULÜP\n• Güveç Çorbası\n• Sebzeli Köfte\n• Piliç Topkapı\n• Mantar Kavurma\n• Erişte (Cevizli)"
+    },
+    "2026-12-14": {
+      "date": "14.12.2026",
+      "anaYemekhane": [
+        "MISIR ÇORBA",
+        "ETLİ KURU FASULYE",
+        "GEMİCİ KURU FASULYE*",
+        "PİRİNÇ PİLAVI",
+        "TURŞU"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-15": {
+      "date": "15.12.2026",
+      "anaYemekhane": [
+        "VİTAMİN ÇORBA",
+        "ORMAN KEBABI",
+        "ZY. BROKOLİ*",
+        "BULGUR PİLAVI",
+        "YOĞURT"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-16": {
+      "date": "16.12.2026",
+      "anaYemekhane": [
+        "YAYLA ÇORBA",
+        "ÇITIR TAVUK",
+        "YEŞİL MERCİMEK YEMEĞİ*",
+        "KREMALI MAKARNA",
+        "MEYVE SUYU"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "16.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "16.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-17": {
+      "date": "17.12.2026",
+      "anaYemekhane": [
+        "SEBZE ÇORBA",
+        "PÜRELİ HASANPAŞA KÖFTE",
+        "ZY. BAMYA YEMEĞİ*",
+        "YOĞURTLU MANTI",
+        "KABAK TATLISI"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-18": {
+      "date": "18.12.2026",
+      "anaYemekhane": [
+        "EZOGELİN ÇORBA",
+        "BOLONEZ SOSLU MAKARNA",
+        "SOSLU MAKARNA*",
+        "ZY. ISPANAK",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-21": {
+      "date": "21.12.2026",
+      "anaYemekhane": [
+        "TARHANA ÇORBA",
+        "ŞİNİTZEL+GARN.",
+        "ZY. KARNABAHAR*",
+        "PİRİNÇ PİLAVI",
+        "MEYVE SUYU"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "21.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "21.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-22": {
+      "date": "22.12.2026",
+      "anaYemekhane": [
+        "BALKABAĞI ÇORBA",
+        "ÖZBEK PİLAVI",
+        "ZY. BRÜKSEL LAHANA*",
+        "YOĞURTLU KÖZ KAPYA",
+        "MADEN SUYU"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "22.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "22.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-23": {
+      "date": "23.12.2026",
+      "anaYemekhane": [
+        "ŞEHRİYE ÇORBA",
+        "MEVSİM TÜRLÜ",
+        "MEVSİM TÜRLÜ*",
+        "KIYMALI TALAŞ BÖREĞİ",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "23.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "23.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-24": {
+      "date": "24.12.2026",
+      "anaYemekhane": [
+        "MERCİMEK ÇORBA",
+        "İZMİR KÖFTE",
+        "ZY. KEREVİZ*",
+        "SOSLU MAKARNA",
+        "YOĞURT"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "24.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• ZY. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "24.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• ZY. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-25": {
+      "date": "25.12.2026",
+      "anaYemekhane": [
+        "KÖYLÜ ÇORBA",
+        "MANTARLI TAVUK SOTE",
+        "MANTAR SOTE*",
+        "ŞEHRİYELİ PİRİNÇ PİLAVI",
+        "LİMONATA"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "25.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n• MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "25.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n• MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-28": {
+      "date": "28.12.2026",
+      "anaYemekhane": [
+        "KIŞ ÇORBA",
+        "ET DÖNER+GARN.",
+        "ZY. TAZE FASULYE*",
+        "SEBZELİ BULGUR PİLAVI",
+        "AYRAN"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "28.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• KIŞ ÇORBA\n• ET DÖNER+GARN.\n• ZY. TAZE FASULYE*\n• SEBZELİ BULGUR PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "28.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• KIŞ ÇORBA\n• ET DÖNER+GARN.\n• ZY. TAZE FASULYE*\n• SEBZELİ BULGUR PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-29": {
+      "date": "29.12.2026",
+      "anaYemekhane": [
+        "YAYLA ÇORBA",
+        "TAVUK HAŞLAMA",
+        "GEMİCİ BARBUNYA*",
+        "MISIRLI PİRİNÇ PİLAVI",
+        "MEVSİM SALATA"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "29.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• TAVUK HAŞLAMA\n• GEMİCİ BARBUNYA*\n• MISIRLI PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "29.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• TAVUK HAŞLAMA\n• GEMİCİ BARBUNYA*\n• MISIRLI PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-30": {
+      "date": "30.12.2026",
+      "anaYemekhane": [
+        "KREMALI MANTAR ÇORBA",
+        "KIRKAĞAÇ KÖFTE",
+        "YOĞURTLU ISPANAK*",
+        "TEREYAĞLI MAKARNA",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "30.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• KIRKAĞAÇ KÖFTE\n• YOĞURTLU ISPANAK*\n• TEREYAĞLI MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "30.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• KIRKAĞAÇ KÖFTE\n• YOĞURTLU ISPANAK*\n• TEREYAĞLI MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2026-12-31": {
+      "date": "31.12.2026",
+      "anaYemekhane": [
+        "HAVUÇ ÇORBA",
+        "KIYMALI PATATES OTURTMA",
+        "KAŞARLI PATATES OTURTMA*",
+        "BULGUR PİLAVI",
+        "GAZOZ"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    }
+  }
+}

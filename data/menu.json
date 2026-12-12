@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "status": "weekend_closed",
+  "date": "12.12.2026",
+  "isoDate": "2026-12-12",
+  "weekday": 6,
+  "isWeekend": true,
+  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
+  "shortcutText": "12.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
+  "shortcutTextSade": "12.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
+  "retrySchedule": [],
+  "anaYemekhane": [],
+  "akademikKulup": [],
+  "akademikKulupFiyatli": [],
+  "akademikKulupFiyatlar": {},
+  "generatedAt": "2026-12-12T04:08:07+03:00",
+  "sources": {},
+  "errors": []
+}

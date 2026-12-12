@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ESTÜ Menü">
+  <rect width="512" height="512" rx="112" fill="#911D0E"/>
+  <circle cx="256" cy="256" r="142" fill="none" stroke="#FDFBF7" stroke-width="20" opacity="0.95"/>
+  <circle cx="256" cy="256" r="96" fill="none" stroke="#FDFBF7" stroke-width="8" opacity="0.4"/>
+  <path d="M188 168v74c0 22 14 38 30 42v60a12 12 0 0 0 24 0v-60c16-4 30-20 30-42v-74a10 10 0 0 0-20 0v54h-12v-54a10 10 0 0 0-20 0v54h-12v-54a10 10 0 0 0-20 0Z" fill="#FDFBF7"/>
+  <path d="M312 162c-16 0-28 24-28 66 0 26 8 44 20 50v66a12 12 0 0 0 24 0V174c0-7-6-12-16-12Z" fill="#FDFBF7"/>
+</svg>
