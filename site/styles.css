@@ -48,6 +48,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   color-scheme: light dark;
+  overflow-x: clip;
 }
 
 body {
@@ -59,6 +60,11 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 a {
@@ -76,12 +82,13 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
+  padding-top: env(safe-area-inset-top);
 }
 
 .topbar-inner {
   max-width: 960px;
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,10 +99,18 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
   color: var(--text);
   text-decoration: none;
   font-weight: 700;
   letter-spacing: -0.015em;
+}
+
+.brand > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .brand:hover {
@@ -107,6 +122,7 @@ a:hover {
   height: 32px;
   border-radius: 8px;
   display: block;
+  flex-shrink: 0;
 }
 
 .brand-sub {
@@ -115,13 +131,17 @@ a:hover {
   font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0;
-  line-height: 1.2;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .top-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .btn {
@@ -137,10 +157,13 @@ a:hover {
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
   text-decoration: none;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .btn:hover {
@@ -150,6 +173,12 @@ a:hover {
 
 .btn:active {
   transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+  transform: none;
 }
 
 .btn-primary {
@@ -178,14 +207,14 @@ a:hover {
   width: 36px;
   height: 36px;
   padding: 0;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .container {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: 20px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
   flex: 1;
 }
 
@@ -360,7 +389,13 @@ a:hover {
   }
   .install-banner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+  .install-banner-actions {
+    width: 100%;
+  }
+  .install-banner-actions .btn {
+    flex: 1;
   }
 }
 
@@ -372,13 +407,15 @@ a:hover {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .card-head {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px 12px;
   padding-bottom: 12px;
   margin-bottom: 8px;
   border-bottom: 1px solid var(--border);
@@ -391,8 +428,15 @@ a:hover {
 }
 
 .card-meta {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
+  background: var(--surface-subtle);
+  padding: 2px 8px;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .menu-list {
@@ -418,6 +462,8 @@ a:hover {
 
 .dish-name {
   font-weight: 500;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .dish-tag {
@@ -438,6 +484,7 @@ a:hover {
   font-variant-numeric: tabular-nums;
   color: var(--accent);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .empty-state {
@@ -451,11 +498,18 @@ a:hover {
   padding-top: 10px;
   border-top: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px 12px;
   font-size: 12.5px;
   color: var(--text-muted);
+}
+
+.card-foot a {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
 }
 
 .toggle-label {
@@ -466,6 +520,7 @@ a:hover {
   user-select: none;
   font-size: 12.5px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .quick-links {
@@ -497,6 +552,13 @@ a:hover {
   gap: 8px;
 }
 
+.cal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 /* Kurulum rehberi sayfası */
 .guide-hero {
   margin-bottom: 20px;
@@ -506,6 +568,7 @@ a:hover {
   margin: 0 0 6px;
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .guide-hero p {
@@ -528,12 +591,14 @@ a:hover {
   padding: 20px;
   margin-bottom: 16px;
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 .guide-section h2 {
   margin: 0 0 6px;
   font-size: 1.1rem;
   letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 
 .guide-section .lead {
@@ -548,6 +613,7 @@ a:hover {
   display: grid;
   gap: 8px;
   font-size: 14px;
+  overflow-wrap: break-word;
 }
 
 .step-list li strong {
@@ -563,15 +629,26 @@ a:hover {
   border-radius: var(--radius-sm);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .copy-row code {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
+  line-height: 1.4;
+  padding: 2px 0 4px;
   overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
   white-space: nowrap;
   color: var(--text);
+}
+
+.copy-row .btn {
+  flex-shrink: 0;
 }
 
 .note-box {
@@ -590,9 +667,15 @@ a:hover {
   align-items: center;
 }
 
+.guide-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 820px) {
   .guide-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
   .phone-stage {
     order: -1;
@@ -603,11 +686,13 @@ a:hover {
   display: inline-block;
   font-size: 11.5px;
   font-weight: 700;
+  line-height: 1.35;
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
   margin-bottom: 8px;
+  max-width: 100%;
 }
 
 .guide-kicker.is-ok {
@@ -632,6 +717,8 @@ a:hover {
   padding: 8px 12px;
   background: var(--surface-subtle);
   font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .tech-details summary {
@@ -663,6 +750,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
   padding: 12px 13px;
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -702,6 +790,8 @@ a:hover {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .phone-device {
@@ -710,11 +800,13 @@ a:hover {
   border-radius: 40px;
   background: linear-gradient(145deg, #272a32, #111317);
   padding: 10px;
+  margin: 0 auto;
   box-shadow:
     0 24px 48px -20px rgba(0, 0, 0, 0.55),
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
   position: relative;
   user-select: none;
+  flex-shrink: 0;
 }
 
 .phone-device::before {
@@ -1638,7 +1730,7 @@ a:hover {
   max-width: 960px;
   width: 100%;
   margin: 0 auto;
-  padding: 14px 16px 28px;
+  padding: 14px max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   font-size: 12.5px;
   color: var(--text-muted);
   display: flex;
@@ -1647,3 +1739,221 @@ a:hover {
   gap: 8px;
   border-top: 1px solid var(--border);
 }
+
+/* =========================================================
+   MOBİL TASARIM İYİLEŞTİRMELERİ (iPhone / Mobil Safari)
+   ========================================================= */
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 14.5px;
+  }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+  }
+
+  .top-actions {
+    gap: 6px;
+  }
+
+  .topbar .btn {
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+
+  .container {
+    padding: 14px max(14px, env(safe-area-inset-right)) 36px max(14px, env(safe-area-inset-left));
+  }
+
+  .install-banner {
+    padding: 14px;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+
+  .date-panel {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .date-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .date-title-group h1 {
+    font-size: 1.2rem;
+  }
+
+  .date-nav {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .date-nav .btn {
+    width: 100%;
+    height: 40px;
+  }
+
+  .week-strip {
+    gap: 6px;
+  }
+
+  .day-pill {
+    padding: 8px 4px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .menu-grid {
+    gap: 14px;
+  }
+
+  .menu-card {
+    padding: 15px 14px;
+  }
+
+  .menu-list li {
+    padding: 10px 0;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .quick-links {
+    margin-top: 16px;
+    padding: 15px 14px;
+    gap: 12px;
+  }
+
+  .quick-links-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .quick-links-actions .btn {
+    width: 100%;
+    padding: 10px 10px;
+    font-size: 13px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .quick-links-actions .btn-full-sm {
+    grid-column: 1 / -1;
+  }
+
+  .cal-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .cal-actions .btn {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .guide-hero {
+    margin-bottom: 14px;
+  }
+
+  .guide-hero h1 {
+    font-size: 1.24rem;
+  }
+
+  .guide-hero p {
+    font-size: 13.5px;
+  }
+
+  .quick-pick-grid {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .pick-card {
+    padding: 11px;
+  }
+
+  .guide-section {
+    padding: 16px 14px;
+    margin-bottom: 14px;
+  }
+
+  .guide-section h2 {
+    font-size: 1.05rem;
+  }
+
+  .guide-section .lead {
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+
+  .step-list {
+    padding-left: 18px;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+
+  .step-list li {
+    padding: 5px 7px;
+  }
+
+  .copy-row {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+
+  .copy-row code {
+    font-size: 11.5px;
+  }
+
+  .copy-row .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .phone-step-label {
+    max-width: 100%;
+    padding: 0 4px;
+    line-height: 1.35;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 14px 14px max(24px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 355px) {
+  .phone-device {
+    transform: scale(0.86);
+    transform-origin: top center;
+    margin-bottom: -73px;
+  }
+}
+

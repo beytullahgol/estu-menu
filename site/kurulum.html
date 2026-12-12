@@ -9,7 +9,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon.svg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -22,15 +22,15 @@
         </span>
       </a>
       <nav class="top-actions" aria-label="Üst menü">
-        <a class="btn" href="./">← Menüye Dön</a>
+        <a class="btn" href="./">← Menü</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="guide-hero">
-      <h1>Telefonuna 30 Saniyede Kur 📱</h1>
-      <p>Hiç teknik bilgi gerekmez. Aşağıdan sana en uygun yolu seç; yandaki telefon ekranında her adımın nasıl yapıldığını canlı izleyip aynısını tekrarla.</p>
+      <h1>Telefonuna 30 Saniyede&nbsp;Kur&nbsp;📱</h1>
+      <p>Hiç teknik bilgi gerekmez. Aşağıdan sana en uygun yolu seç; telefon ekranındaki canlı animasyonu izleyip aynısını tekrarla.</p>
     </section>
 
     <div class="quick-pick-grid" aria-label="Kurulum yöntemleri">
@@ -237,7 +237,7 @@
         <div>
           <span class="guide-kicker">⚡ Siri &amp; Bildirim · Sadece 2 Kutucuk</span>
           <h2>3. iPhone Kestirmesi (20 Saniyede Kur!)</h2>
-          <p class="lead">“Hey Siri, yemekte ne var?” diyerek ekranı bile açmadan günün yemeğini görmek için iPhone <b>Kestirmeler</b> uygulamasında yandaki ekranda olduğu gibi <b>sadece 2 kutucuk ekle</b>:</p>
+          <p class="lead">“Hey Siri, yemekte ne var?” diyerek ekranı bile açmadan günün yemeğini görmek için iPhone <b>Kestirmeler</b> uygulamasında animasyondaki gibi <b>sadece 2 kutucuk ekle</b>:</p>
 
           <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700;">Önce bu adresi tek tıkla kopyala:</p>
           <div class="copy-row">
@@ -382,7 +382,7 @@
           <h2>4. Otomatik Takvim Aboneliği</h2>
           <p class="lead">Bir kez abone ol; her iş günü <b>11:30–14:00</b> arasında günün yemekleri telefonunun kendi Takvim uygulamasında kendiliğinden görünsün.</p>
 
-          <div class="quick-links-actions" style="margin-bottom: 12px;">
+          <div class="cal-actions">
             <a class="btn btn-primary" href="webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics">🍎 iPhone Takvim’e Tek Tıkla Ekle</a>
             <a class="btn" href="https://calendar.google.com/calendar/r?cid=webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics" target="_blank" rel="noopener noreferrer">📅 Google Takvim’e Ekle ↗</a>
           </div>
@@ -683,7 +683,7 @@
           "Adım 4/4: Her iş günü 11:30–14:00 arası menü takviminde!"
         ],
         onStep(step, el) {
-          el("trigger").classList.toggle("is-visible", step === 1);
+          el("trigger").classList.toggle("is-visible", step === 1 || step === 2);
           el("alert").classList.toggle("is-visible", step === 2);
           el("event").classList.toggle("is-visible", step === 4);
           if (step === 1) pulseTap(el("tap1"));
