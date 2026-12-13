@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="app-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,13 +12,13 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon.svg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
-<body>
+<body class="app-locked">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./">
-        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="32" height="32">
+        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="30" height="30">
         <span>
           ESTÜ Menü
           <span class="brand-sub">Ana Yemekhane &amp; Akademik Kulüp</span>
@@ -31,39 +31,25 @@
     </div>
   </header>
 
-  <main class="container">
-    <section id="iosInstallBanner" class="install-banner" aria-label="Ana ekrana ekle">
-      <div class="install-banner-text">
-        <strong>iPhone Ana Ekranına Ekle</strong>
-        <span>Safari’de alt ortadaki <b>Paylaş</b> simgesine dokunup <b>Ana Ekrana Ekle</b>’yi seçin; internet yokken bile çalışır.</span>
-      </div>
+  <main class="menu-stage">
+    <section id="iosInstallBanner" class="install-banner install-banner-slim" aria-label="Ana ekrana ekle">
+      <span class="install-banner-line"><b>Paylaş ⬆️</b> → <b>Ana Ekrana Ekle</b> ile uygulama gibi kullan.</span>
       <div class="install-banner-actions">
-        <a class="btn btn-primary" href="./kurulum.html#ios">Nasıl Eklenir?</a>
-        <button id="dismissIosBanner" class="btn" type="button" aria-label="Kapat">Kapat</button>
+        <a class="btn btn-primary btn-xs" href="./kurulum.html#ios">Rehber</a>
+        <button id="dismissIosBanner" class="btn btn-ghost btn-xs" type="button" aria-label="Kapat">✕</button>
       </div>
     </section>
 
-    <section class="date-panel" aria-label="Tarih seçici">
-      <div class="date-header">
-        <div class="date-title-group">
-          <h1 id="selectedDateHeading">Yükleniyor…</h1>
-          <p id="selectedDateMeta" class="date-subtitle">Türkiye saatiyle güncel menü</p>
-        </div>
-        <div class="date-nav">
-          <button id="prevDayBtn" class="btn btn-icon" type="button" aria-label="Önceki gün" title="Önceki gün">‹</button>
-          <button id="todayBtn" class="btn" type="button">Bugün</button>
-          <button id="nextDayBtn" class="btn btn-icon" type="button" aria-label="Sonraki gün" title="Sonraki gün">›</button>
-        </div>
-      </div>
+    <section class="week-panel" aria-label="Haftanın günleri">
       <div id="weekStrip" class="week-strip" role="tablist" aria-label="Haftanın günleri"></div>
     </section>
 
     <div id="statusNote" class="status-note" role="status" aria-live="polite"></div>
 
-    <section class="menu-grid" aria-label="Günün menüleri">
-      <article class="menu-card">
+    <section class="menu-grid menu-grid-fit" aria-label="Günün menüleri">
+      <article class="menu-card menu-card-fit">
         <div class="card-head">
-          <h2>Ana Yemekhane</h2>
+          <h2>🍽️ Ana Yemekhane</h2>
           <a id="mainSourceLink" class="card-meta card-meta-link" href="https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler" target="_blank" rel="noopener noreferrer">Aylık menü ↗</a>
         </div>
         <ul id="mainList" class="menu-list">
@@ -71,9 +57,9 @@
         </ul>
       </article>
 
-      <article class="menu-card">
+      <article class="menu-card menu-card-fit">
         <div class="card-head">
-          <h2>Akademik Kulüp</h2>
+          <h2>✨ Akademik Kulüp</h2>
           <a id="clubSourceLink" class="card-meta card-meta-link" href="https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu" target="_blank" rel="noopener noreferrer">Haftalık menü ↗</a>
         </div>
         <ul id="clubList" class="menu-list">
@@ -81,27 +67,9 @@
         </ul>
       </article>
     </section>
-
-    <section class="quick-links" aria-label="Kurulum ve veri bağlantıları">
-      <p><strong>Telefonunuza tek dokunuşla ekleyin:</strong> Android/iOS uygulama, iPhone Kestirmesi veya otomatik Takvim aboneliği.</p>
-      <div class="quick-links-actions">
-        <a class="btn btn-primary btn-full-sm" href="./kurulum.html">Kurulum Rehberi</a>
-        <a class="btn btn-full-sm" href="webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics">Takvime Abone Ol</a>
-        <a class="btn" href="./data/menu.json">menu.json</a>
-        <a class="btn" href="./data/calendar.json">calendar.json</a>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer footer-centered">
-    <span>
-      <a href="https://github.com/beytullahgol/estu-menu" target="_blank" rel="noopener noreferrer">GitHub</a>
-      ·
-      <a href="./kurulum.html">Kurulum</a>
-    </span>
-  </footer>
-
-  <script src="./app.js?v=6" defer></script>
+  <script src="./app.js?v=7" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c3a1d01e95948c591b2aa7053b6a87c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

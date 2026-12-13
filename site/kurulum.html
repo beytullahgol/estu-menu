@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="app-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#911D0E">
-  <meta name="description" content="ESTÜ Yemekhane Menüsünü iPhone (iOS) ve Android telefonlara 1 dakikada kurma rehberi — canlı telefon ekranı animasyonlarıyla.">
+  <meta name="description" content="ESTÜ Yemekhane Menüsünü iPhone (iOS) ve Android telefonlara kurma rehberi — canlı telefon ekranı animasyonlarıyla.">
   <title>Telefona Kurulum Rehberi — ESTÜ Menü</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon.svg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
-<body>
+<body class="app-locked">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./">
-        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="32" height="32">
+        <img src="./icon.svg" alt="ESTÜ Menü logosu" width="30" height="30">
         <span>
           ESTÜ Menü
           <span class="brand-sub">Görsel Kurulum Rehberi</span>
@@ -27,453 +27,394 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="guide-hero">
-      <h1>Telefonuna 30 Saniyede&nbsp;Kur&nbsp;📱</h1>
-      <p>Hiç teknik bilgi gerekmez. Aşağıdan sana en uygun yolu seç; telefon ekranındaki canlı animasyonu izleyip aynısını tekrarla.</p>
-    </section>
+  <main class="guide-shell">
+    <div id="guideDeck" class="guide-deck">
+      <!-- =====================================================
+           1. ANDROID PWA
+           ===================================================== -->
+      <section data-slide-id="android" class="guide-slide" data-slide-title="🤖 Android Uygulama">
+        <div class="guide-layout">
+          <div class="guide-info">
+            <span class="guide-kicker is-ok">🤖 Android · 10 Saniye</span>
+            <h2>Android’de Uygulama Gibi Ekle</h2>
+            <div style="margin-bottom: 8px;">
+              <button id="guideInstallBtn" class="btn btn-primary" type="button" hidden>📲 Uygulamayı Şimdi Yükle</button>
+            </div>
+            <ol class="step-list" id="stepsAndroid">
+              <li data-step-item="1"><b>Chrome</b> ile <a href="./">ESTÜ Menü sayfasını</a> aç.</li>
+              <li data-step-item="2">Altta çıkan <b>Uygulamayı Yükle</b> penceresini gör (yoksa <b>⋮</b> → <b>Ana ekrana ekle</b>).</li>
+              <li data-step-item="3"><b>Yükle</b> butonuna dokun.</li>
+              <li data-step-item="4"><b>ESTÜ Menü</b> simgesi ana ekranında hazır!</li>
+            </ol>
+          </div>
 
-    <div class="quick-pick-grid" aria-label="Kurulum yöntemleri">
-      <a class="pick-card" href="#android">
-        <span class="pick-emoji">🤖</span>
-        <span class="pick-title">Android Uygulama</span>
-        <span class="pick-sub">Tek dokunuş · En kolay</span>
-      </a>
-      <a class="pick-card" href="#ios">
-        <span class="pick-emoji">🍎</span>
-        <span class="pick-title">iPhone Uygulama</span>
-        <span class="pick-sub">2 dokunuş · Ana ekran</span>
-      </a>
-      <a class="pick-card" href="#kestirme">
-        <span class="pick-emoji">⚡</span>
-        <span class="pick-title">iPhone Kestirmesi</span>
-        <span class="pick-sub">Sadece 2 kutucuk · Siri</span>
-      </a>
-      <a class="pick-card" href="#takvim">
-        <span class="pick-emoji">📅</span>
-        <span class="pick-title">Otomatik Takvim</span>
-        <span class="pick-sub">Her gün takviminde</span>
-      </a>
+          <div class="phone-stage">
+            <div class="phone-scaler">
+              <div class="phone-device" id="demoAndroid" aria-label="Android uygulama kurulum animasyonu">
+                <div class="phone-screen">
+                  <div class="ios-status">
+                    <span>12:27</span>
+                    <span class="ios-island"></span>
+                    <span class="ios-status-right">5G <span class="ios-battery">84</span></span>
+                  </div>
+                  <div class="sim-browser-top">
+                    <div class="sim-url-pill">🔒 beytullahgol.github.io/estu-menu</div>
+                  </div>
+                  <div class="sim-page-body">
+                    <div class="sim-menu-card">
+                      <h4><span>🍽️ Ana Yemekhane</span><span>11 Aralık</span></h4>
+                      <div class="sim-dish"><span>Toyga Çorba</span></div>
+                      <div class="sim-dish"><span>Kıymalı Karnabahar Graten</span></div>
+                      <div class="sim-dish"><span>Soslu Makarna</span></div>
+                      <div class="sim-dish"><span>Trileçe</span></div>
+                    </div>
+                    <div class="sim-menu-card">
+                      <h4><span>✨ Akademik Kulüp</span><span>12.00–14.00</span></h4>
+                      <div class="sim-dish"><span>Güveç Çorbası</span><b>115 ₺</b></div>
+                      <div class="sim-dish"><span>Sebzeli Köfte</span><b>260 ₺</b></div>
+                      <div class="sim-dish"><span>Erişte (Cevizli)</span><b>100 ₺</b></div>
+                    </div>
+
+                    <div class="sim-sheet" data-el="sheet">
+                      <div style="display:flex;align-items:center;gap:9px;">
+                        <div class="sc-mini-badge" style="width:32px;height:32px;border-radius:9px;font-size:15px;">🍽️</div>
+                        <div>
+                          <div style="font-weight:800;font-size:12px;">ESTÜ Menü</div>
+                          <div style="font-size:10px;color:#636366;">Ana ekrana uygulama olarak yükle</div>
+                        </div>
+                      </div>
+                      <div class="sim-btn-cta" data-el="cta">Uygulamayı Yükle</div>
+                      <div class="sim-progress" data-el="progress"><div class="sim-progress-bar"></div></div>
+                    </div>
+                  </div>
+
+                  <div class="sim-homescreen" data-el="home">
+                    <div class="sim-icon-grid">
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-estu-app"><div class="sim-estu-sq">🍽️</div><div class="sim-estu-lbl">ESTÜ Menü</div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                    </div>
+                    <div class="sim-home-toast">✓ Ana Ekrana Eklendi</div>
+                  </div>
+
+                  <div class="finger-tap is-crimson" data-el="tap" style="bottom:32px;left:50%;margin-left:-16px;"></div>
+                  <div class="home-indicator"></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-step-label" data-label-for="demoAndroid">Adım 1/4: Chrome’da sayfayı aç</div>
+            <div class="phone-controls" data-controls-for="demoAndroid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           2. iPHONE SAFARİ ANA EKRANA EKLE
+           ===================================================== -->
+      <section data-slide-id="ios" class="guide-slide" data-slide-title="🍎 iPhone Uygulama">
+        <div class="guide-layout">
+          <div class="guide-info">
+            <span class="guide-kicker is-ok">🍎 iPhone · 2 Dokunuş</span>
+            <h2>iPhone Ana Ekranına Ekle</h2>
+            <ol class="step-list" id="stepsIos">
+              <li data-step-item="1"><b>Safari</b> ile <a href="./">ESTÜ Menü sayfasını</a> aç.</li>
+              <li data-step-item="2">Alt ortadaki <b>Paylaş (⬆️)</b> simgesine dokun.</li>
+              <li data-step-item="3"><b>Ana Ekrana Ekle (＋)</b> → <b>Ekle</b>’ye bas.</li>
+              <li data-step-item="4"><b>ESTÜ Menü</b> simgesi ana ekranda — internetsiz bile açılır!</li>
+            </ol>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-scaler">
+              <div class="phone-device" id="demoIos" aria-label="iPhone Ana Ekrana Ekle animasyonu">
+                <div class="phone-screen">
+                  <div class="ios-status">
+                    <span>12:27</span>
+                    <span class="ios-island"></span>
+                    <span class="ios-status-right">5G <span class="ios-battery">60</span></span>
+                  </div>
+                  <div class="sim-page-body">
+                    <div class="sim-menu-card">
+                      <h4><span>🍽️ ESTÜ Menü</span><span>Bugün</span></h4>
+                      <div class="sim-dish"><span>Toyga Çorba</span></div>
+                      <div class="sim-dish"><span>Kıymalı Karnabahar Graten</span></div>
+                      <div class="sim-dish"><span>Soslu Makarna</span></div>
+                      <div class="sim-dish"><span>Trileçe</span></div>
+                    </div>
+                    <div class="sim-menu-card">
+                      <h4><span>✨ Akademik Kulüp</span><span>Fiyatlı</span></h4>
+                      <div class="sim-dish"><span>Güveç Çorbası</span><b>115 ₺</b></div>
+                      <div class="sim-dish"><span>Sebzeli Köfte</span><b>260 ₺</b></div>
+                      <div class="sim-dish"><span>Piliç Topkapı</span><b>260 ₺</b></div>
+                    </div>
+
+                    <div class="sim-sheet" data-el="sheet" style="bottom:6px;">
+                      <div style="display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid #efeff4;">
+                        <div class="sc-mini-badge" style="width:26px;height:26px;font-size:13px;">🍽️</div>
+                        <div>
+                          <div style="font-weight:700;font-size:11px;">ESTÜ Yemekhane Menüsü</div>
+                          <div style="font-size:9.5px;color:#8e8e93;">beytullahgol.github.io</div>
+                        </div>
+                      </div>
+                      <div class="sim-ios-row"><span>Kopyala</span><span>📋</span></div>
+                      <div class="sim-ios-row"><span>Yer İşareti Ekle</span><span>📖</span></div>
+                      <div class="sim-ios-row is-highlight"><span>Ana Ekrana Ekle</span><span>＋</span></div>
+                    </div>
+                  </div>
+
+                  <div class="sim-safari-foot">
+                    <div class="sim-url-pill" style="margin-bottom:4px;">🔒 beytullahgol.github.io</div>
+                    <div class="sim-safari-bar">
+                      <span>‹</span>
+                      <span>›</span>
+                      <span class="sim-share-icon" data-el="share">⬆️</span>
+                      <span>📖</span>
+                      <span>❐</span>
+                    </div>
+                    <div class="home-indicator"></div>
+                  </div>
+
+                  <div class="sim-homescreen" data-el="home">
+                    <div class="sim-icon-grid">
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-estu-app"><div class="sim-estu-sq">🍽️</div><div class="sim-estu-lbl">ESTÜ Menü</div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                      <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
+                    </div>
+                    <div class="sim-home-toast">✓ Ana Ekranda Hazır</div>
+                  </div>
+
+                  <div class="finger-tap" data-el="tapShare" style="bottom:20px;left:50%;margin-left:-16px;"></div>
+                  <div class="finger-tap" data-el="tapAdd" style="bottom:74px;right:26px;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-step-label" data-label-for="demoIos">Adım 1/4: Safari’de sayfayı aç</div>
+            <div class="phone-controls" data-controls-for="demoIos"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           3. iPHONE KESTİRMESİ (Sadece 2 Kutucuk)
+           ===================================================== -->
+      <section data-slide-id="kestirme" class="guide-slide" data-slide-title="⚡ iPhone Kestirmesi">
+        <div class="guide-layout">
+          <div class="guide-info">
+            <span class="guide-kicker">⚡ Siri &amp; Bildirim · Sadece 2 Kutucuk</span>
+            <h2>iPhone Kestirmesi Kur</h2>
+
+            <div class="copy-row">
+              <code id="urlWorkerText">https://estu-menu.beytullahgol.workers.dev/text</code>
+              <button class="btn copy-btn" type="button" data-copy="urlWorkerText">Kopyala</button>
+            </div>
+
+            <ol class="step-list" id="stepsShortcuts">
+              <li data-step-item="1"><b>URL’nin İçeriğini Al:</b> Kestirmeler’de <b>+</b>’ya bas, ekle ve kopyaladığın adresi yapıştır.</li>
+              <li data-step-item="2"><b>Sonucu Göster:</b> 2. kutucuk olarak ekle <em>(veya <b>Bildirimi Göster</b>)</em>.</li>
+              <li data-step-item="3"><b>Çalıştır (▶):</b> Adını <em>“Yemekte ne var”</em> koy, Siri’ye sor! 🎉</li>
+            </ol>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-scaler">
+              <div class="phone-device" id="demoShortcuts" aria-label="iPhone Kestirmeler 2 kutucuklu adım adım kurulum animasyonu">
+                <div class="phone-screen">
+                  <div class="ios-status">
+                    <span>12:27</span>
+                    <span class="ios-island"></span>
+                    <span class="ios-status-right">5G <span class="ios-battery">60</span></span>
+                  </div>
+
+                  <div class="sc-topbar">
+                    <span></span>
+                    <div class="sc-title-wrap">
+                      <span class="sc-mini-badge">🍽️</span>
+                      <span>Yemekte ne var</span>
+                      <span class="sc-chevron">⌄</span>
+                    </div>
+                    <span class="sc-done">Bitti</span>
+                  </div>
+
+                  <div class="sc-canvas">
+                    <div class="sc-action" data-el="card1">
+                      <div class="sc-action-head">
+                        <span class="sc-act-icon blue">🌐</span>
+                        <span>URL’nin İçeriğini Al</span>
+                        <span class="sc-close-x">✕</span>
+                      </div>
+                      <div class="sc-action-body">
+                        <span class="sc-token">estu-menu...workers.dev/text</span>
+                      </div>
+                    </div>
+
+                    <div class="sc-link-line" data-el="line1"></div>
+
+                    <div class="sc-action" data-el="card2">
+                      <div class="sc-action-head">
+                        <span class="sc-act-icon yellow">💬</span>
+                        <span>Göster</span>
+                        <span class="sc-token" style="margin-left:2px;">🌐 URL’nin İçeriği</span>
+                        <span class="sc-close-x">✕</span>
+                      </div>
+                    </div>
+
+                    <div class="sc-suggest-wrap" data-el="suggestWrap">
+                      <div class="sc-suggest-title">
+                        <span>Sonraki Eylem Önerisi</span>
+                        <span>⌄</span>
+                      </div>
+                      <div class="sc-suggest-row">
+                        <span class="sc-act-icon yellow" data-el="sugIcon">💬</span>
+                        <span data-el="sugText">Sonucu Göster</span>
+                        <span class="sc-plus">＋</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sc-drawer">
+                    <div class="sc-grabber"></div>
+                    <div class="sc-search">
+                      <span>🔍</span>
+                      <span class="sc-search-text" data-el="searchText">Sonucu Göster</span>
+                      <span style="margin-left:auto;">🎙️</span>
+                    </div>
+                    <div class="sc-toolbar">
+                      <span>↶</span>
+                      <span>↷</span>
+                      <span class="sc-tb-blue">ⓘ</span>
+                      <span class="sc-tb-blue">⬆️</span>
+                      <span class="sc-tb-play" data-el="playBtn">▶</span>
+                    </div>
+                    <div class="home-indicator"></div>
+                  </div>
+
+                  <div class="sc-result-overlay" data-el="result">
+                    <div class="sc-result-card">
+                      <div class="sc-result-head">
+                        <span>11.12.2026 Cuma</span>
+                        <span style="color:#007aff;font-weight:600;">Bitti</span>
+                      </div>
+                      <ul class="sc-result-list">
+                        <li><b>🍽️ ANA YEMEKHANE</b><br>• Toyga Çorba · Karnabahar Graten · Soslu Makarna · Trileçe</li>
+                        <li><b>✨ AKADEMİK KULÜP</b><br>• Güveç Çorbası — 115 ₺<br>• Sebzeli Köfte — 260 ₺<br>• Erişte (Cevizli) — 100 ₺</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="finger-tap" data-el="tapPlay" style="bottom:14px;right:12px;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-step-label" data-label-for="demoShortcuts">Adım 1/3: 1. kutucuk eklendi</div>
+            <div class="phone-controls" data-controls-for="demoShortcuts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           4. OTOMATİK TAKVİM ABONELİĞİ
+           ===================================================== -->
+      <section data-slide-id="takvim" class="guide-slide" data-slide-title="📅 Otomatik Takvim">
+        <div class="guide-layout">
+          <div class="guide-info">
+            <span class="guide-kicker">📅 Her İş Günü 11:30–14:00</span>
+            <h2>Otomatik Takvim Aboneliği</h2>
+
+            <div class="cal-actions">
+              <a class="btn btn-primary" href="webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics">🍎 iPhone Takvim</a>
+              <a class="btn" href="https://calendar.google.com/calendar/r?cid=webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics" target="_blank" rel="noopener noreferrer">📅 Google Takvim ↗</a>
+            </div>
+
+            <ol class="step-list" id="stepsCalendar">
+              <li data-step-item="1">Yukarıdaki <b>Takvim</b> butonuna dokun.</li>
+              <li data-step-item="2">Açılan pencerede <b>Abone Ol</b>’a bas.</li>
+              <li data-step-item="3">Takvim uygulaman otomatik bağlanır.</li>
+              <li data-step-item="4">Her iş günü <b>11:30–14:00</b> arası menü takviminde!</li>
+            </ol>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-scaler">
+              <div class="phone-device" id="demoCalendar" aria-label="Takvim aboneliği adım adım animasyonu">
+                <div class="phone-screen">
+                  <div class="ios-status">
+                    <span>11:25</span>
+                    <span class="ios-island"></span>
+                    <span class="ios-status-right">5G <span class="ios-battery">78</span></span>
+                  </div>
+
+                  <div class="sim-cal-header">
+                    <span>‹ Aralık</span>
+                    <span style="color:#911d0e;">Cuma 11</span>
+                    <span style="color:#007aff;">＋</span>
+                  </div>
+
+                  <div class="sim-cal-grid">
+                    <div class="sim-cal-slot">11:00</div>
+                    <div class="sim-cal-slot">12:00</div>
+                    <div class="sim-cal-slot">13:00</div>
+                    <div class="sim-cal-slot">14:00</div>
+                    <div class="sim-cal-slot">15:00</div>
+                    <div class="sim-cal-slot">16:00</div>
+
+                    <div class="sim-cal-event" data-el="event">
+                      <strong>🍽️ ESTÜ Öğle Menüsü</strong>
+                      <span>11:30 – 14:00</span>
+                      <span>🍲 Toyga Çorba · Karnabahar Graten · Trileçe</span>
+                      <span>✨ Güveç Çorbası (115 ₺) · Sebzeli Köfte (260 ₺)</span>
+                    </div>
+                  </div>
+
+                  <div class="sim-cal-trigger" data-el="trigger">
+                    <div style="font-size:32px;">📅</div>
+                    <div style="font-weight:800;font-size:13px;">Otomatik Takvim</div>
+                    <div style="font-size:10.5px;color:#636366;">Tek tıkla tüm ayın menüsünü takvimine ekle</div>
+                    <div class="sim-btn-cta" style="width:100%;padding:9px;">Takvim’e Tek Tıkla Ekle</div>
+                  </div>
+
+                  <div class="sim-ios-alert" data-el="alert">
+                    <div class="sim-alert-box">
+                      <div class="sim-alert-body">
+                        <div style="font-size:20px;margin-bottom:4px;">📅</div>
+                        <div style="font-weight:700;font-size:12px;margin-bottom:3px;">ESTÜ Yemek Menüsü</div>
+                        <div style="font-size:10px;color:#636366;">“estu-menu.ics” takvimine abone olmak istiyor musunuz?</div>
+                      </div>
+                      <div class="sim-alert-actions">
+                        <span>Vazgeç</span>
+                        <span class="is-hot">Abone Ol</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="finger-tap is-crimson" data-el="tap1" style="top:292px;left:50%;margin-left:-16px;"></div>
+                  <div class="finger-tap" data-el="tap2" style="top:292px;right:48px;"></div>
+                  <div class="home-indicator"></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-step-label" data-label-for="demoCalendar">Adım 1/4: Takvim butonuna dokun</div>
+            <div class="phone-controls" data-controls-for="demoCalendar"></div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- =====================================================
-         1. ANDROID PWA
-         ===================================================== -->
-    <section id="android" class="guide-section">
-      <div class="guide-layout">
-        <div>
-          <span class="guide-kicker is-ok">🤖 Android için En Kolay Yol · 10 Saniye</span>
-          <h2>1. Android’de Uygulama Gibi Ekle</h2>
-          <p class="lead">Google Play’den bir şey indirmene gerek yok. Ana ekranına uygulama simgesi eklenir, internet zayıfken bile çalışır.</p>
-          <div style="margin-bottom: 14px;">
-            <button id="guideInstallBtn" class="btn btn-primary" type="button" hidden>📲 Uygulamayı Şimdi Yükle</button>
-          </div>
-          <ol class="step-list" id="stepsAndroid">
-            <li data-step-item="1">Telefonunda <b>Chrome</b> (veya Edge) ile <a href="./">ESTÜ Menü sayfasını</a> aç.</li>
-            <li data-step-item="2">Altta çıkan <b>Uygulamayı Yükle</b> penceresini gör.<br><span style="color:var(--text-muted);font-size:12.5px;">(Çıkmazsa sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b>’ye dokun.)</span></li>
-            <li data-step-item="3"><b>Yükle</b> butonuna dokun; birkaç saniyede kurulur.</li>
-            <li data-step-item="4"><b>ESTÜ Menü</b> simgesi ana ekranında hazır — tek dokunuşla aç!</li>
-          </ol>
-        </div>
-
-        <div class="phone-stage">
-          <div class="phone-device" id="demoAndroid" aria-label="Android uygulama kurulum animasyonu">
-            <div class="phone-screen">
-              <div class="ios-status">
-                <span>12:27</span>
-                <span class="ios-island"></span>
-                <span class="ios-status-right">5G <span class="ios-battery">84</span></span>
-              </div>
-              <div class="sim-browser-top">
-                <div class="sim-url-pill">🔒 beytullahgol.github.io/estu-menu</div>
-              </div>
-              <div class="sim-page-body">
-                <div class="sim-menu-card">
-                  <h4><span>🍽️ Ana Yemekhane</span><span>11 Aralık</span></h4>
-                  <div class="sim-dish"><span>Toyga Çorba</span></div>
-                  <div class="sim-dish"><span>Kıymalı Karnabahar Graten</span></div>
-                  <div class="sim-dish"><span>Soslu Makarna</span></div>
-                  <div class="sim-dish"><span>Trileçe</span></div>
-                </div>
-                <div class="sim-menu-card">
-                  <h4><span>✨ Akademik Kulüp</span><span>12.00–14.00</span></h4>
-                  <div class="sim-dish"><span>Güveç Çorbası</span><b>115 ₺</b></div>
-                  <div class="sim-dish"><span>Sebzeli Köfte</span><b>260 ₺</b></div>
-                  <div class="sim-dish"><span>Erişte (Cevizli)</span><b>100 ₺</b></div>
-                </div>
-
-                <!-- Alt yükleme penceresi -->
-                <div class="sim-sheet" data-el="sheet">
-                  <div style="display:flex;align-items:center;gap:9px;">
-                    <div class="sc-mini-badge" style="width:32px;height:32px;border-radius:9px;font-size:15px;">🍽️</div>
-                    <div>
-                      <div style="font-weight:800;font-size:12px;">ESTÜ Menü</div>
-                      <div style="font-size:10px;color:#636366;">Ana ekrana uygulama olarak yükle</div>
-                    </div>
-                  </div>
-                  <div class="sim-btn-cta" data-el="cta">Uygulamayı Yükle</div>
-                  <div class="sim-progress" data-el="progress"><div class="sim-progress-bar"></div></div>
-                </div>
-              </div>
-
-              <!-- Ana ekran görünümü -->
-              <div class="sim-homescreen" data-el="home">
-                <div class="sim-icon-grid">
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-estu-app"><div class="sim-estu-sq">🍽️</div><div class="sim-estu-lbl">ESTÜ Menü</div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                </div>
-                <div class="sim-home-toast">✓ Ana Ekrana Eklendi</div>
-              </div>
-
-              <div class="finger-tap is-crimson" data-el="tap" style="bottom:32px;left:50%;margin-left:-16px;"></div>
-              <div class="home-indicator"></div>
-            </div>
-          </div>
-          <div class="phone-step-label" data-label-for="demoAndroid">Adım 1/4: Chrome’da sayfayı aç</div>
-          <div class="phone-controls" data-controls-for="demoAndroid"></div>
-        </div>
+    <!-- Sonsuz döngü kart gezinti çubuğu -->
+    <nav id="guideDeckNav" class="guide-deck-nav" aria-label="Kurulum yöntemleri">
+      <button id="guidePrev" class="guide-nav-arrow" type="button" aria-label="Önceki kurulum">‹</button>
+      <div class="guide-nav-center">
+        <div id="guideDots" class="guide-nav-dots" role="tablist"></div>
+        <span id="guideCounter" class="guide-nav-counter">1 / 4 · 🤖 Android Uygulama</span>
       </div>
-    </section>
-
-    <!-- =====================================================
-         2. iPHONE SAFARİ ANA EKRANA EKLE
-         ===================================================== -->
-    <section id="ios" class="guide-section">
-      <div class="guide-layout">
-        <div>
-          <span class="guide-kicker is-ok">🍎 iPhone için En Kolay Yol · 2 Dokunuş</span>
-          <h2>2. iPhone Ana Ekranına Ekle</h2>
-          <p class="lead">Kestirme ayarıyla uğraşmak istemiyorsan, Safari’den 2 dokunuşla iPhone’una gerçek uygulama gibi ekleyebilirsin.</p>
-          <ol class="step-list" id="stepsIos">
-            <li data-step-item="1">iPhone’da <b>Safari</b> tarayıcısı ile <a href="./">ESTÜ Menü sayfasını</a> aç.</li>
-            <li data-step-item="2">En alt ortadaki mavi <b>Paylaş (⬆️)</b> simgesine dokun.</li>
-            <li data-step-item="3">Açılan listeden <b>Ana Ekrana Ekle (＋)</b> seçeneğine dokun ve <b>Ekle</b>’ye bas.</li>
-            <li data-step-item="4"><b>ESTÜ Menü</b> simgesi iPhone ana ekranına eklendi — internetsiz bile açılır!</li>
-          </ol>
-        </div>
-
-        <div class="phone-stage">
-          <div class="phone-device" id="demoIos" aria-label="iPhone Ana Ekrana Ekle animasyonu">
-            <div class="phone-screen">
-              <div class="ios-status">
-                <span>12:27</span>
-                <span class="ios-island"></span>
-                <span class="ios-status-right">5G <span class="ios-battery">60</span></span>
-              </div>
-              <div class="sim-page-body">
-                <div class="sim-menu-card">
-                  <h4><span>🍽️ ESTÜ Menü</span><span>Bugün</span></h4>
-                  <div class="sim-dish"><span>Toyga Çorba</span></div>
-                  <div class="sim-dish"><span>Kıymalı Karnabahar Graten</span></div>
-                  <div class="sim-dish"><span>Soslu Makarna</span></div>
-                  <div class="sim-dish"><span>Trileçe</span></div>
-                </div>
-                <div class="sim-menu-card">
-                  <h4><span>✨ Akademik Kulüp</span><span>Fiyatlı</span></h4>
-                  <div class="sim-dish"><span>Güveç Çorbası</span><b>115 ₺</b></div>
-                  <div class="sim-dish"><span>Sebzeli Köfte</span><b>260 ₺</b></div>
-                  <div class="sim-dish"><span>Piliç Topkapı</span><b>260 ₺</b></div>
-                </div>
-
-                <!-- iOS Paylaşım Menüsü -->
-                <div class="sim-sheet" data-el="sheet" style="bottom:6px;">
-                  <div style="display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid #efeff4;">
-                    <div class="sc-mini-badge" style="width:26px;height:26px;font-size:13px;">🍽️</div>
-                    <div>
-                      <div style="font-weight:700;font-size:11px;">ESTÜ Yemekhane Menüsü</div>
-                      <div style="font-size:9.5px;color:#8e8e93;">beytullahgol.github.io</div>
-                    </div>
-                  </div>
-                  <div class="sim-ios-row"><span>Kopyala</span><span>📋</span></div>
-                  <div class="sim-ios-row"><span>Yer İşareti Ekle</span><span>📖</span></div>
-                  <div class="sim-ios-row is-highlight"><span>Ana Ekrana Ekle</span><span>＋</span></div>
-                </div>
-              </div>
-
-              <div class="sim-safari-foot">
-                <div class="sim-url-pill" style="margin-bottom:4px;">🔒 beytullahgol.github.io</div>
-                <div class="sim-safari-bar">
-                  <span>‹</span>
-                  <span>›</span>
-                  <span class="sim-share-icon" data-el="share">⬆️</span>
-                  <span>📖</span>
-                  <span>❐</span>
-                </div>
-                <div class="home-indicator"></div>
-              </div>
-
-              <!-- iPhone Ana Ekran -->
-              <div class="sim-homescreen" data-el="home">
-                <div class="sim-icon-grid">
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-estu-app"><div class="sim-estu-sq">🍽️</div><div class="sim-estu-lbl">ESTÜ Menü</div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                  <div class="sim-ghost-app"><div class="sim-ghost-sq"></div><div class="sim-ghost-lbl"></div></div>
-                </div>
-                <div class="sim-home-toast">✓ Ana Ekranda Hazır</div>
-              </div>
-
-              <div class="finger-tap" data-el="tapShare" style="bottom:20px;left:50%;margin-left:-16px;"></div>
-              <div class="finger-tap" data-el="tapAdd" style="bottom:74px;right:26px;"></div>
-            </div>
-          </div>
-          <div class="phone-step-label" data-label-for="demoIos">Adım 1/4: Safari’de sayfayı aç</div>
-          <div class="phone-controls" data-controls-for="demoIos"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         3. iPHONE KESTİRMESİ (Sadece 2 Kutucuk — Cloudflare Worker /text)
-         ===================================================== -->
-    <section id="kestirme" class="guide-section">
-      <div class="guide-layout">
-        <div>
-          <span class="guide-kicker">⚡ Siri &amp; Bildirim · Sadece 2 Kutucuk</span>
-          <h2>3. iPhone Kestirmesi (20 Saniyede Kur!)</h2>
-          <p class="lead">“Hey Siri, yemekte ne var?” diyerek ekranı bile açmadan günün yemeğini görmek için iPhone <b>Kestirmeler</b> uygulamasında animasyondaki gibi <b>sadece 2 kutucuk ekle</b>:</p>
-
-          <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700;">Önce bu adresi tek tıkla kopyala:</p>
-          <div class="copy-row">
-            <code id="urlWorkerText">https://estu-menu.beytullahgol.workers.dev/text</code>
-            <button class="btn copy-btn" type="button" data-copy="urlWorkerText">Kopyala</button>
-          </div>
-
-          <ol class="step-list" id="stepsShortcuts">
-            <li data-step-item="1"><b>1. Kutucuk — URL’nin İçeriğini Al:</b> Kestirmeler’de <b>+</b>’ya bas, alttaki aramaya yazıp ekle ve kopyaladığın adresi yapıştır.</li>
-            <li data-step-item="2"><b>2. Kutucuk — Sonucu Göster:</b> Aramaya <b>Sonucu Göster</b> yazıp ekle <em>(bildirim istersen <b>Bildirimi Göster</b> seçebilirsin)</em>.</li>
-            <li data-step-item="3"><b>Çalıştır (▶):</b> Sağ alttaki mavi <b>▶</b> tuşuna bas — bugünün Ana Yemekhane ve Akademik Kulüp menüsü anında ekranda! Kestirmeye <em>“Yemekte ne var”</em> adını ver. 🎉</li>
-          </ol>
-
-          <details class="tech-details">
-            <summary>🔧 Fiyatsız sürüm ve JSON geliştirici adresleri (isteğe bağlı)</summary>
-            <p style="margin:0 0 6px;color:var(--text-muted);">Akademik Kulüp fiyatlarını görmek istemiyorsan şu adresi kullanabilirsin:</p>
-            <div class="copy-row">
-              <code id="urlWorkerSade">https://estu-menu.beytullahgol.workers.dev/text?sade=1</code>
-              <button class="btn copy-btn" type="button" data-copy="urlWorkerSade">Kopyala</button>
-            </div>
-            <p style="margin:8px 0 6px;color:var(--text-muted);">JSON formatı isteyen geliştiriciler için:</p>
-            <div class="copy-row">
-              <code id="urlWorkerJson">https://estu-menu.beytullahgol.workers.dev/</code>
-              <button class="btn copy-btn" type="button" data-copy="urlWorkerJson">Kopyala</button>
-            </div>
-            <div class="copy-row">
-              <code id="urlMenuPages">https://beytullahgol.github.io/estu-menu/data/menu.json</code>
-              <button class="btn copy-btn" type="button" data-copy="urlMenuPages">Kopyala</button>
-            </div>
-          </details>
-        </div>
-
-        <div class="phone-stage">
-          <div class="phone-device" id="demoShortcuts" aria-label="iPhone Kestirmeler 2 kutucuklu adım adım kurulum animasyonu">
-            <div class="phone-screen">
-              <!-- iOS Durum Çubuğu -->
-              <div class="ios-status">
-                <span>12:27</span>
-                <span class="ios-island"></span>
-                <span class="ios-status-right">5G <span class="ios-battery">60</span></span>
-              </div>
-
-              <!-- Kestirme Üst Başlık -->
-              <div class="sc-topbar">
-                <span></span>
-                <div class="sc-title-wrap">
-                  <span class="sc-mini-badge">🍽️</span>
-                  <span>Yemekte ne var</span>
-                  <span class="sc-chevron">⌄</span>
-                </div>
-                <span class="sc-done">Bitti</span>
-              </div>
-
-              <!-- Kestirme Tuvali: 2 kutucuk sırayla eklenir -->
-              <div class="sc-canvas">
-                <!-- KUTUCUK 1 -->
-                <div class="sc-action" data-el="card1">
-                  <div class="sc-action-head">
-                    <span class="sc-act-icon blue">🌐</span>
-                    <span>URL’nin İçeriğini Al</span>
-                    <span class="sc-close-x">✕</span>
-                  </div>
-                  <div class="sc-action-body">
-                    <span class="sc-token">estu-menu...workers.dev/text</span>
-                  </div>
-                </div>
-
-                <div class="sc-link-line" data-el="line1"></div>
-
-                <!-- KUTUCUK 2 -->
-                <div class="sc-action" data-el="card2">
-                  <div class="sc-action-head">
-                    <span class="sc-act-icon yellow">💬</span>
-                    <span>Göster</span>
-                    <span class="sc-token" style="margin-left:2px;">🌐 URL’nin İçeriği</span>
-                    <span class="sc-close-x">✕</span>
-                  </div>
-                </div>
-
-                <!-- Sonraki Eylem Önerisi -->
-                <div class="sc-suggest-wrap" data-el="suggestWrap">
-                  <div class="sc-suggest-title">
-                    <span>Sonraki Eylem Önerisi</span>
-                    <span>⌄</span>
-                  </div>
-                  <div class="sc-suggest-row">
-                    <span class="sc-act-icon yellow" data-el="sugIcon">💬</span>
-                    <span data-el="sugText">Sonucu Göster</span>
-                    <span class="sc-plus">＋</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Alt Arama Çekmecesi & Araç Çubuğu -->
-              <div class="sc-drawer">
-                <div class="sc-grabber"></div>
-                <div class="sc-search">
-                  <span>🔍</span>
-                  <span class="sc-search-text" data-el="searchText">Sonucu Göster</span>
-                  <span style="margin-left:auto;">🎙️</span>
-                </div>
-                <div class="sc-toolbar">
-                  <span>↶</span>
-                  <span>↷</span>
-                  <span class="sc-tb-blue">ⓘ</span>
-                  <span class="sc-tb-blue">⬆️</span>
-                  <span class="sc-tb-play" data-el="playBtn">▶</span>
-                </div>
-                <div class="home-indicator"></div>
-              </div>
-
-              <!-- Çalıştırma Sonucu Popup -->
-              <div class="sc-result-overlay" data-el="result">
-                <div class="sc-result-card">
-                  <div class="sc-result-head">
-                    <span>11.12.2026 Cuma</span>
-                    <span style="color:#007aff;font-weight:600;">Bitti</span>
-                  </div>
-                  <ul class="sc-result-list">
-                    <li><b>🍽️ ANA YEMEKHANE</b><br>• Toyga Çorba · Karnabahar Graten · Soslu Makarna · Trileçe</li>
-                    <li><b>✨ AKADEMİK KULÜP</b><br>• Güveç Çorbası — 115 ₺<br>• Sebzeli Köfte — 260 ₺<br>• Erişte (Cevizli) — 100 ₺</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="finger-tap" data-el="tapPlay" style="bottom:14px;right:12px;"></div>
-            </div>
-          </div>
-          <div class="phone-step-label" data-label-for="demoShortcuts">Adım 1/3: 1. kutucuk eklendi</div>
-          <div class="phone-controls" data-controls-for="demoShortcuts"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         4. OTOMATİK TAKVİM ABONELİĞİ
-         ===================================================== -->
-    <section id="takvim" class="guide-section">
-      <div class="guide-layout">
-        <div>
-          <span class="guide-kicker">📅 Hiçbir Şey Açmadan Takvimde Gör</span>
-          <h2>4. Otomatik Takvim Aboneliği</h2>
-          <p class="lead">Bir kez abone ol; her iş günü <b>11:30–14:00</b> arasında günün yemekleri telefonunun kendi Takvim uygulamasında kendiliğinden görünsün.</p>
-
-          <div class="cal-actions">
-            <a class="btn btn-primary" href="webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics">🍎 iPhone Takvim’e Tek Tıkla Ekle</a>
-            <a class="btn" href="https://calendar.google.com/calendar/r?cid=webcal://estu-menu.beytullahgol.workers.dev/estu-menu.ics" target="_blank" rel="noopener noreferrer">📅 Google Takvim’e Ekle ↗</a>
-          </div>
-
-          <ol class="step-list" id="stepsCalendar">
-            <li data-step-item="1">Yukarıdaki <b>Takvim’e Ekle</b> butonuna dokun.</li>
-            <li data-step-item="2">Ekrana gelen <b>ESTÜ Yemek Menüsü</b> penceresinde <b>Abone Ol</b>’a bas.</li>
-            <li data-step-item="3">Telefonunun Takvim uygulaması açılır ve takvim otomatik bağlanır.</li>
-            <li data-step-item="4">Artık her iş günü <b>11:30–14:00</b> arasında günün menüsü takviminde görünür!</li>
-          </ol>
-
-          <div class="copy-row">
-            <code id="urlIcs">https://estu-menu.beytullahgol.workers.dev/estu-menu.ics</code>
-            <button class="btn copy-btn" type="button" data-copy="urlIcs">Kopyala</button>
-          </div>
-
-          <div class="note-box">
-            ℹ️ Not: Google Takvim harici takvimleri günde 1–2 kez yeniler; Pazartesi sabahı yeni Akademik Kulüp menüsü Google Takvim’de birkaç saat geç görünebilir. Anlık görünüm için yukarıdaki uygulama kurulumunu tercih edebilirsin.
-          </div>
-        </div>
-
-        <div class="phone-stage">
-          <div class="phone-device" id="demoCalendar" aria-label="Takvim aboneliği adım adım animasyonu">
-            <div class="phone-screen">
-              <div class="ios-status">
-                <span>11:25</span>
-                <span class="ios-island"></span>
-                <span class="ios-status-right">5G <span class="ios-battery">78</span></span>
-              </div>
-
-              <div class="sim-cal-header">
-                <span>‹ Aralık</span>
-                <span style="color:#911d0e;">Cuma 11</span>
-                <span style="color:#007aff;">＋</span>
-              </div>
-
-              <div class="sim-cal-grid">
-                <div class="sim-cal-slot">11:00</div>
-                <div class="sim-cal-slot">12:00</div>
-                <div class="sim-cal-slot">13:00</div>
-                <div class="sim-cal-slot">14:00</div>
-                <div class="sim-cal-slot">15:00</div>
-                <div class="sim-cal-slot">16:00</div>
-
-                <div class="sim-cal-event" data-el="event">
-                  <strong>🍽️ ESTÜ Öğle Menüsü</strong>
-                  <span>11:30 – 14:00</span>
-                  <span>🍲 Toyga Çorba · Karnabahar Graten · Trileçe</span>
-                  <span>✨ Güveç Çorbası (115 ₺) · Sebzeli Köfte (260 ₺)</span>
-                </div>
-              </div>
-
-              <!-- Adım 1: Butona dokunma ekranı -->
-              <div class="sim-cal-trigger" data-el="trigger">
-                <div style="font-size:32px;">📅</div>
-                <div style="font-weight:800;font-size:13px;">Otomatik Takvim</div>
-                <div style="font-size:10.5px;color:#636366;">Tek tıkla tüm ayın menüsünü takvimine ekle</div>
-                <div class="sim-btn-cta" style="width:100%;padding:9px;">Takvim’e Tek Tıkla Ekle</div>
-              </div>
-
-              <!-- Adım 2: iOS Abone Ol Penceresi -->
-              <div class="sim-ios-alert" data-el="alert">
-                <div class="sim-alert-box">
-                  <div class="sim-alert-body">
-                    <div style="font-size:20px;margin-bottom:4px;">📅</div>
-                    <div style="font-weight:700;font-size:12px;margin-bottom:3px;">ESTÜ Yemek Menüsü</div>
-                    <div style="font-size:10px;color:#636366;">“estu-menu.ics” takvimine abone olmak istiyor musunuz?</div>
-                  </div>
-                  <div class="sim-alert-actions">
-                    <span>Vazgeç</span>
-                    <span class="is-hot">Abone Ol</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="finger-tap is-crimson" data-el="tap1" style="top:292px;left:50%;margin-left:-16px;"></div>
-              <div class="finger-tap" data-el="tap2" style="top:292px;right:48px;"></div>
-              <div class="home-indicator"></div>
-            </div>
-          </div>
-          <div class="phone-step-label" data-label-for="demoCalendar">Adım 1/4: Takvim butonuna dokun</div>
-          <div class="phone-controls" data-controls-for="demoCalendar"></div>
-        </div>
-      </div>
-    </section>
+      <button id="guideNext" class="guide-nav-arrow" type="button" aria-label="Sonraki kurulum">›</button>
+    </nav>
   </main>
-
-  <footer class="footer">
-    <span>ESTÜ Yemekhane Menüsü — Açık Kaynak</span>
-    <a href="https://github.com/beytullahgol/estu-menu" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
-  </footer>
 
   <script>
     (() => {
@@ -500,7 +441,10 @@
       window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
         deferredPrompt = event;
-        if (installBtn) installBtn.hidden = false;
+        if (installBtn) {
+          installBtn.hidden = false;
+          requestAnimationFrame(fitPhones);
+        }
       });
       installBtn?.addEventListener("click", async () => {
         if (!deferredPrompt) return;
@@ -508,7 +452,264 @@
         await deferredPrompt.userChoice;
         deferredPrompt = null;
         installBtn.hidden = true;
+        requestAnimationFrame(fitPhones);
       });
+
+      // Telefon çerçevelerini ekran yüksekliğine göre dinamik ölçekle (sıfır taşma!)
+      function fitPhones() {
+        document.querySelectorAll(".guide-slide").forEach((slide) => {
+          const stage = slide.querySelector(".phone-stage");
+          const scaler = slide.querySelector(".phone-scaler");
+          const device = slide.querySelector(".phone-device");
+          if (!stage || !scaler || !device) return;
+          const label = stage.querySelector(".phone-step-label");
+          const controls = stage.querySelector(".phone-controls");
+          const stageRect = stage.getBoundingClientRect();
+          if (!stageRect.height || !stageRect.width) return;
+
+          const chromeH =
+            (label ? label.offsetHeight : 16) +
+            (controls ? controls.offsetHeight : 24) +
+            16;
+          const availH = Math.max(180, stageRect.height - chromeH);
+          const availW = Math.max(120, stageRect.width - 8);
+          const scale = Math.max(0.36, Math.min(1, availH / 524, availW / 276));
+
+          scaler.style.width = `${Math.round(276 * scale)}px`;
+          scaler.style.height = `${Math.round(524 * scale)}px`;
+          device.style.transform = `scale(${scale.toFixed(4)})`;
+        });
+      }
+
+      // Sonsuz döngülü kaydırmalı kurulum kartı motoru (Universal)
+      function initGuideDeck() {
+        const deckEl = document.getElementById("guideDeck");
+        const dotsEl = document.getElementById("guideDots");
+        const counterEl = document.getElementById("guideCounter");
+        const prevBtn = document.getElementById("guidePrev");
+        const nextBtn = document.getElementById("guideNext");
+        if (!deckEl) return;
+
+        const slides = Array.from(deckEl.querySelectorAll(".guide-slide"));
+        const N = slides.length;
+        const hashId = (location.hash || "").replace("#", "").toLowerCase();
+        const hashIdx = slides.findIndex((s) => (s.dataset.slideId || "").toLowerCase() === hashId);
+        let activeIdx = hashIdx >= 0 ? hashIdx : 0;
+        let snapTimer = null;
+
+        let isSwiping = false;
+        let activePointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let dx = 0;
+        let lockedAxis = null;
+
+        const dotBtns = [];
+        if (dotsEl) {
+          dotsEl.innerHTML = "";
+          slides.forEach((s, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "guide-nav-dot";
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-label", s.dataset.slideTitle || `Kurulum ${idx + 1}`);
+            b.addEventListener("click", () => goTo(idx));
+            dotsEl.appendChild(b);
+            dotBtns.push(b);
+          });
+        }
+
+        function updateChrome() {
+          dotBtns.forEach((b, i) => {
+            const on = i === activeIdx;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          if (counterEl) {
+            const title = slides[activeIdx]?.dataset.slideTitle || "";
+            counterEl.textContent = `${activeIdx + 1} / ${N} · ${title}`;
+          }
+          requestAnimationFrame(fitPhones);
+        }
+
+        function positionSlots(animate = false) {
+          clearTimeout(snapTimer);
+          const prevIdx = (activeIdx - 1 + N) % N;
+          const nextIdx = (activeIdx + 1) % N;
+          const tr = animate ? "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+
+          for (let i = 0; i < N; i++) {
+            const s = slides[i];
+            s.style.transition = tr;
+            if (i === activeIdx) {
+              s.style.transform = "translate3d(0, 0, 0)";
+              s.style.visibility = "visible";
+              s.style.zIndex = "3";
+              s.style.pointerEvents = "auto";
+            } else if (i === prevIdx) {
+              s.style.transform = "translate3d(calc(-100% - 14px), 0, 0)";
+              s.style.visibility = "visible";
+              s.style.zIndex = "2";
+              s.style.pointerEvents = "none";
+            } else if (i === nextIdx) {
+              s.style.transform = "translate3d(calc(100% + 14px), 0, 0)";
+              s.style.visibility = "visible";
+              s.style.zIndex = "2";
+              s.style.pointerEvents = "none";
+            } else {
+              s.style.transform = "translate3d(120%, 0, 0)";
+              s.style.visibility = "hidden";
+              s.style.zIndex = "1";
+              s.style.pointerEvents = "none";
+            }
+          }
+          updateChrome();
+        }
+
+        function animateToIndex(targetIdx, dir) {
+          if (targetIdx === activeIdx) return;
+          clearTimeout(snapTimer);
+          const outgoing = slides[activeIdx];
+          const incoming = slides[targetIdx];
+
+          for (let i = 0; i < N; i++) {
+            if (i !== activeIdx && i !== targetIdx) {
+              slides[i].style.transition = "none";
+              slides[i].style.visibility = "hidden";
+              slides[i].style.pointerEvents = "none";
+            }
+          }
+          incoming.style.transition = "none";
+          incoming.style.visibility = "visible";
+          incoming.style.zIndex = "3";
+          incoming.style.transform = dir > 0
+            ? "translate3d(calc(100% + 14px), 0, 0)"
+            : "translate3d(calc(-100% - 14px), 0, 0)";
+
+          outgoing.style.transition = "none";
+          outgoing.style.visibility = "visible";
+          outgoing.style.zIndex = "2";
+
+          void deckEl.offsetWidth;
+
+          const tr = "transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)";
+          outgoing.style.transition = tr;
+          incoming.style.transition = tr;
+          outgoing.style.transform = dir > 0
+            ? "translate3d(calc(-100% - 14px), 0, 0)"
+            : "translate3d(calc(100% + 14px), 0, 0)";
+          incoming.style.transform = "translate3d(0, 0, 0)";
+
+          activeIdx = targetIdx;
+          updateChrome();
+          snapTimer = setTimeout(() => positionSlots(false), 330);
+        }
+
+        function stepBy(dir) {
+          animateToIndex((activeIdx + dir + N) % N, dir);
+        }
+
+        function goTo(targetIdx) {
+          if (targetIdx === activeIdx) return;
+          const fwd = (targetIdx - activeIdx + N) % N;
+          const bwd = (activeIdx - targetIdx + N) % N;
+          animateToIndex(targetIdx, fwd <= bwd ? 1 : -1);
+        }
+
+        deckEl.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (e.target.closest("button, a, code")) return;
+          clearTimeout(snapTimer);
+          isSwiping = true;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          startTime = performance.now();
+          dx = 0;
+          lockedAxis = null;
+        });
+
+        deckEl.addEventListener("pointermove", (e) => {
+          if (!isSwiping || e.pointerId !== activePointerId) return;
+          const mx = e.clientX - startX;
+          const my = e.clientY - startY;
+          if (!lockedAxis) {
+            if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+            if (Math.abs(mx) >= Math.abs(my)) {
+              lockedAxis = "x";
+              positionSlots(false);
+              try { deckEl.setPointerCapture(e.pointerId); } catch (_) {}
+            } else {
+              lockedAxis = "y";
+              isSwiping = false;
+              return;
+            }
+          }
+          dx = mx;
+          const prevIdx = (activeIdx - 1 + N) % N;
+          const nextIdx = (activeIdx + 1) % N;
+          slides[activeIdx].style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
+          slides[prevIdx].style.transform = `translate3d(calc(-100% - 14px + ${dx.toFixed(1)}px), 0, 0)`;
+          slides[nextIdx].style.transform = `translate3d(calc(100% + 14px + ${dx.toFixed(1)}px), 0, 0)`;
+        });
+
+        function finishSwipe(e) {
+          if (!isSwiping || e.pointerId !== activePointerId) return;
+          isSwiping = false;
+          try { deckEl.releasePointerCapture(e.pointerId); } catch (_) {}
+          if (lockedAxis !== "x") return;
+
+          const elapsed = Math.max(16, performance.now() - startTime);
+          const velocity = dx / elapsed;
+          const threshold = Math.max(46, deckEl.clientWidth * 0.16);
+          const prevIdx = (activeIdx - 1 + N) % N;
+          const nextIdx = (activeIdx + 1) % N;
+          const tr = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+
+          if (dx < -threshold || velocity < -0.35) {
+            slides[activeIdx].style.transition = tr;
+            slides[nextIdx].style.transition = tr;
+            slides[activeIdx].style.transform = "translate3d(calc(-100% - 14px), 0, 0)";
+            slides[nextIdx].style.transform = "translate3d(0, 0, 0)";
+            activeIdx = nextIdx;
+            updateChrome();
+            snapTimer = setTimeout(() => positionSlots(false), 310);
+          } else if (dx > threshold || velocity > 0.35) {
+            slides[activeIdx].style.transition = tr;
+            slides[prevIdx].style.transition = tr;
+            slides[activeIdx].style.transform = "translate3d(calc(100% + 14px), 0, 0)";
+            slides[prevIdx].style.transform = "translate3d(0, 0, 0)";
+            activeIdx = prevIdx;
+            updateChrome();
+            snapTimer = setTimeout(() => positionSlots(false), 310);
+          } else {
+            positionSlots(true);
+          }
+        }
+        deckEl.addEventListener("pointerup", finishSwipe);
+        deckEl.addEventListener("pointercancel", finishSwipe);
+
+        prevBtn?.addEventListener("click", () => stepBy(-1));
+        nextBtn?.addEventListener("click", () => stepBy(1));
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") stepBy(1);
+          else if (e.key === "ArrowLeft") stepBy(-1);
+        });
+
+        window.addEventListener("hashchange", () => {
+          deckEl.scrollLeft = 0;
+          deckEl.scrollTop = 0;
+          const id = (location.hash || "").replace("#", "").toLowerCase();
+          const idx = slides.findIndex((s) => (s.dataset.slideId || "").toLowerCase() === id);
+          if (idx >= 0) goTo(idx);
+        });
+
+        deckEl.scrollLeft = 0;
+        deckEl.scrollTop = 0;
+        positionSlots(false);
+      }
 
       // Yardımcı: Dokunma halkasını tetikle
       function pulseTap(el) {
@@ -631,15 +832,15 @@
         }
       });
 
-      // 3) iPhone Kestirmesi (2 kutucuk sırayla eklenir + ▶ çalıştır!)
+      // 3) iPhone Kestirmesi Demo
       createPhoneDemo({
         id: "demoShortcuts",
         stepsListId: "stepsShortcuts",
         intervalMs: 2700,
         labels: [
-          "Adım 1/3: 1. kutucuk eklendi — URL’nin İçeriğini Al",
-          "Adım 2/3: 2. kutucuk eklendi — Sonucu Göster",
-          "Adım 3/3: ▶ tuşuna bas — günün menüsü anında ekranda!"
+          "Adım 1/3: 1. kutucuk — URL’nin İçeriğini Al",
+          "Adım 2/3: 2. kutucuk — Sonucu Göster",
+          "Adım 3/3: ▶ tuşuna bas — günün menüsü ekranda!"
         ],
         onStep(step, el) {
           const c1 = el("card1");
@@ -677,9 +878,9 @@
         stepsListId: "stepsCalendar",
         intervalMs: 2500,
         labels: [
-          "Adım 1/4: ‘Takvim’e Tek Tıkla Ekle’ butonuna dokun",
+          "Adım 1/4: Takvim butonuna dokun",
           "Adım 2/4: Açılan pencerede ‘Abone Ol’a bas",
-          "Adım 3/4: Takvim uygulaman otomatik senkronize olur",
+          "Adım 3/4: Takvim otomatik senkronize olur",
           "Adım 4/4: Her iş günü 11:30–14:00 arası menü takviminde!"
         ],
         onStep(step, el) {
@@ -690,6 +891,10 @@
           if (step === 2) pulseTap(el("tap2"));
         }
       });
+
+      initGuideDeck();
+      fitPhones();
+      window.addEventListener("resize", () => requestAnimationFrame(fitPhones));
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c3a1d01e95948c591b2aa7053b6a87c"}'></script><!-- End Cloudflare Web Analytics -->

@@ -118,6 +118,7 @@
     if (!strip) return;
     strip.innerHTML = "";
 
+    const todayIso = getIstanbulTodayIso();
     const mondayIso = getMondayIso(state.selectedIso);
     const daysMap = state.calendar?.days || {};
 
@@ -130,7 +131,10 @@
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "day-pill" + (iso === state.selectedIso ? " is-selected" : "");
+      btn.className =
+        "day-pill" +
+        (iso === state.selectedIso ? " is-selected" : "") +
+        (iso === todayIso ? " is-today" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(iso === state.selectedIso));
       btn.innerHTML = `
@@ -149,32 +153,30 @@
     }
   }
 
+  function pickDefaultDate(cal, todayIso) {
+    if (!isWeekendIso(todayIso)) return todayIso;
+    const days = cal?.days || {};
+    const thisMon = getMondayIso(todayIso);
+    const nextMon = shiftIso(thisMon, 7);
+    const nextEntry = days[nextMon];
+    if (nextEntry && ((nextEntry.anaYemekhane || []).length || (nextEntry.akademikKulup || []).length)) {
+      return nextMon;
+    }
+    const fri = shiftIso(thisMon, 4);
+    const friEntry = days[fri];
+    if (friEntry && ((friEntry.anaYemekhane || []).length || (friEntry.akademikKulup || []).length)) {
+      return fri;
+    }
+    return nextMon;
+  }
+
   function render() {
-    const todayIso = getIstanbulTodayIso();
     const iso = state.selectedIso;
     const weekend = isWeekendIso(iso);
 
-    const heading = document.getElementById("selectedDateHeading");
-    const meta = document.getElementById("selectedDateMeta");
     const statusNote = document.getElementById("statusNote");
     const mainList = document.getElementById("mainList");
     const clubList = document.getElementById("clubList");
-    const todayBtn = document.getElementById("todayBtn");
-
-    if (heading) heading.textContent = formatFullDate(iso);
-    if (meta) {
-      if (iso === todayIso) {
-        meta.textContent = weekend ? "Bugün hafta sonu" : "Bugünün menüsü (Türkiye saati)";
-      } else {
-        const diffDays = Math.round((isoToUtcDate(iso) - isoToUtcDate(todayIso)) / 86400000);
-        if (diffDays === 1) meta.textContent = "Yarın";
-        else if (diffDays === -1) meta.textContent = "Dün";
-        else meta.textContent = diffDays > 0 ? `${diffDays} gün sonra` : `${Math.abs(diffDays)} gün önce`;
-      }
-    }
-    if (todayBtn) {
-      todayBtn.disabled = iso === todayIso;
-    }
 
     renderWeekStrip();
 
@@ -198,7 +200,7 @@
 
     if (weekend) {
       statusNote.className = "status-note is-visible is-warn";
-      statusNote.textContent = "Hafta sonu yemekhaneler kapalıdır. Yukarıdan pazartesi veya önceki günleri inceleyebilirsiniz.";
+      statusNote.textContent = "Hafta sonu yemekhaneler kapalıdır.";
       renderDishList(mainList, [], { emptyMessage: "Hafta sonu kapalı." });
       renderDishList(clubList, [], { emptyMessage: "Hafta sonu kapalı." });
     } else {
@@ -328,19 +330,6 @@
 
     setupInstallPrompts();
 
-    document.getElementById("prevDayBtn")?.addEventListener("click", () => {
-      state.selectedIso = shiftIso(state.selectedIso, -1);
-      render();
-    });
-    document.getElementById("nextDayBtn")?.addEventListener("click", () => {
-      state.selectedIso = shiftIso(state.selectedIso, 1);
-      render();
-    });
-    document.getElementById("todayBtn")?.addEventListener("click", () => {
-      state.selectedIso = getIstanbulTodayIso();
-      render();
-    });
-
     const params = new URLSearchParams({
       src: detectPwaChannel(),
       theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
@@ -380,7 +369,7 @@
       }
     }
 
-    // Hafta sonundaysak ve bir sonraki/önceki iş günü verisi varsa yine bugünü göster (kullanıcı tek tıkla geçebilir).
+    state.selectedIso = pickDefaultDate(state.calendar, getIstanbulTodayIso());
     render();
   }
 
