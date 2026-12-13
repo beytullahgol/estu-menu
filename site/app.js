@@ -236,13 +236,43 @@
     const clubLink = document.getElementById("clubSourceLink");
 
     if (mainLink) {
-      if (mainSrc?.pdfLabel) mainLink.textContent = `${mainSrc.pdfLabel} ↗`;
+      const shortLabel = formatMainSourceLabel(mainSrc?.pdfLabel, iso);
+      mainLink.textContent = `${shortLabel} ↗`;
+      if (mainSrc?.pdfLabel) mainLink.title = mainSrc.pdfLabel;
       if (mainSrc?.pdfUrl) mainLink.href = mainSrc.pdfUrl;
     }
     if (clubLink) {
-      if (clubSrc?.weekLabel) clubLink.textContent = `${clubSrc.weekLabel} ↗`;
+      if (clubSrc?.weekLabel) {
+        clubLink.textContent = `${clubSrc.weekLabel} ↗`;
+        clubLink.title = clubSrc.weekLabel;
+      }
       if (clubSrc?.pageUrl) clubLink.href = clubSrc.pageUrl;
     }
+  }
+
+  function formatMainSourceLabel(rawLabel, fallbackIso) {
+    const raw = String(rawLabel || "").trim();
+    if (raw) {
+      const lower = raw.toLocaleLowerCase("tr-TR");
+      const yearMatch = raw.match(/\b(20\d{2})\b/);
+      const matchedMonth = TR_MONTHS.find((m) => lower.includes(m.toLocaleLowerCase("tr-TR")));
+      if (matchedMonth) {
+        const yr = yearMatch ? yearMatch[1] : (fallbackIso ? fallbackIso.slice(0, 4) : "");
+        return yr ? `${matchedMonth} ${yr}` : matchedMonth;
+      }
+      const cleaned = raw
+        .replace(/yemek\s*(menüsü|menusu|listesi)/gi, "")
+        .replace(/[()]/g, " ")
+        .replace(/[-_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (cleaned) return cleaned;
+    }
+    if (fallbackIso) {
+      const dt = isoToUtcDate(fallbackIso);
+      return `${TR_MONTHS[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+    }
+    return "Aylık menü";
   }
 
   function setupInstallPrompts() {
