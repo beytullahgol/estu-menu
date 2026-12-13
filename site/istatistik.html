@@ -191,10 +191,6 @@
     .area-browser { grid-column: 7 / 10; grid-row: 4; }
     .area-theme { grid-column: 10 / 13; grid-row: 4; }
 
-    .mobile-only-head {
-      display: none;
-    }
-
     .panel-head {
       display: flex;
       align-items: center;
@@ -202,6 +198,9 @@
       gap: 8px;
       margin-bottom: 8px;
       flex-shrink: 0;
+    }
+    .mobile-only-head {
+      display: none;
     }
     .panel-head h2 {
       margin: 0;
@@ -231,13 +230,20 @@
       border-radius: 13px;
       padding: 9px 12px;
       box-shadow: var(--shadow);
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      column-gap: 8px;
+      row-gap: 1px;
       min-width: 0;
     }
-    .kpi-text {
+    .kpi-top-row {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       min-width: 0;
     }
     .kpi-label {
@@ -249,14 +255,17 @@
       text-overflow: ellipsis;
     }
     .kpi-note {
+      grid-column: 1;
+      grid-row: 2;
       font-size: 10.5px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 1px;
     }
     .kpi-value {
+      grid-column: 2;
+      grid-row: 1 / span 2;
       font-size: clamp(1.2rem, 1.8vw, 1.55rem);
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -436,14 +445,14 @@
       text-align: center;
     }
 
-    /* Pil Gövdesi İçi Yoğunluk Eğrisi + Nokta İzi + Mini Donut */
+    /* Çerçevesiz Pil Yoğunluk Eğrisi + Nokta İzi + Mini Donut */
     .bat-viz-grid {
       flex: 1 1 0;
       min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 118px;
+      grid-template-columns: minmax(0, 1fr) 116px;
       gap: 12px;
-      align-items: center;
+      align-items: stretch;
       overflow: hidden;
     }
     .bat-left {
@@ -452,48 +461,28 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
     }
-    .battery-shell-wrap {
-      display: flex;
-      align-items: center;
+    .bat-chart-box {
       flex: 1 1 0;
       min-height: 0;
-    }
-    .battery-shell {
-      flex: 1;
-      height: 100%;
-      max-height: 118px;
-      border: 2px solid var(--border);
-      border-radius: 15px;
-      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       background: var(--bg);
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: center;
-    }
-    .battery-nub {
-      width: 7px;
-      height: 36px;
-      border-radius: 0 6px 6px 0;
-      background: var(--border);
-      flex-shrink: 0;
-      margin-left: 2px;
     }
     .battery-svg {
       display: block;
       width: 100%;
       height: 100%;
-      max-height: 110px;
-      overflow: visible;
     }
     .bat-axis {
       display: flex;
       justify-content: space-between;
       font-size: 9.5px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
       padding: 0 4px;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -526,7 +515,8 @@
       border-radius: var(--radius-sm);
       background: var(--surface-subtle);
       height: 100%;
-      max-height: 158px;
+      align-self: center;
+      max-height: 164px;
     }
     .donut-box svg {
       width: 80px;
@@ -555,7 +545,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       min-width: 0;
       min-height: 0;
       height: 100%;
@@ -650,17 +639,6 @@
     .globe-reset-btn:active {
       transform: scale(0.92);
     }
-    .globe-hint {
-      font-size: 10px;
-      color: var(--text-muted);
-      text-align: center;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      flex-shrink: 0;
-    }
     .city-row {
       padding: 3px 6px;
       margin: 0 -6px;
@@ -687,7 +665,9 @@
       flex-shrink: 0;
     }
 
-    /* Alt kart gezinti çubuğu — masaüstünde gizli */
+    /* Yalnızca mobilde gösterilen bileşenler — masaüstünde gizli */
+    .mobile-only,
+    .kpi-icon-badge,
     .deck-nav {
       display: none;
     }
@@ -717,8 +697,12 @@
         font-size: 12px;
         min-height: 30px;
       }
-      .hide-xs {
-        display: none;
+      .hide-xs,
+      .desktop-only {
+        display: none !important;
+      }
+      .mobile-only {
+        display: flex;
       }
 
       .stats-main {
@@ -740,7 +724,7 @@
         position: absolute;
         inset: 0;
         padding: 16px 15px;
-        border-radius: var(--radius);
+        border-radius: 18px;
         background: var(--surface);
         border: 1px solid var(--border);
         box-shadow: var(--shadow);
@@ -751,7 +735,7 @@
         border: 1px solid var(--border);
         box-shadow: var(--shadow);
         padding: 16px 15px;
-        border-radius: var(--radius);
+        border-radius: 18px;
         overflow: hidden;
       }
       .mobile-only-head {
@@ -763,96 +747,248 @@
         gap: 2px 8px;
       }
       .panel-head h2 {
-        font-size: 1rem;
+        font-size: 1.05rem;
         flex-shrink: 0;
       }
       .panel-meta {
-        font-size: 11px;
+        font-size: 11.5px;
       }
 
-      /* Slide 1: 2x2 tam ekran KPI ızgarası */
+      /* 1) Slide 1: Apple Health / Whoop tarzı yüksek kontrastlı 2x2 KPI ızgarası */
       .kpi-grid {
         flex: 1 1 0;
         min-height: 0;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 11px;
       }
       .kpi-card {
+        display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: space-between;
-        padding: 14px;
-        background: var(--surface-subtle);
+        padding: 16px 14px;
+        border-radius: 16px;
+        background: linear-gradient(160deg, var(--surface-subtle) 0%, var(--bg) 100%);
+        border: 1px solid var(--border);
         box-shadow: none;
+        gap: 6px;
+      }
+      .kpi-top-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: 100%;
+      }
+      .kpi-icon-badge {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        font-size: 20px;
+        flex-shrink: 0;
       }
       .kpi-label {
-        font-size: 12.5px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text);
+        white-space: normal;
+        line-height: 1.2;
       }
       .kpi-value {
-        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        font-size: clamp(2.35rem, 11.5vw, 3.35rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        color: var(--text);
+        margin: auto 0;
       }
       .kpi-note {
-        font-size: 11.5px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 4px 9px;
+        border-radius: 999px;
+        max-width: 100%;
       }
 
-      /* Mobil saatlik / günlük etiketler */
+      /* 2 & 3) Mobil Saatlik & Günlük — 3 Katmanlı Dikey İnfografik */
+      .mobile-infographic {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: hidden;
+      }
+      .mini-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mini-kpi {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 9px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .mini-kpi-lbl {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mini-kpi-val {
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mini-kpi-sub {
+        font-size: 10px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Dengeli 2:1 oranlı mobil grafik kutusu (spagetti gibi uzamaz!) */
+      .mobile-chart-stage {
+        flex: 0 0 clamp(148px, 27vh, 210px);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 8px 8px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .mobile-chart-stage .hour-chart {
+        padding-top: 2px;
+        gap: 2.5px;
+      }
+      .mobile-chart-readout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+        padding: 0 2px;
+        flex-shrink: 0;
+      }
+      .mobile-chart-readout b {
+        color: var(--text);
+      }
+      .trend-svg {
+        width: 100%;
+        flex: 1 1 0;
+        min-height: 0;
+        display: block;
+      }
+
+      .breakdown-section {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        overflow: hidden;
+      }
+      .breakdown-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        flex-shrink: 0;
+      }
+      .breakdown-list {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 6px;
+        overflow: hidden;
+      }
+
       .hour-lbl {
         font-size: 9px;
       }
       .hour-col:nth-child(even) .hour-lbl {
         visibility: hidden;
       }
+
+      /* Mobil dağıtım listeleri */
       .bar-list {
-        gap: 11px;
+        gap: 12px;
         justify-content: flex-start;
       }
       .bar-item-top {
-        font-size: 13.5px;
+        font-size: 14px;
         margin-bottom: 4px;
       }
       .bar-item-stat {
-        font-size: 12px;
+        font-size: 12.5px;
+        font-weight: 600;
       }
       .bar-track {
-        height: 7px;
+        height: 8px;
       }
       .theme-lang-split {
         justify-content: flex-start;
         gap: 16px;
       }
       .theme-lang-split .bar-list {
-        gap: 10px;
+        gap: 11px;
       }
 
-      /* Mobil 3D Dünya Slaytı */
+      /* 4) Mobil 3D Dünya Slaytı (açıklamasız, daha geniş küre) */
       .globe-layout {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(170px, 56%) minmax(0, 1fr);
-        gap: 12px;
+        grid-template-rows: minmax(190px, 58%) minmax(0, 1fr);
+        gap: 14px;
       }
       .globe-stage {
-        max-height: 268px;
-      }
-      .globe-hint {
-        font-size: 11px;
+        max-height: 290px;
       }
 
-      /* Mobil Pil Slaytı */
+      /* 5) Mobil Pil & Şarj Slaytı — Tam Yükseklik Eğri Grafiği (çerçevesiz!) */
       .bat-viz-grid {
         grid-template-columns: 1fr;
         grid-template-rows: minmax(0, 1fr) auto;
         gap: 12px;
       }
-      .battery-shell {
-        max-height: 150px;
+      .bat-chart-box {
+        border-radius: 14px;
       }
-      .battery-svg {
-        max-height: 140px;
+      .bat-axis {
+        font-size: 11px;
+        margin-top: 5px;
       }
       .bat-readout {
         font-size: 12px;
-        padding: 8px 10px;
+        padding: 9px 11px;
+        margin-top: 8px;
       }
       .donut-box {
         flex-direction: row;
@@ -860,13 +996,14 @@
         gap: 16px;
         padding: 10px 14px;
         height: auto;
+        max-height: none;
       }
       .donut-box svg {
-        width: 86px;
-        height: 86px;
+        width: 78px;
+        height: 78px;
       }
       .donut-legend {
-        font-size: 12.5px;
+        font-size: 13px;
         text-align: left;
       }
 
@@ -994,32 +1131,36 @@
           </div>
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-text">
-                <div class="kpi-label">👤 Aktif Kullanıcı</div>
-                <div id="kpiUsersNote" class="kpi-note">Tekil anonim cihaz</div>
+              <div class="kpi-top-row">
+                <span class="kpi-icon-badge" aria-hidden="true">👤</span>
+                <div class="kpi-label"><span class="desktop-only">👤 </span>Aktif Kullanıcı</div>
               </div>
               <div id="kpiUsers" class="kpi-value">—</div>
+              <div id="kpiUsersNote" class="kpi-note">Tekil anonim cihaz</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-text">
-                <div class="kpi-label">📊 Toplam İstek</div>
-                <div class="kpi-note">Seçili dönem</div>
+              <div class="kpi-top-row">
+                <span class="kpi-icon-badge" aria-hidden="true">📊</span>
+                <div class="kpi-label"><span class="desktop-only">📊 </span>Toplam İstek</div>
               </div>
               <div id="kpiHits" class="kpi-value">—</div>
+              <div class="kpi-note">Seçili dönem</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-text">
-                <div class="kpi-label">⏰ En Yoğun Saat</div>
-                <div id="kpiPeakNote" class="kpi-note">Türkiye saati</div>
+              <div class="kpi-top-row">
+                <span class="kpi-icon-badge" aria-hidden="true">⏰</span>
+                <div class="kpi-label"><span class="desktop-only">⏰ </span>En Yoğun Saat</div>
               </div>
               <div id="kpiPeak" class="kpi-value">—</div>
+              <div id="kpiPeakNote" class="kpi-note">Türkiye saati</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-text">
-                <div class="kpi-label">🔋 Ortalama Pil</div>
-                <div id="kpiBatteryNote" class="kpi-note">Android / Chromium</div>
+              <div class="kpi-top-row">
+                <span class="kpi-icon-badge" aria-hidden="true">🔋</span>
+                <div class="kpi-label"><span class="desktop-only">🔋 </span>Ortalama Pil</div>
               </div>
               <div id="kpiBattery" class="kpi-value">—</div>
+              <div id="kpiBatteryNote" class="kpi-note">Android / Chromium</div>
             </div>
           </div>
         </article>
@@ -1030,7 +1171,18 @@
             <h2>⏰ Saatlik Yoğunluk (TR)</h2>
             <span id="hourSummary" class="panel-meta">00:00 – 23:59</span>
           </div>
-          <div id="hourChart" class="hour-chart" role="img" aria-label="24 saatlik kullanım grafiği"></div>
+          <div id="hourChart" class="hour-chart desktop-only" role="img" aria-label="24 saatlik kullanım grafiği"></div>
+          <div class="mobile-infographic mobile-only">
+            <div id="hourMiniKpis" class="mini-kpi-row"></div>
+            <div class="mobile-chart-stage">
+              <div id="hourMobileReadout" class="mobile-chart-readout"></div>
+              <div id="hourChartMobile" class="hour-chart" role="img" aria-label="24 saatlik kullanım grafiği"></div>
+            </div>
+            <div class="breakdown-section">
+              <div class="breakdown-title">Günün Zaman Dilimleri</div>
+              <div id="hourPeriods" class="breakdown-list"></div>
+            </div>
+          </div>
         </article>
 
         <!-- 3) Günlük Kullanım -->
@@ -1039,7 +1191,18 @@
             <h2>📅 Günlük Kullanım</h2>
             <span id="dailyMeta" class="panel-meta">Gün bazlı istek</span>
           </div>
-          <div id="dailyChart" class="daily-chart"></div>
+          <div id="dailyChart" class="daily-chart desktop-only"></div>
+          <div class="mobile-infographic mobile-only">
+            <div id="dailyMiniKpis" class="mini-kpi-row"></div>
+            <div class="mobile-chart-stage">
+              <div id="dailyMobileReadout" class="mobile-chart-readout"></div>
+              <svg id="dailyTrendSvg" class="trend-svg" role="img" aria-label="Günlük kullanım trend eğrisi"></svg>
+            </div>
+            <div class="breakdown-section">
+              <div class="breakdown-title">Son Günler</div>
+              <div id="dailyRecentList" class="breakdown-list"></div>
+            </div>
+          </div>
         </article>
 
         <!-- 4) 3D Dünya + Şehir / Ülke -->
@@ -1055,7 +1218,6 @@
                 <div id="globeTooltip" class="globe-tooltip" hidden></div>
                 <button id="globeResetBtn" class="globe-reset-btn" type="button" title="Türkiye’ye odaklan" aria-label="Türkiye’ye odaklan">↻</button>
               </div>
-              <div id="globeHint" class="globe-hint">Tutarak çevir · Kırmızı noktaların üzerine gel</div>
             </div>
             <div id="dimCity" class="bar-list"></div>
           </div>
@@ -1070,11 +1232,8 @@
           <p id="batteryEmpty" class="empty-msg" hidden>Henüz pil verisi yok (Android / Chromium kullanıcılarından toplanır).</p>
           <div id="batteryViz" class="bat-viz-grid">
             <div class="bat-left">
-              <div class="battery-shell-wrap">
-                <div class="battery-shell">
-                  <svg id="svgBattery" class="battery-svg" viewBox="0 0 600 130" role="img" aria-label="Pil yüzdesi yoğunluk grafiği"></svg>
-                </div>
-                <div class="battery-nub" aria-hidden="true"></div>
+              <div id="batChartBox" class="bat-chart-box">
+                <svg id="svgBattery" class="battery-svg" role="img" aria-label="Pil yüzdesi yoğunluk grafiği"></svg>
               </div>
               <div class="bat-axis">
                 <span>0%</span><span>20%</span><span>50%</span><span>80%</span><span>100%</span>
@@ -1258,50 +1417,277 @@
         }
       }
 
+      const TR_DAYS_SHORT = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+
+      function shortTrDay(isoDay) {
+        const [y, m, d] = String(isoDay || "").split("-").map(Number);
+        if (!y || !m || !d) return isoDay;
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")} ${TR_DAYS_SHORT[dow]}`;
+      }
+
       function renderHourly(hourly, peakHour) {
-        const el = document.getElementById("hourChart");
-        el.innerHTML = "";
-        const maxHits = Math.max(...hourly.map((h) => h.hits), 1);
-        for (const slot of hourly) {
-          const pct = slot.hits > 0 ? Math.max(8, Math.round((slot.hits / maxHits) * 100)) : 0;
-          const hh = String(slot.hour).padStart(2, "0");
-          const col = document.createElement("div");
-          col.className = "hour-col";
-          col.title = `${hh}:00 – ${hh}:59 TR: ${slot.hits} istek`;
-          const barCls =
-            slot.hits === 0 ? "hour-bar" : slot.hour === peakHour ? "hour-bar is-peak" : "hour-bar has-val";
-          col.innerHTML = `
-            <div class="hour-bar-wrap">
-              <div class="${barCls}" style="height:${pct}%"></div>
+        const list = hourly || [];
+        const maxHits = Math.max(...list.map((h) => h.hits), 1);
+        const totalHits = list.reduce((acc, h) => acc + (Number(h.hits) || 0), 0);
+        const activeHours = list.filter((h) => h.hits > 0).length;
+
+        const fillHourBars = (container, onPick) => {
+          if (!container) return;
+          container.innerHTML = "";
+          for (const slot of list) {
+            const pct = slot.hits > 0 ? Math.max(8, Math.round((slot.hits / maxHits) * 100)) : 0;
+            const hh = String(slot.hour).padStart(2, "0");
+            const col = document.createElement("div");
+            col.className = "hour-col";
+            col.title = `${hh}:00 – ${hh}:59 TR: ${slot.hits} istek`;
+            const barCls =
+              slot.hits === 0 ? "hour-bar" : slot.hour === peakHour ? "hour-bar is-peak" : "hour-bar has-val";
+            col.innerHTML = `
+              <div class="hour-bar-wrap">
+                <div class="${barCls}" style="height:${pct}%"></div>
+              </div>
+              <span class="hour-lbl">${hh}</span>
+            `;
+            if (onPick) {
+              col.addEventListener("click", () => onPick(slot));
+              col.addEventListener("mouseenter", () => onPick(slot));
+            }
+            container.appendChild(col);
+          }
+        };
+
+        // Masaüstü Bento çubuk grafiği
+        fillHourBars(document.getElementById("hourChart"), null);
+
+        // Mobil 3 katmanlı saatlik infografik
+        const periods = [
+          { label: "🌅 Sabah (06–11)", match: (h) => h >= 6 && h < 11, hits: 0 },
+          { label: "🍽️ Öğle (11–15)", match: (h) => h >= 11 && h < 15, hits: 0 },
+          { label: "🌇 Akşam (15–21)", match: (h) => h >= 15 && h < 21, hits: 0 },
+          { label: "🌙 Gece (21–06)", match: (h) => h >= 21 || h < 6, hits: 0 },
+        ];
+        for (const slot of list) {
+          const p = periods.find((x) => x.match(slot.hour));
+          if (p) p.hits += Number(slot.hits) || 0;
+        }
+        const lunchPct = totalHits ? Math.round((periods[1].hits / totalHits) * 100) : 0;
+        const peakSlot = list.find((h) => h.hour === peakHour);
+        const peakLbl = peakSlot && peakSlot.hits > 0 ? `${String(peakSlot.hour).padStart(2, "0")}:00` : "—";
+        const peakSub = peakSlot && peakSlot.hits > 0 ? `${peakSlot.hits} istek` : "Veri yok";
+
+        const miniEl = document.getElementById("hourMiniKpis");
+        if (miniEl) {
+          miniEl.innerHTML = `
+            <div class="mini-kpi">
+              <span class="mini-kpi-lbl">🔥 Zirve Saat</span>
+              <span class="mini-kpi-val">${peakLbl}</span>
+              <span class="mini-kpi-sub">${peakSub}</span>
             </div>
-            <span class="hour-lbl">${hh}</span>
+            <div class="mini-kpi">
+              <span class="mini-kpi-lbl">🍽️ Öğle Payı</span>
+              <span class="mini-kpi-val">%${lunchPct}</span>
+              <span class="mini-kpi-sub">${periods[1].hits} istek</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-lbl">📊 Aktif Saat</span>
+              <span class="mini-kpi-val">${activeHours}/24</span>
+              <span class="mini-kpi-sub">${totalHits} toplam</span>
+            </div>
           `;
-          el.appendChild(col);
+        }
+
+        const readoutEl = document.getElementById("hourMobileReadout");
+        const setHourReadout = (slot) => {
+          if (!readoutEl) return;
+          if (!slot) {
+            readoutEl.innerHTML = `<span>24 Saatlik Dağılım</span><span><b>Zirve: ${peakLbl}</b></span>`;
+            return;
+          }
+          const hh = String(slot.hour).padStart(2, "0");
+          const share = totalHits ? Math.round((slot.hits / totalHits) * 100) : 0;
+          readoutEl.innerHTML = `<span><b>${hh}:00 – ${hh}:59</b> (TR)</span><span><b>${slot.hits} istek</b> (%${share})</span>`;
+        };
+        setHourReadout(null);
+        fillHourBars(document.getElementById("hourChartMobile"), setHourReadout);
+
+        const periodsEl = document.getElementById("hourPeriods");
+        if (periodsEl) {
+          periodsEl.innerHTML = "";
+          const denom = totalHits || 1;
+          for (const p of periods) {
+            const pct = totalHits ? Math.round((p.hits / denom) * 100) : 0;
+            const w = p.hits > 0 ? Math.max(3, pct) : 0;
+            const row = document.createElement("div");
+            row.innerHTML = `
+              <div class="bar-item-top">
+                <span class="bar-item-name">${p.label}</span>
+                <span class="bar-item-stat">${p.hits} (%${pct})</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div>
+            `;
+            periodsEl.appendChild(row);
+          }
         }
       }
 
       function renderDaily(daily) {
         const el = document.getElementById("dailyChart");
-        el.innerHTML = "";
+        const miniEl = document.getElementById("dailyMiniKpis");
+        const readoutEl = document.getElementById("dailyMobileReadout");
+        const svg = document.getElementById("dailyTrendSvg");
+        const recentEl = document.getElementById("dailyRecentList");
+
+        if (el) el.innerHTML = "";
         if (!daily || !daily.length) {
-          el.innerHTML = `<p class="empty-msg">Henüz günlük veri yok.</p>`;
+          if (el) el.innerHTML = `<p class="empty-msg">Henüz günlük veri yok.</p>`;
+          if (miniEl) miniEl.innerHTML = "";
+          if (readoutEl) readoutEl.textContent = "Veri bekleniyor";
+          if (svg) svg.innerHTML = "";
+          if (recentEl) recentEl.innerHTML = `<p class="empty-msg">Henüz günlük veri yok.</p>`;
           return;
         }
-        const maxCols = isCompactDeck() ? 10 : 14;
-        const slice = daily.slice(-maxCols);
-        const maxHits = Math.max(...slice.map((d) => d.hits), 1);
-        for (const d of slice) {
-          const pct = Math.max(10, Math.round((d.hits / maxHits) * 100));
-          const shortDate = `${d.day.slice(8, 10)}.${d.day.slice(5, 7)}`;
-          const col = document.createElement("div");
-          col.className = "daily-col";
-          col.title = `${d.day}: ${d.hits} istek`;
-          col.innerHTML = `
-            <span class="daily-val">${d.hits}</span>
-            <div class="daily-bar-wrap"><div class="daily-bar" style="height:${pct}%"></div></div>
-            <span class="daily-lbl">${shortDate}</span>
+
+        // Masaüstü Bento dikey çubuk grafiği
+        const desktopSlice = daily.slice(-14);
+        const maxDesktop = Math.max(...desktopSlice.map((d) => d.hits), 1);
+        if (el) {
+          for (const d of desktopSlice) {
+            const pct = Math.max(10, Math.round((d.hits / maxDesktop) * 100));
+            const shortDate = `${d.day.slice(8, 10)}.${d.day.slice(5, 7)}`;
+            const col = document.createElement("div");
+            col.className = "daily-col";
+            col.title = `${d.day}: ${d.hits} istek`;
+            col.innerHTML = `
+              <span class="daily-val">${d.hits}</span>
+              <div class="daily-bar-wrap"><div class="daily-bar" style="height:${pct}%"></div></div>
+              <span class="daily-lbl">${shortDate}</span>
+            `;
+            el.appendChild(col);
+          }
+        }
+
+        // Mobil 3 katmanlı günlük trend infografiği
+        const totalHits = daily.reduce((acc, d) => acc + (Number(d.hits) || 0), 0);
+        const avgDaily = Math.round(totalHits / daily.length);
+        let peakDay = daily[0];
+        for (const d of daily) {
+          if (d.hits > peakDay.hits) peakDay = d;
+        }
+
+        if (miniEl) {
+          miniEl.innerHTML = `
+            <div class="mini-kpi">
+              <span class="mini-kpi-lbl">📈 Günlük Ort.</span>
+              <span class="mini-kpi-val">${avgDaily}</span>
+              <span class="mini-kpi-sub">istek / gün</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-lbl">🏆 En Yüksek</span>
+              <span class="mini-kpi-val">${peakDay.hits}</span>
+              <span class="mini-kpi-sub">${shortTrDay(peakDay.day)}</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-lbl">📆 Aktif Gün</span>
+              <span class="mini-kpi-val">${daily.length}</span>
+              <span class="mini-kpi-sub">${totalHits} toplam</span>
+            </div>
           `;
-          el.appendChild(col);
+        }
+
+        const slice = daily.slice(-12);
+        const maxVal = Math.max(...slice.map((d) => d.hits), 1);
+        if (readoutEl) {
+          readoutEl.innerHTML = `<span>Son ${slice.length} Gün Trendi</span><span><b>Ort. ${avgDaily}/gün</b></span>`;
+        }
+
+        if (svg) {
+          const rect = svg.getBoundingClientRect();
+          const W = Math.max(280, Math.round(rect.width || 320));
+          const H = Math.max(115, Math.round(rect.height || 145));
+          svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+          const padL = 14, padR = 14, padT = 16, padB = 22;
+          const plotW = W - padL - padR;
+          const plotH = H - padT - padB;
+          const baseY = H - padB;
+
+          const xOf = (i) =>
+            slice.length === 1 ? padL + plotW / 2 : padL + (i / (slice.length - 1)) * plotW;
+          const yOf = (v) => baseY - (v / maxVal) * plotH;
+
+          const pts = slice.map((d, i) => ({ x: xOf(i), y: yOf(d.hits), d }));
+          let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          for (let i = 1; i < pts.length; i++) {
+            const p0 = pts[i - 1], p1 = pts[i];
+            const mx = ((p0.x + p1.x) / 2).toFixed(1);
+            lineD += ` C ${mx} ${p0.y.toFixed(1)}, ${mx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+          }
+          const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+          const avgY = yOf(avgDaily).toFixed(1);
+
+          let gridHtml = "";
+          for (const frac of [0.25, 0.5, 0.75, 1]) {
+            const gy = (baseY - frac * plotH).toFixed(1);
+            gridHtml += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>`;
+          }
+
+          let dotsHtml = "";
+          let labelsHtml = "";
+          const stepLbl = Math.max(1, Math.ceil(slice.length / 5));
+          pts.forEach((pt, i) => {
+            const isPeak = pt.d.day === peakDay.day;
+            const r = isPeak ? 5 : 3.6;
+            dotsHtml += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r}" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.8" data-i="${i}" style="cursor:pointer;"/>`;
+            if (i === 0 || i === pts.length - 1 || i % stepLbl === 0) {
+              const anchor = i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle";
+              labelsHtml += `<text x="${pt.x.toFixed(1)}" y="${H - 5}" text-anchor="${anchor}" font-size="9.5" fill="var(--text-muted)">${pt.d.day.slice(8, 10)}.${pt.d.day.slice(5, 7)}</text>`;
+            }
+          });
+
+          svg.innerHTML = `
+            <defs>
+              <linearGradient id="dailyAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            ${gridHtml}
+            <line x1="${padL}" y1="${avgY}" x2="${W - padR}" y2="${avgY}" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75"/>
+            <path d="${areaD}" fill="url(#dailyAreaGrad)"/>
+            <path d="${lineD}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            ${dotsHtml}
+            ${labelsHtml}
+          `;
+
+          svg.querySelectorAll("circle[data-i]").forEach((dot) => {
+            const pick = () => {
+              const item = slice[Number(dot.dataset.i)];
+              if (item && readoutEl) {
+                readoutEl.innerHTML = `<span><b>${shortTrDay(item.day)}</b></span><span><b>${item.hits} istek</b> · Ort: ${avgDaily}</span>`;
+              }
+            };
+            dot.addEventListener("click", pick);
+            dot.addEventListener("mouseenter", pick);
+          });
+        }
+
+        if (recentEl) {
+          recentEl.innerHTML = "";
+          const recent = daily.slice(-4).reverse();
+          const maxR = Math.max(...daily.map((d) => d.hits), 1);
+          for (const d of recent) {
+            const w = Math.max(5, Math.round((d.hits / maxR) * 100));
+            const row = document.createElement("div");
+            row.innerHTML = `
+              <div class="bar-item-top">
+                <span class="bar-item-name">${shortTrDay(d.day)}</span>
+                <span class="bar-item-stat"><b>${d.hits}</b> istek</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div>
+            `;
+            recentEl.appendChild(row);
+          }
         }
       }
 
@@ -1315,6 +1701,7 @@
         const emptyEl = document.getElementById("batteryEmpty");
         const vizEl = document.getElementById("batteryViz");
         const metaEl = document.getElementById("batteryMeta");
+        const chartBox = document.getElementById("batChartBox");
         const svg = document.getElementById("svgBattery");
         const readout = document.getElementById("batteryReadout");
         const donut = document.getElementById("svgChargingDonut");
@@ -1362,7 +1749,7 @@
         if (total === 0 && chgTotal === 0) {
           emptyEl.hidden = false;
           vizEl.hidden = true;
-          metaEl.textContent = "Android Chrome / Chromium";
+          metaEl.textContent = "Android / Chromium";
           return;
         }
 
@@ -1371,10 +1758,18 @@
         metaEl.textContent =
           total > 0
             ? `${total.toLocaleString("tr-TR")} ölçüm · ${distinctCount} farklı yüzde`
-            : "Android Chrome / Chromium";
+            : "Android / Chromium";
 
-        // 1) Pil Gövdesi İçi Yoğunluk Eğrisi + Nokta İzi
-        const W = 600, H = 130, padX = 12, baseY = 114, topY = 22;
+        // 1) Çerçevesiz, tam yükseklikli dinamik-oranlı Yoğunluk Eğrisi + Nokta İzi
+        const boxRect = chartBox ? chartBox.getBoundingClientRect() : { width: 0, height: 0 };
+        const mobileMode = isCompactDeck();
+        const W = Math.max(260, Math.round(boxRect.width || (mobileMode ? 334 : 460)));
+        const H = Math.max(105, Math.round(boxRect.height || (mobileMode ? 310 : 120)));
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+        const padX = 12;
+        const topY = mobileMode ? 38 : 30;
+        const baseY = H - 10;
         const xOf = (p) => padX + (p / 100) * (W - padX * 2);
 
         if (total > 0) {
@@ -1401,24 +1796,34 @@
           }
           const areaD = `${lineD} L ${xOf(100).toFixed(1)} ${baseY} L ${xOf(0).toFixed(1)} ${baseY} Z`;
 
-          const avgX = xOf(avg).toFixed(1);
+          let gridHtml = "";
+          for (const frac of [0.25, 0.5, 0.75]) {
+            const gy = (baseY - frac * (baseY - topY)).toFixed(1);
+            gridHtml += `<line x1="${padX}" y1="${gy}" x2="${W - padX}" y2="${gy}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>`;
+          }
+
+          const avgX = xOf(avg);
+          const avgXStr = avgX.toFixed(1);
+          const lblX = Math.min(W - 42, Math.max(42, avgX)).toFixed(1);
+          const dotScale = mobileMode ? 1.25 : 0.92;
+
           let dotsHtml = "";
           for (let p = 0; p <= 100; p++) {
             const c = counts[p];
             if (!c) continue;
-            const r = 3.2 + (c / Math.max(maxCount, 1)) * 5.2;
+            const r = (3.4 + (c / Math.max(maxCount, 1)) * 5.2) * dotScale;
             const cx = xOf(p).toFixed(1);
-            const cy = (baseY - (c / Math.max(maxCount, 1)) * (baseY - topY - 6)).toFixed(1);
-            dotsHtml += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${batteryZoneColor(p)}" fill-opacity="0.88" stroke="#fff" stroke-width="1.2" data-p="${p}" style="cursor:pointer;"><title>%${p}: ${c} ölçüm</title></circle>`;
+            const cy = (baseY - (c / Math.max(maxCount, 1)) * (baseY - topY - 10)).toFixed(1);
+            dotsHtml += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${batteryZoneColor(p)}" fill-opacity="0.9" stroke="#fff" stroke-width="1.5" data-p="${p}" style="cursor:pointer;"><title>%${p}: ${c} ölçüm</title></circle>`;
           }
 
           svg.innerHTML = `
             <defs>
               <linearGradient id="batGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#d9383a" stop-opacity="0.45"/>
-                <stop offset="22%" stop-color="#d98c00" stop-opacity="0.40"/>
-                <stop offset="55%" stop-color="#1f8a3e" stop-opacity="0.38"/>
-                <stop offset="100%" stop-color="#1f8a3e" stop-opacity="0.52"/>
+                <stop offset="0%" stop-color="#d9383a" stop-opacity="0.42"/>
+                <stop offset="22%" stop-color="#d98c00" stop-opacity="0.36"/>
+                <stop offset="55%" stop-color="#1f8a3e" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#1f8a3e" stop-opacity="0.48"/>
               </linearGradient>
               <linearGradient id="batStroke" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#d9383a"/>
@@ -1427,17 +1832,22 @@
                 <stop offset="100%" stop-color="#1f8a3e"/>
               </linearGradient>
             </defs>
-            <rect x="0" y="0" width="${avgX}" height="${H}" fill="currentColor" opacity="0.035"/>
+            <rect x="${xOf(0)}" y="0" width="${xOf(20) - xOf(0)}" height="${H}" fill="#d9383a" opacity="0.045"/>
+            <rect x="${xOf(20)}" y="0" width="${xOf(50) - xOf(20)}" height="${H}" fill="#d98c00" opacity="0.035"/>
+            <rect x="${xOf(50)}" y="0" width="${xOf(100) - xOf(50)}" height="${H}" fill="#1f8a3e" opacity="0.035"/>
+            ${gridHtml}
+            <line x1="${padX}" y1="${baseY}" x2="${W - padX}" y2="${baseY}" stroke="var(--border)" stroke-width="1"/>
             <path d="${areaD}" fill="url(#batGrad)"/>
-            <path d="${lineD}" fill="none" stroke="url(#batStroke)" stroke-width="2.2"/>
-            <line x1="${avgX}" y1="19" x2="${avgX}" y2="${baseY + 4}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
-            <text x="${Math.min(545, Math.max(36, Number(avgX)))}" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Ort. %${avg}</text>
+            <path d="${lineD}" fill="none" stroke="url(#batStroke)" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="${avgXStr}" y1="${topY - 6}" x2="${avgXStr}" y2="${baseY}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <rect x="${(Number(lblX) - 34).toFixed(1)}" y="5" width="68" height="18" rx="9" fill="var(--accent)"/>
+            <text x="${lblX}" y="17.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Ort. %${avg}</text>
             ${dotsHtml}
           `;
 
           readout.innerHTML =
             `<span>Ortalama <b>%${avg}</b> · En sık <b>%${modePct}</b> (${maxCount} ölçüm)</span>` +
-            `<span class="muted">Noktalara dokunarak tam yüzdeyi incele</span>`;
+            `<span class="muted">Noktalara dokun</span>`;
 
           svg.querySelectorAll("circle[data-p]").forEach((dot) => {
             const show = () => {
@@ -1445,14 +1855,14 @@
               const c = counts[p];
               const share = ((c / total) * 100).toFixed(1);
               readout.innerHTML =
-                `<span>🔋 <b>%${p}</b> pil seviyesinde <b>${c} ölçüm</b> (%${share})</span>` +
-                `<span class="muted">En sık: %${modePct} (${maxCount} ölçüm)</span>`;
+                `<span>🔋 <b>%${p}</b> → <b>${c} ölçüm</b> (%${share})</span>` +
+                `<span class="muted">En sık: %${modePct} (${maxCount})</span>`;
             };
             dot.addEventListener("mouseenter", show);
             dot.addEventListener("click", show);
           });
         } else {
-          svg.innerHTML = `<text x="300" y="70" text-anchor="middle" font-size="13" fill="var(--text-muted)">Pil yüzdesi ölçümü bekleniyor…</text>`;
+          svg.innerHTML = `<text x="${(W / 2).toFixed(1)}" y="${(H / 2).toFixed(1)}" text-anchor="middle" font-size="13" fill="var(--text-muted)">Pil yüzdesi ölçümü bekleniyor…</text>`;
           readout.innerHTML = `<span class="muted">Pil yüzdesi henüz kaydedilmedi.</span>`;
         }
 
@@ -2132,20 +2542,17 @@
 
         const el = document.getElementById("dimCity");
         const meta = document.getElementById("cityMeta");
-        const hint = document.getElementById("globeHint");
         if (!el) return;
 
         el.innerHTML = "";
         if (!items.length) {
           if (meta) meta.textContent = "Etkileşimli 3D küre";
-          if (hint) hint.textContent = "Konum verisi geldikçe kırmızı noktalar belirecek";
           el.innerHTML = `<p class="empty-msg">Henüz konum verisi yok.</p>`;
           return;
         }
 
         const total = items.reduce((acc, it) => acc + (Number(it.hits) || 0), 0) || 1;
         if (meta) meta.textContent = `${items.length} konum · ${total.toLocaleString("tr-TR")} istek`;
-        if (hint) hint.textContent = "Üzerine gelince durur · Tutarak çevir";
 
         const maxRows = isCompactDeck() ? 4 : 5;
         for (const it of items.slice(0, maxRows)) {
@@ -2225,7 +2632,23 @@
             const title = cards[activeIdx]?.dataset.slideTitle || "";
             counterEl.textContent = `${activeIdx + 1} / ${N} · ${title}`;
           }
+          if (lastDashboardData) {
+            const d = lastDashboardData.dimensions || {};
+            if (activeIdx === 2) requestAnimationFrame(() => renderDaily(lastDashboardData.daily || []));
+            if (activeIdx === 4) requestAnimationFrame(() => renderBattery(d.battery, d.charging));
+          }
         }
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (!lastDashboardData) return;
+            const d = lastDashboardData.dimensions || {};
+            renderDaily(lastDashboardData.daily || []);
+            renderBattery(d.battery, d.charging);
+          }, 120);
+        });
 
         function positionSlots(animate = false) {
           clearTimeout(snapTimer);
@@ -2483,7 +2906,7 @@
         if (s.avgBattery !== null && s.avgBattery !== undefined) {
           document.getElementById("kpiBattery").textContent = `%${s.avgBattery}`;
           document.getElementById("kpiBatteryNote").textContent =
-            s.chargingPct !== null ? `Şarjda: %${s.chargingPct} (${s.batterySamples} ölçüm)` : `${s.batterySamples} ölçüm`;
+            s.chargingPct !== null ? `⚡ %${s.chargingPct} şarjda · ${s.batterySamples}` : `${s.batterySamples} ölçüm`;
         } else {
           document.getElementById("kpiBattery").textContent = "—";
           document.getElementById("kpiBatteryNote").textContent = "Android / Chromium";
