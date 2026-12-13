@@ -353,13 +353,7 @@
     }
   }
 
-  async function init() {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    setupInstallPrompts();
-
+  async function loadCalendarData() {
     const params = new URLSearchParams({
       src: detectPwaChannel(),
       theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
@@ -379,27 +373,93 @@
     const cal = await loadJsonWithFallback([workerCalUrl, "./data/calendar.json", "../data/calendar.json"]);
     if (cal) {
       state.calendar = cal;
-    } else {
-      const single = await loadJsonWithFallback(["./data/menu.json", "../data/menu.json"]);
-      if (single && single.isoDate) {
-        state.calendar = {
-          updatedAt: single.generatedAt,
-          monthsLoaded: [],
-          clubWeeksLoaded: [],
-          sources: {},
-          days: {
-            [single.isoDate]: {
-              date: single.date,
-              anaYemekhane: single.anaYemekhane || [],
-              akademikKulup: single.akademikKulup || [],
-              akademikKulupFiyatlar: single.akademikKulupFiyatlar || {}
-            }
+      return;
+    }
+
+    const single = await loadJsonWithFallback(["./data/menu.json", "../data/menu.json"]);
+    if (single && single.isoDate) {
+      state.calendar = {
+        updatedAt: single.generatedAt,
+        monthsLoaded: [],
+        clubWeeksLoaded: [],
+        sources: {},
+        days: {
+          [single.isoDate]: {
+            date: single.date,
+            anaYemekhane: single.anaYemekhane || [],
+            akademikKulup: single.akademikKulup || [],
+            akademikKulupFiyatlar: single.akademikKulupFiyatlar || {}
           }
-        };
+        }
+      };
+    }
+  }
+
+  function setupPwaAutoUpdate() {
+    let swReg = null;
+    let lastCheckAt = Date.now();
+
+    if ("serviceWorker" in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let reloading = false;
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
+
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          swReg = reg;
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+    }
+
+    async function handleResume() {
+      const now = Date.now();
+      if (swReg && now - lastCheckAt > 30000) {
+        lastCheckAt = now;
+        swReg.update().catch(() => {});
+      }
+
+      const todayIso = getIstanbulTodayIso();
+      const dayChanged = todayIso !== state.lastLoadedTodayIso;
+      const staleData = now - (state.lastSyncAt || 0) > 4 * 60 * 60 * 1000;
+
+      if (dayChanged || staleData) {
+        state.lastLoadedTodayIso = todayIso;
+        state.lastSyncAt = now;
+        await loadCalendarData();
+        if (dayChanged) {
+          state.selectedIso = pickDefaultDate(state.calendar, todayIso);
+        }
+        render();
       }
     }
 
-    state.selectedIso = pickDefaultDate(state.calendar, getIstanbulTodayIso());
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") handleResume();
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) handleResume();
+    });
+  }
+
+  async function init() {
+    setupPwaAutoUpdate();
+    setupInstallPrompts();
+
+    const todayIso = getIstanbulTodayIso();
+    state.lastLoadedTodayIso = todayIso;
+    state.lastSyncAt = Date.now();
+
+    await loadCalendarData();
+
+    state.selectedIso = pickDefaultDate(state.calendar, todayIso);
     render();
   }
 
