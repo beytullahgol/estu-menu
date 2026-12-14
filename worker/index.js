@@ -142,6 +142,14 @@ async function fetchWithFallback(urls, asJson = true, cacheTtl = 900) {
 
 const GH_DISPATCH_URL =
   "https://api.github.com/repos/beytullahgol/estu-menu/actions/workflows/collect_menu.yml/dispatches";
+const DISPATCH_COOLDOWN_SEC = 900; // 15 dakika soğuma kilidi
+
+function isCalendarMissingToday(cal, info) {
+  if (!cal || info.isWeekend) return false;
+  const missingMonth = !(Array.isArray(cal.monthsLoaded) && cal.monthsLoaded.includes(info.monthKey));
+  const missingWeek = !(Array.isArray(cal.clubWeeksLoaded) && cal.clubWeeksLoaded.includes(info.weekMonday));
+  return missingMonth || missingWeek;
+}
 
 async function triggerGitHubWorkflow(env) {
   const token = env && env.GH_DISPATCH_TOKEN;
@@ -153,7 +161,7 @@ async function triggerGitHubWorkflow(env) {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",
         "Content-Type": "application/json",
-        "User-Agent": "ESTU-Menu-Cloudflare-Worker/2.1",
+        "User-Agent": "ESTU-Menu-Cloudflare-Worker/2.2",
         "X-GitHub-Api-Version": "2022-11-28",
       },
       body: JSON.stringify({ ref: "main" }),
@@ -162,6 +170,39 @@ async function triggerGitHubWorkflow(env) {
   } catch (err) {
     return { triggered: false, error: String(err) };
   }
+}
+
+async function maybeDispatchRefresh(cal, env, now, isCron = false) {
+  if (!env || !env.GH_DISPATCH_TOKEN) return;
+  const info = isoDateInfo(now.isoDate);
+  if (info.isWeekend) return;
+  // Kullanıcı olayı tetiklemesini yalnızca mesai saatlerinde (07:00–18:59 TR) çalıştır.
+  if (!isCron && (now.hourTr < 7 || now.hourTr >= 19)) return;
+  if (!isCalendarMissingToday(cal, info)) return;
+
+  const lockReq = new Request(
+    `https://estu-menu.internal/dispatch-lock/${info.monthKey}/${info.weekMonday}`
+  );
+  try {
+    const hit = await caches.default.match(lockReq);
+    if (hit) return;
+    await caches.default.put(
+      lockReq,
+      new Response("1", {
+        headers: { "Cache-Control": `public, max-age=${DISPATCH_COOLDOWN_SEC}` },
+      })
+    );
+  } catch (_) {}
+
+  // Kullanıcı isteğinde 15 dk edge cache eski olabilir: tetiklemeden önce taze veriyi doğrula.
+  if (!isCron) {
+    try {
+      const freshCal = await fetchWithFallback(CALENDAR_URLS, true, 0);
+      if (!isCalendarMissingToday(freshCal, info)) return;
+    } catch (_) {}
+  }
+
+  await triggerGitHubWorkflow(env);
 }
 
 function detectChannel(url, ua) {
@@ -672,13 +713,20 @@ export default {
       }
 
       const cal = await fetchWithFallback(CALENDAR_URLS, true);
+      const todayInfo = isoDateInfo(now.isoDate);
+      const missingToday = isCalendarMissingToday(cal, todayInfo);
+
+      // Olay güdümlü (event-driven) tetikleme: eksik ay/hafta varsa kullanıcıya 0 ms gecikmeyle arka planda başlat.
+      if (missingToday && ctx) {
+        ctx.waitUntil(maybeDispatchRefresh(cal, env, now, false));
+      }
 
       if (url.pathname === "/calendar.json") {
         return new Response(JSON.stringify(cal), {
           headers: {
             ...cors,
             "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "public, max-age=300",
+            "Cache-Control": missingToday ? "public, max-age=60" : "public, max-age=300",
           },
         });
       }
@@ -692,6 +740,7 @@ export default {
       }
 
       const payload = buildDailyPayload(cal, requested || now.isoDate, now.generatedAt);
+      const dailyCache = missingToday ? "public, max-age=60" : "public, max-age=180";
 
       if (url.pathname === "/text" || url.pathname === "/text/") {
         const plain = url.searchParams.get("sade") === "1" ? payload.shortcutTextSade : payload.shortcutText;
@@ -699,7 +748,7 @@ export default {
           headers: {
             ...cors,
             "Content-Type": "text/plain; charset=utf-8",
-            "Cache-Control": "public, max-age=180",
+            "Cache-Control": dailyCache,
           },
         });
       }
@@ -708,7 +757,7 @@ export default {
         headers: {
           ...cors,
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "public, max-age=180",
+          "Cache-Control": dailyCache,
         },
       });
     } catch (err) {
@@ -737,13 +786,6 @@ export default {
       cal = { days: {}, monthsLoaded: [], clubWeeksLoaded: [], sources: {} };
     }
 
-    const missingMonth = !(Array.isArray(cal.monthsLoaded) && cal.monthsLoaded.includes(info.monthKey));
-    const missingWeek = !(Array.isArray(cal.clubWeeksLoaded) && cal.clubWeeksLoaded.includes(info.weekMonday));
-
-    if (!missingMonth && !missingWeek) {
-      return;
-    }
-
-    await triggerGitHubWorkflow(env);
+    await maybeDispatchRefresh(cal, env, now, true);
   },
 };
