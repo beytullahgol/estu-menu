@@ -7,3 +7,10 @@ workers_dev = true
 binding = "DB"
 database_name = "estu-menu-stats"
 database_id = "49bc9d65-75ba-4c7d-a822-dc5e7b14b78c"
+
+[triggers]
+crons = [
+  "17 5 * * 1-5",
+  "17 6,7,8,9,10 * * 1",
+  "17 6,8,10 1-3 * *",
+]

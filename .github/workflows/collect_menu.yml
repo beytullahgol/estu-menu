@@ -39,8 +39,10 @@ concurrency:
 
 jobs:
   collect:
-    name: Menüyü güncelle ve Pages'e yayımla
+    name: Menüyü güncelle ve Pages paketini hazırla
     runs-on: ubuntu-latest
+    outputs:
+      deploy_pages: ${{ steps.commit.outputs.deploy_pages }}
     steps:
       - name: Repository'yi al
         uses: actions/checkout@v7
@@ -165,7 +167,15 @@ jobs:
         with:
           path: "_site"
 
+  deploy:
+    name: GitHub Pages'e dağıt
+    needs: collect
+    if: ${{ !inputs.date && needs.collect.outputs.deploy_pages == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: GitHub Pages'e dağıt
-        if: ${{ !inputs.date && steps.commit.outputs.deploy_pages == 'true' }}
         id: deployment
         uses: actions/deploy-pages@v5

@@ -116,14 +116,19 @@ function formatShortcutText(trDate, weekdayName, ana, club, fallbackMessage) {
   return `${header}\n\n🍽️ ANA YEMEKHANE\n${anaBlock}\n\n✨ AKADEMİK KULÜP\n${clubBlock}`;
 }
 
-async function fetchWithFallback(urls, asJson = true) {
+async function fetchWithFallback(urls, asJson = true, cacheTtl = 900) {
   let lastError = "Veri alınamadı";
   for (const url of urls) {
     try {
-      const res = await fetch(url, {
-        cf: { cacheTtl: 900, cacheEverything: true },
-        headers: { "User-Agent": "ESTU-Menu-Cloudflare-Worker/2.0" },
-      });
+      const fetchOpts = {
+        headers: { "User-Agent": "ESTU-Menu-Cloudflare-Worker/2.1" },
+      };
+      if (cacheTtl > 0) {
+        fetchOpts.cf = { cacheTtl, cacheEverything: true };
+      } else {
+        fetchOpts.cache = "no-store";
+      }
+      const res = await fetch(url, fetchOpts);
       if (res.ok) {
         return asJson ? await res.json() : await res.text();
       }
@@ -133,6 +138,304 @@ async function fetchWithFallback(urls, asJson = true) {
     }
   }
   throw new Error(lastError);
+}
+
+const ESTU_CLUB_PAGE_URL =
+  "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup";
+const ESTU_CLUB_PUBLIC_URL = `${ESTU_CLUB_PAGE_URL}#akp-menu`;
+const GH_DISPATCH_URL =
+  "https://api.github.com/repos/beytullahgol/estu-menu/actions/workflows/collect_menu.yml/dispatches";
+const LIVE_CLUB_COOLDOWN_MS = 15 * 60 * 1000;
+
+const TR_MONTH_MAP = {
+  ocak: 1,
+  subat: 2,
+  mart: 3,
+  nisan: 4,
+  mayis: 5,
+  haziran: 6,
+  temmuz: 7,
+  agustos: 8,
+  eylul: 9,
+  ekim: 10,
+  kasim: 11,
+  aralik: 12,
+};
+
+let liveCacheTableReady = false;
+
+function foldTurkishAscii(str) {
+  return String(str || "")
+    .replace(/[İI]/g, "i")
+    .replace(/[ı]/g, "i")
+    .replace(/[Şş]/g, "s")
+    .replace(/[Ğğ]/g, "g")
+    .replace(/[Üü]/g, "u")
+    .replace(/[Öö]/g, "o")
+    .replace(/[Çç]/g, "c")
+    .toLowerCase();
+}
+
+function decodeHtmlEntities(str) {
+  return String(str || "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripTags(html) {
+  return decodeHtmlEntities(String(html || "").replace(/<[^>]*>/g, " "));
+}
+
+function parseAkademikKulupHtml(html, fallbackYear) {
+  const menuStart = html.indexOf("ak-p-menu");
+  const slice = menuStart >= 0 ? html.slice(menuStart) : html;
+
+  const headMatch = /<div[^>]*class="[^"]*\bak-head\b[^"]*"[^>]*>([\s\S]*?)<\/div>\s*(?:<a|<div)/i.exec(slice);
+  let weekLabel = "";
+  if (headMatch) {
+    const h2m = /<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(headMatch[1]);
+    if (h2m) weekLabel = stripTags(h2m[1]);
+  }
+  if (!weekLabel) {
+    const h2Fallback = /<h2[^>]*>(\s*\d{1,2}[^<]*\b20\d{2}[^<]*)<\/h2>/i.exec(slice);
+    if (h2Fallback) weekLabel = stripTags(h2Fallback[1]);
+  }
+
+  let pdfUrl = null;
+  const pdfMatch = /<a[^>]*class="[^"]*\bak-link\b[^"]*"[^>]*href="([^"]+\.pdf)"/i.exec(slice) ||
+    /href="([^"]*Haftalik-Menu[^"]*\.pdf)"/i.exec(slice);
+  if (pdfMatch) {
+    const href = decodeHtmlEntities(pdfMatch[1]);
+    pdfUrl = href.startsWith("http")
+      ? href
+      : `https://saglikkulturspor.eskisehir.edu.tr${href.startsWith("/") ? "" : "/"}${href}`;
+  }
+
+  const years = (weekLabel.match(/\b20\d{2}\b/g) || []).map(Number);
+  if (!years.length && pdfUrl) {
+    const pm = /(20\d{2})-\d{2}-\d{2}/.exec(pdfUrl);
+    if (pm) years.push(Number(pm[1]));
+  }
+  if (!years.length) years.push(fallbackYear);
+
+  const rawDays = [];
+  const dayRe = /<div[^>]*class="[^"]*\bak-day\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
+  let dm;
+  while ((dm = dayRe.exec(slice)) !== null) {
+    const block = dm[1];
+    const dateSpan = /<span[^>]*class="[^"]*\bak-date\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(block);
+    if (!dateSpan) continue;
+    const dateText = stripTags(dateSpan[1]);
+    const parts = /^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)/.exec(dateText);
+    if (!parts) continue;
+    const dayNum = Number(parts[1]);
+    const monthNum = TR_MONTH_MAP[foldTurkishAscii(parts[2])];
+    if (!dayNum || !monthNum) continue;
+
+    const items = [];
+    const prices = {};
+    const liRe = /<li[^>]*>([\s\S]*?)<\/li>/gi;
+    let lm;
+    while ((lm = liRe.exec(block)) !== null) {
+      const liHtml = lm[1];
+      const nameMatch = /<span[^>]*class="[^"]*\bak-name\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(liHtml);
+      const name = nameMatch ? stripTags(nameMatch[1]) : stripTags(liHtml);
+      if (!name || items.includes(name)) continue;
+      items.push(name);
+      const priceMatch = /<span[^>]*class="[^"]*\bak-price\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(liHtml);
+      if (priceMatch) {
+        const price = stripTags(priceMatch[1]);
+        if (price) prices[name] = price;
+      }
+    }
+    if (items.length) {
+      rawDays.push({ dayNum, monthNum, items, prices });
+    }
+  }
+
+  const days = {};
+  const hasDec = rawDays.some((d) => d.monthNum === 12);
+  const hasJan = rawDays.some((d) => d.monthNum === 1);
+  const baseYear = years[0];
+  const nextYear = years.length > 1 ? years[years.length - 1] : baseYear + 1;
+
+  for (const d of rawDays) {
+    const yr = hasDec && hasJan && d.monthNum === 1 ? nextYear : baseYear;
+    const iso = `${yr}-${String(d.monthNum).padStart(2, "0")}-${String(d.dayNum).padStart(2, "0")}`;
+    const priced = d.items.map((item) => (d.prices[item] ? `${item} (${d.prices[item]})` : item));
+    days[iso] = {
+      items: d.items,
+      priced,
+      prices: d.prices,
+    };
+  }
+
+  const isos = Object.keys(days).sort();
+  const weekMonday = isos.length ? isoDateInfo(isos[0]).weekMonday : null;
+  return { weekMonday, weekLabel, pdfUrl, days };
+}
+
+async function ensureLiveCacheTable(db) {
+  if (!db || liveCacheTableReady) return;
+  try {
+    await db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS club_live_cache (
+          week_key TEXT PRIMARY KEY,
+          has_data INTEGER NOT NULL DEFAULT 0,
+          payload_json TEXT,
+          fetched_at INTEGER NOT NULL
+        )`
+      )
+      .run();
+    liveCacheTableReady = true;
+  } catch (_) {}
+}
+
+function mergeClubWeekIntoCalendar(cal, liveData) {
+  if (!liveData || !liveData.weekMonday || !liveData.days) return cal;
+  const merged = {
+    ...cal,
+    days: { ...(cal.days || {}) },
+    clubWeeksLoaded: Array.from(
+      new Set([...(cal.clubWeeksLoaded || []), liveData.weekMonday])
+    ).sort(),
+    sources: {
+      ...(cal.sources || {}),
+      akademikKulup: {
+        ...((cal.sources && cal.sources.akademikKulup) || {}),
+        pageUrl: ESTU_CLUB_PUBLIC_URL,
+        method: "worker-live-html",
+        ...(liveData.weekLabel ? { weekLabel: liveData.weekLabel } : {}),
+        ...(liveData.pdfUrl ? { pdfUrl: liveData.pdfUrl } : {}),
+      },
+    },
+  };
+
+  for (const [iso, clubEntry] of Object.entries(liveData.days)) {
+    const info = isoDateInfo(iso);
+    const existing = merged.days[iso] || {};
+    const ana = Array.isArray(existing.anaYemekhane) ? existing.anaYemekhane : [];
+    const club = clubEntry.items || [];
+    const clubPriced = clubEntry.priced || club;
+    const clubPrices = clubEntry.prices || {};
+    merged.days[iso] = {
+      ...existing,
+      date: existing.date || info.trDate,
+      weekday: existing.weekday || info.isoWeekday,
+      anaYemekhane: ana,
+      akademikKulup: club,
+      akademikKulupFiyatli: clubPriced,
+      akademikKulupFiyatlar: clubPrices,
+      shortcutText: formatShortcutText(info.trDate, info.weekdayName, ana, clubPriced, null),
+      shortcutTextSade: formatShortcutText(info.trDate, info.weekdayName, ana, club, null),
+    };
+  }
+  return merged;
+}
+
+async function enrichWithLiveClub(cal, env, targetIso, forceCheck = false) {
+  const info = isoDateInfo(targetIso);
+  if (info.isWeekend) return cal;
+  const targetWeek = info.weekMonday;
+  if (Array.isArray(cal.clubWeeksLoaded) && cal.clubWeeksLoaded.includes(targetWeek)) {
+    return cal;
+  }
+
+  const db = env && env.DB;
+  const nowMs = Date.now();
+
+  if (db) {
+    await ensureLiveCacheTable(db);
+    try {
+      const row = await db
+        .prepare("SELECT has_data, payload_json, fetched_at FROM club_live_cache WHERE week_key = ?1")
+        .bind(targetWeek)
+        .first();
+      if (row) {
+        if (row.has_data === 1 && row.payload_json) {
+          return mergeClubWeekIntoCalendar(cal, JSON.parse(row.payload_json));
+        }
+        if (!forceCheck && nowMs - Number(row.fetched_at || 0) < LIVE_CLUB_COOLDOWN_MS) {
+          return cal;
+        }
+      }
+    } catch (_) {}
+  }
+
+  try {
+    const res = await fetch(ESTU_CLUB_PAGE_URL, {
+      signal: AbortSignal.timeout(6000),
+      headers: { "User-Agent": "ESTU-Menu-Cloudflare-Worker/2.1" },
+    });
+    if (!res.ok) return cal;
+    const html = await res.text();
+    const parsed = parseAkademikKulupHtml(html, Number(targetIso.slice(0, 4)));
+
+    if (parsed.weekMonday === targetWeek && Object.keys(parsed.days).length > 0) {
+      if (db) {
+        try {
+          await db
+            .prepare(
+              `INSERT INTO club_live_cache (week_key, has_data, payload_json, fetched_at)
+               VALUES (?1, 1, ?2, ?3)
+               ON CONFLICT(week_key) DO UPDATE SET
+                 has_data = 1, payload_json = excluded.payload_json, fetched_at = excluded.fetched_at`
+            )
+            .bind(targetWeek, JSON.stringify(parsed), nowMs)
+            .run();
+        } catch (_) {}
+      }
+      return mergeClubWeekIntoCalendar(cal, parsed);
+    }
+
+    if (db) {
+      try {
+        await db
+          .prepare(
+            `INSERT INTO club_live_cache (week_key, has_data, payload_json, fetched_at)
+             VALUES (?1, 0, NULL, ?2)
+             ON CONFLICT(week_key) DO UPDATE SET
+               has_data = 0, fetched_at = excluded.fetched_at`
+          )
+          .bind(targetWeek, nowMs)
+          .run();
+      } catch (_) {}
+    }
+  } catch (_) {}
+
+  return cal;
+}
+
+async function triggerGitHubWorkflow(env) {
+  const token = env && env.GH_DISPATCH_TOKEN;
+  if (!token) return { triggered: false, reason: "missing_token" };
+  try {
+    const res = await fetch(GH_DISPATCH_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "ESTU-Menu-Cloudflare-Worker/2.1",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    return { triggered: res.status === 204, status: res.status };
+  } catch (err) {
+    return { triggered: false, error: String(err) };
+  }
 }
 
 function detectChannel(url, ua) {
@@ -642,7 +945,8 @@ export default {
         });
       }
 
-      const cal = await fetchWithFallback(CALENDAR_URLS, true);
+      let cal = await fetchWithFallback(CALENDAR_URLS, true);
+      cal = await enrichWithLiveClub(cal, env, now.isoDate);
 
       if (url.pathname === "/calendar.json") {
         return new Response(JSON.stringify(cal), {
@@ -694,5 +998,31 @@ export default {
         { status: 502, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } }
       );
     }
+  },
+
+  async scheduled(controller, env, ctx) {
+    const now = getIstanbulNow();
+    const info = isoDateInfo(now.isoDate);
+    if (info.isWeekend) return;
+
+    let cal;
+    try {
+      cal = await fetchWithFallback(CALENDAR_URLS, true, 0);
+    } catch (_) {
+      cal = { days: {}, monthsLoaded: [], clubWeeksLoaded: [], sources: {} };
+    }
+
+    const missingMonth = !(Array.isArray(cal.monthsLoaded) && cal.monthsLoaded.includes(info.monthKey));
+    const missingWeek = !(Array.isArray(cal.clubWeeksLoaded) && cal.clubWeeksLoaded.includes(info.weekMonday));
+
+    if (!missingMonth && !missingWeek) {
+      return;
+    }
+
+    if (missingWeek) {
+      await enrichWithLiveClub(cal, env, now.isoDate, true);
+    }
+
+    await triggerGitHubWorkflow(env);
   },
 };
