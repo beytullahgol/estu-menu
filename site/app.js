@@ -449,9 +449,140 @@
     });
   }
 
+  function shiftWeekdayInSameWeek(iso, dir) {
+    const mondayIso = getMondayIso(iso);
+    const dt = isoToUtcDate(iso);
+    const jsDay = dt.getUTCDay(); // 1=Pzt..5=Cum
+    const curIdx = jsDay >= 1 && jsDay <= 5 ? jsDay - 1 : 0;
+    const nextIdx = (curIdx + dir + 5) % 5;
+    return shiftIso(mondayIso, nextIdx);
+  }
+
+  function setupWeekSwipe() {
+    const gridEl = document.querySelector(".menu-grid-fit");
+    if (!gridEl) return;
+
+    let isSwiping = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let dx = 0;
+    let lockedAxis = null;
+    let animTimer = null;
+
+    function clearInlineStyle() {
+      gridEl.style.transition = "";
+      gridEl.style.transform = "";
+      gridEl.style.opacity = "";
+    }
+
+    function transitionDay(dir) {
+      clearTimeout(animTimer);
+      const outX = dir > 0 ? -36 : 36;
+      const inX = dir > 0 ? 32 : -32;
+
+      gridEl.style.transition = "transform 0.1s ease-out, opacity 0.1s ease-out";
+      gridEl.style.transform = `translate3d(${outX}px, 0, 0)`;
+      gridEl.style.opacity = "0";
+
+      animTimer = setTimeout(() => {
+        state.selectedIso = shiftWeekdayInSameWeek(state.selectedIso, dir);
+        render();
+
+        gridEl.style.transition = "none";
+        gridEl.style.transform = `translate3d(${inX}px, 0, 0)`;
+        gridEl.style.opacity = "0";
+        void gridEl.offsetWidth;
+
+        gridEl.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        gridEl.style.transform = "translate3d(0, 0, 0)";
+        gridEl.style.opacity = "1";
+
+        animTimer = setTimeout(clearInlineStyle, 230);
+      }, 105);
+    }
+
+    gridEl.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.pointerType === "touch" && e.clientX < 24) return;
+      if (e.target.closest("a, button")) return;
+      clearTimeout(animTimer);
+      isSwiping = true;
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = performance.now();
+      dx = 0;
+      lockedAxis = null;
+    });
+
+    gridEl.addEventListener("pointermove", (e) => {
+      if (!isSwiping || e.pointerId !== activePointerId) return;
+      const mx = e.clientX - startX;
+      const my = e.clientY - startY;
+      if (!lockedAxis) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        if (Math.abs(mx) >= Math.abs(my)) {
+          lockedAxis = "x";
+          gridEl.style.transition = "none";
+          try { gridEl.setPointerCapture(e.pointerId); } catch (_) {}
+        } else {
+          lockedAxis = "y";
+          isSwiping = false;
+          return;
+        }
+      }
+      dx = mx;
+      const shift = Math.max(-120, Math.min(120, dx * 0.55));
+      const fade = Math.max(0.72, 1 - Math.abs(dx) / 420);
+      gridEl.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+      gridEl.style.opacity = fade.toFixed(3);
+    });
+
+    function finishSwipe(e) {
+      if (!isSwiping || e.pointerId !== activePointerId) return;
+      isSwiping = false;
+      try { gridEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (lockedAxis !== "x") return;
+
+      const elapsed = Math.max(16, performance.now() - startTime);
+      const velocity = dx / elapsed;
+      const threshold = Math.max(44, gridEl.clientWidth * 0.14);
+
+      if (dx < -threshold || velocity < -0.35) {
+        transitionDay(1);
+      } else if (dx > threshold || velocity > 0.35) {
+        transitionDay(-1);
+      } else {
+        gridEl.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        gridEl.style.transform = "translate3d(0, 0, 0)";
+        gridEl.style.opacity = "1";
+        animTimer = setTimeout(clearInlineStyle, 230);
+      }
+    }
+
+    gridEl.addEventListener("pointerup", finishSwipe);
+    gridEl.addEventListener("pointercancel", finishSwipe);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        transitionDay(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        transitionDay(-1);
+      }
+    });
+  }
+
   async function init() {
     setupPwaAutoUpdate();
     setupInstallPrompts();
+    setupWeekSwipe();
 
     const todayIso = getIstanbulTodayIso();
     state.lastLoadedTodayIso = todayIso;

@@ -1,11 +1,11 @@
-const SHELL_CACHE = "estu-menu-shell-v9";
-const DATA_CACHE = "estu-menu-data-v9";
+const SHELL_CACHE = "estu-menu-shell-v10";
+const DATA_CACHE = "estu-menu-data-v10";
 const SHELL_FILES = [
   "./",
   "./index.html",
   "./kurulum.html",
-  "./styles.css?v=9",
-  "./app.js?v=9",
+  "./styles.css?v=10",
+  "./app.js?v=10",
   "./manifest.json",
   "./icon.svg"
 ];
