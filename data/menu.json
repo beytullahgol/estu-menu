@@ -1,43 +1,43 @@
 {
   "ok": true,
   "status": "ok",
-  "date": "14.12.2026",
-  "isoDate": "2026-12-14",
-  "weekday": 1,
+  "date": "15.12.2026",
+  "isoDate": "2026-12-15",
+  "weekday": 2,
   "isWeekend": false,
   "message": null,
-  "shortcutText": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\n• Yayla Çorbası — 90 ₺\n• Soyalı Dana Kavurma — 400 ₺\n• Cafe de Paris Soslu Piliç — 260 ₺\n• Karnıyarık — 160 ₺\n• Pirinç Pilavı (Mısırlı) — 90 ₺",
-  "shortcutTextSade": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\n• Yayla Çorbası\n• Soyalı Dana Kavurma\n• Cafe de Paris Soslu Piliç\n• Karnıyarık\n• Pirinç Pilavı (Mısırlı)",
+  "shortcutText": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Güveç Çorbası — 115 ₺\n• Arnavut Ciğeri — 400 ₺\n• Milföy Çanağında Piliç Kavurma — 260 ₺\n• Mantar Kavurma — 150 ₺\n• Bulgur Pilavı — 90 ₺",
+  "shortcutTextSade": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Güveç Çorbası\n• Arnavut Ciğeri\n• Milföy Çanağında Piliç Kavurma\n• Mantar Kavurma\n• Bulgur Pilavı",
   "retrySchedule": [],
   "anaYemekhane": [
-    "MISIR ÇORBA",
-    "ETLİ KURU FASULYE",
-    "GEMİCİ KURU FASULYE*",
-    "PİRİNÇ PİLAVI",
-    "TURŞU"
+    "VİTAMİN ÇORBA",
+    "ORMAN KEBABI",
+    "ZY. BROKOLİ*",
+    "BULGUR PİLAVI",
+    "YOĞURT"
   ],
   "akademikKulup": [
-    "Yayla Çorbası",
-    "Soyalı Dana Kavurma",
-    "Cafe de Paris Soslu Piliç",
-    "Karnıyarık",
-    "Pirinç Pilavı (Mısırlı)"
+    "Güveç Çorbası",
+    "Arnavut Ciğeri",
+    "Milföy Çanağında Piliç Kavurma",
+    "Mantar Kavurma",
+    "Bulgur Pilavı"
   ],
   "akademikKulupFiyatli": [
-    "Yayla Çorbası — 90 ₺",
-    "Soyalı Dana Kavurma — 400 ₺",
-    "Cafe de Paris Soslu Piliç — 260 ₺",
-    "Karnıyarık — 160 ₺",
-    "Pirinç Pilavı (Mısırlı) — 90 ₺"
+    "Güveç Çorbası — 115 ₺",
+    "Arnavut Ciğeri — 400 ₺",
+    "Milföy Çanağında Piliç Kavurma — 260 ₺",
+    "Mantar Kavurma — 150 ₺",
+    "Bulgur Pilavı — 90 ₺"
   ],
   "akademikKulupFiyatlar": {
-    "Yayla Çorbası": "90 ₺",
-    "Soyalı Dana Kavurma": "400 ₺",
-    "Cafe de Paris Soslu Piliç": "260 ₺",
-    "Karnıyarık": "160 ₺",
-    "Pirinç Pilavı (Mısırlı)": "90 ₺"
+    "Güveç Çorbası": "115 ₺",
+    "Arnavut Ciğeri": "400 ₺",
+    "Milföy Çanağında Piliç Kavurma": "260 ₺",
+    "Mantar Kavurma": "150 ₺",
+    "Bulgur Pilavı": "90 ₺"
   },
-  "generatedAt": "2026-12-14T12:57:27+03:00",
+  "generatedAt": "2026-12-15T01:27:39+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
