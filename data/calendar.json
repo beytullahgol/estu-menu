@@ -1,11 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-12T04:08:07+03:00",
+  "updatedAt": "2026-12-14T12:57:27+03:00",
   "monthsLoaded": [
     "2026-12"
   ],
   "clubWeeksLoaded": [
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-14"
   ],
   "sources": {
     "anaYemekhane": {
@@ -16,8 +17,8 @@
     "akademikKulup": {
       "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
       "method": "html",
-      "weekLabel": "7 – 11 Aralık 2026",
-      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-07.pdf"
+      "weekLabel": "14 – 18 Aralık 2026",
+      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-14.pdf"
     }
   },
   "days": {
@@ -247,9 +248,29 @@
         "PİRİNÇ PİLAVI",
         "TURŞU"
       ],
-      "akademikKulup": [],
-      "shortcutText": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-      "shortcutTextSade": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+      "akademikKulup": [
+        "Yayla Çorbası",
+        "Soyalı Dana Kavurma",
+        "Cafe de Paris Soslu Piliç",
+        "Karnıyarık",
+        "Pirinç Pilavı (Mısırlı)"
+      ],
+      "shortcutText": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\n• Yayla Çorbası — 90 ₺\n• Soyalı Dana Kavurma — 400 ₺\n• Cafe de Paris Soslu Piliç — 260 ₺\n• Karnıyarık — 160 ₺\n• Pirinç Pilavı (Mısırlı) — 90 ₺",
+      "shortcutTextSade": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\n• Yayla Çorbası\n• Soyalı Dana Kavurma\n• Cafe de Paris Soslu Piliç\n• Karnıyarık\n• Pirinç Pilavı (Mısırlı)",
+      "akademikKulupFiyatli": [
+        "Yayla Çorbası — 90 ₺",
+        "Soyalı Dana Kavurma — 400 ₺",
+        "Cafe de Paris Soslu Piliç — 260 ₺",
+        "Karnıyarık — 160 ₺",
+        "Pirinç Pilavı (Mısırlı) — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Yayla Çorbası": "90 ₺",
+        "Soyalı Dana Kavurma": "400 ₺",
+        "Cafe de Paris Soslu Piliç": "260 ₺",
+        "Karnıyarık": "160 ₺",
+        "Pirinç Pilavı (Mısırlı)": "90 ₺"
+      }
     },
     "2026-12-15": {
       "date": "15.12.2026",
@@ -260,9 +281,29 @@
         "BULGUR PİLAVI",
         "YOĞURT"
       ],
-      "akademikKulup": [],
-      "shortcutText": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-      "shortcutTextSade": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+      "akademikKulup": [
+        "Güveç Çorbası",
+        "Arnavut Ciğeri",
+        "Milföy Çanağında Piliç Kavurma",
+        "Mantar Kavurma",
+        "Bulgur Pilavı"
+      ],
+      "shortcutText": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Güveç Çorbası — 115 ₺\n• Arnavut Ciğeri — 400 ₺\n• Milföy Çanağında Piliç Kavurma — 260 ₺\n• Mantar Kavurma — 150 ₺\n• Bulgur Pilavı — 90 ₺",
+      "shortcutTextSade": "15.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• VİTAMİN ÇORBA\n• ORMAN KEBABI\n• ZY. BROKOLİ*\n• BULGUR PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Güveç Çorbası\n• Arnavut Ciğeri\n• Milföy Çanağında Piliç Kavurma\n• Mantar Kavurma\n• Bulgur Pilavı",
+      "akademikKulupFiyatli": [
+        "Güveç Çorbası — 115 ₺",
+        "Arnavut Ciğeri — 400 ₺",
+        "Milföy Çanağında Piliç Kavurma — 260 ₺",
+        "Mantar Kavurma — 150 ₺",
+        "Bulgur Pilavı — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Güveç Çorbası": "115 ₺",
+        "Arnavut Ciğeri": "400 ₺",
+        "Milföy Çanağında Piliç Kavurma": "260 ₺",
+        "Mantar Kavurma": "150 ₺",
+        "Bulgur Pilavı": "90 ₺"
+      }
     },
     "2026-12-16": {
       "date": "16.12.2026",
@@ -273,9 +314,29 @@
         "KREMALI MAKARNA",
         "MEYVE SUYU"
       ],
-      "akademikKulup": [],
-      "shortcutText": "16.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-      "shortcutTextSade": "16.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+      "akademikKulup": [
+        "Soğan Çorbası",
+        "Alınazık Kebabı",
+        "Somon",
+        "Bezelye Yemeği",
+        "Arpa Şehriye Pilavı"
+      ],
+      "shortcutText": "16.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Soğan Çorbası — 90 ₺\n• Alınazık Kebabı — 400 ₺\n• Somon — 360 ₺\n• Bezelye Yemeği — 150 ₺\n• Arpa Şehriye Pilavı — 90 ₺",
+      "shortcutTextSade": "16.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• ÇITIR TAVUK\n• YEŞİL MERCİMEK YEMEĞİ*\n• KREMALI MAKARNA\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Soğan Çorbası\n• Alınazık Kebabı\n• Somon\n• Bezelye Yemeği\n• Arpa Şehriye Pilavı",
+      "akademikKulupFiyatli": [
+        "Soğan Çorbası — 90 ₺",
+        "Alınazık Kebabı — 400 ₺",
+        "Somon — 360 ₺",
+        "Bezelye Yemeği — 150 ₺",
+        "Arpa Şehriye Pilavı — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Soğan Çorbası": "90 ₺",
+        "Alınazık Kebabı": "400 ₺",
+        "Somon": "360 ₺",
+        "Bezelye Yemeği": "150 ₺",
+        "Arpa Şehriye Pilavı": "90 ₺"
+      }
     },
     "2026-12-17": {
       "date": "17.12.2026",
@@ -286,9 +347,29 @@
         "YOĞURTLU MANTI",
         "KABAK TATLISI"
       ],
-      "akademikKulup": [],
-      "shortcutText": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-      "shortcutTextSade": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+      "akademikKulup": [
+        "Şehriyeli Tavuk Suyu Çorbası",
+        "Akademi Burger",
+        "Salsa Soslu Piliç Pirzola",
+        "Taze Fasülye",
+        "Sebzeli Erişte Pilavı"
+      ],
+      "shortcutText": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\n• Şehriyeli Tavuk Suyu Çorbası — 115 ₺\n• Akademi Burger — 320 ₺\n• Salsa Soslu Piliç Pirzola — 260 ₺\n• Taze Fasülye — 150 ₺\n• Sebzeli Erişte Pilavı — 90 ₺",
+      "shortcutTextSade": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\n• Şehriyeli Tavuk Suyu Çorbası\n• Akademi Burger\n• Salsa Soslu Piliç Pirzola\n• Taze Fasülye\n• Sebzeli Erişte Pilavı",
+      "akademikKulupFiyatli": [
+        "Şehriyeli Tavuk Suyu Çorbası — 115 ₺",
+        "Akademi Burger — 320 ₺",
+        "Salsa Soslu Piliç Pirzola — 260 ₺",
+        "Taze Fasülye — 150 ₺",
+        "Sebzeli Erişte Pilavı — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Şehriyeli Tavuk Suyu Çorbası": "115 ₺",
+        "Akademi Burger": "320 ₺",
+        "Salsa Soslu Piliç Pirzola": "260 ₺",
+        "Taze Fasülye": "150 ₺",
+        "Sebzeli Erişte Pilavı": "90 ₺"
+      }
     },
     "2026-12-18": {
       "date": "18.12.2026",
@@ -299,9 +380,29 @@
         "ZY. ISPANAK",
         "MEYVE"
       ],
-      "akademikKulup": [],
-      "shortcutText": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-      "shortcutTextSade": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+      "akademikKulup": [
+        "Erişteli Yeşil Mercimek Çorbası",
+        "Beydağ Köfte",
+        "Ispanak Yatağında Piliç",
+        "Karnabahar Kızartma",
+        "Pirinç Pilavı (Şehriyeli)"
+      ],
+      "shortcutText": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Erişteli Yeşil Mercimek Çorbası — 90 ₺\n• Beydağ Köfte — 300 ₺\n• Ispanak Yatağında Piliç — 260 ₺\n• Karnabahar Kızartma — 150 ₺\n• Pirinç Pilavı (Şehriyeli) — 90 ₺",
+      "shortcutTextSade": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Erişteli Yeşil Mercimek Çorbası\n• Beydağ Köfte\n• Ispanak Yatağında Piliç\n• Karnabahar Kızartma\n• Pirinç Pilavı (Şehriyeli)",
+      "akademikKulupFiyatli": [
+        "Erişteli Yeşil Mercimek Çorbası — 90 ₺",
+        "Beydağ Köfte — 300 ₺",
+        "Ispanak Yatağında Piliç — 260 ₺",
+        "Karnabahar Kızartma — 150 ₺",
+        "Pirinç Pilavı (Şehriyeli) — 90 ₺"
+      ],
+      "akademikKulupFiyatlar": {
+        "Erişteli Yeşil Mercimek Çorbası": "90 ₺",
+        "Beydağ Köfte": "300 ₺",
+        "Ispanak Yatağında Piliç": "260 ₺",
+        "Karnabahar Kızartma": "150 ₺",
+        "Pirinç Pilavı (Şehriyeli)": "90 ₺"
+      }
     },
     "2026-12-21": {
       "date": "21.12.2026",

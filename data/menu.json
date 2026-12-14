@@ -1,19 +1,51 @@
 {
   "ok": true,
-  "status": "weekend_closed",
-  "date": "12.12.2026",
-  "isoDate": "2026-12-12",
-  "weekday": 6,
-  "isWeekend": true,
-  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
-  "shortcutText": "12.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
-  "shortcutTextSade": "12.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
+  "status": "ok",
+  "date": "14.12.2026",
+  "isoDate": "2026-12-14",
+  "weekday": 1,
+  "isWeekend": false,
+  "message": null,
+  "shortcutText": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\n• Yayla Çorbası — 90 ₺\n• Soyalı Dana Kavurma — 400 ₺\n• Cafe de Paris Soslu Piliç — 260 ₺\n• Karnıyarık — 160 ₺\n• Pirinç Pilavı (Mısırlı) — 90 ₺",
+  "shortcutTextSade": "14.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• MISIR ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\n• Yayla Çorbası\n• Soyalı Dana Kavurma\n• Cafe de Paris Soslu Piliç\n• Karnıyarık\n• Pirinç Pilavı (Mısırlı)",
   "retrySchedule": [],
-  "anaYemekhane": [],
-  "akademikKulup": [],
-  "akademikKulupFiyatli": [],
-  "akademikKulupFiyatlar": {},
-  "generatedAt": "2026-12-12T04:08:07+03:00",
-  "sources": {},
+  "anaYemekhane": [
+    "MISIR ÇORBA",
+    "ETLİ KURU FASULYE",
+    "GEMİCİ KURU FASULYE*",
+    "PİRİNÇ PİLAVI",
+    "TURŞU"
+  ],
+  "akademikKulup": [
+    "Yayla Çorbası",
+    "Soyalı Dana Kavurma",
+    "Cafe de Paris Soslu Piliç",
+    "Karnıyarık",
+    "Pirinç Pilavı (Mısırlı)"
+  ],
+  "akademikKulupFiyatli": [
+    "Yayla Çorbası — 90 ₺",
+    "Soyalı Dana Kavurma — 400 ₺",
+    "Cafe de Paris Soslu Piliç — 260 ₺",
+    "Karnıyarık — 160 ₺",
+    "Pirinç Pilavı (Mısırlı) — 90 ₺"
+  ],
+  "akademikKulupFiyatlar": {
+    "Yayla Çorbası": "90 ₺",
+    "Soyalı Dana Kavurma": "400 ₺",
+    "Cafe de Paris Soslu Piliç": "260 ₺",
+    "Karnıyarık": "160 ₺",
+    "Pirinç Pilavı (Mısırlı)": "90 ₺"
+  },
+  "generatedAt": "2026-12-14T12:57:27+03:00",
+  "sources": {
+    "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
+    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
+    "anaYemekhanePdfLabel": "Yemek Menüsü (Aralık-2026)",
+    "akademikKulupPage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
+    "akademikKulupMethod": "html",
+    "akademikKulupWeek": "14 – 18 Aralık 2026",
+    "akademikKulupPdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-14.pdf"
+  },
   "errors": []
 }
