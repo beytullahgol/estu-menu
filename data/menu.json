@@ -1,43 +1,43 @@
 {
   "ok": true,
   "status": "ok",
-  "date": "17.12.2026",
-  "isoDate": "2026-12-17",
-  "weekday": 4,
+  "date": "18.12.2026",
+  "isoDate": "2026-12-18",
+  "weekday": 5,
   "isWeekend": false,
   "message": null,
-  "shortcutText": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\n• Şehriyeli Tavuk Suyu Çorbası — 115 ₺\n• Akademi Burger — 320 ₺\n• Salsa Soslu Piliç Pirzola — 260 ₺\n• Taze Fasülye — 150 ₺\n• Sebzeli Erişte Pilavı — 90 ₺",
-  "shortcutTextSade": "17.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• ZY. BAMYA YEMEĞİ*\n• YOĞURTLU MANTI\n• KABAK TATLISI\n\n✨ AKADEMİK KULÜP\n• Şehriyeli Tavuk Suyu Çorbası\n• Akademi Burger\n• Salsa Soslu Piliç Pirzola\n• Taze Fasülye\n• Sebzeli Erişte Pilavı",
+  "shortcutText": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Erişteli Yeşil Mercimek Çorbası — 90 ₺\n• Beydağ Köfte — 300 ₺\n• Ispanak Yatağında Piliç — 260 ₺\n• Karnabahar Kızartma — 150 ₺\n• Pirinç Pilavı (Şehriyeli) — 90 ₺",
+  "shortcutTextSade": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Erişteli Yeşil Mercimek Çorbası\n• Beydağ Köfte\n• Ispanak Yatağında Piliç\n• Karnabahar Kızartma\n• Pirinç Pilavı (Şehriyeli)",
   "retrySchedule": [],
   "anaYemekhane": [
-    "SEBZE ÇORBA",
-    "PÜRELİ HASANPAŞA KÖFTE",
-    "ZY. BAMYA YEMEĞİ*",
-    "YOĞURTLU MANTI",
-    "KABAK TATLISI"
+    "EZOGELİN ÇORBA",
+    "BOLONEZ SOSLU MAKARNA",
+    "SOSLU MAKARNA*",
+    "ZY. ISPANAK",
+    "MEYVE"
   ],
   "akademikKulup": [
-    "Şehriyeli Tavuk Suyu Çorbası",
-    "Akademi Burger",
-    "Salsa Soslu Piliç Pirzola",
-    "Taze Fasülye",
-    "Sebzeli Erişte Pilavı"
+    "Erişteli Yeşil Mercimek Çorbası",
+    "Beydağ Köfte",
+    "Ispanak Yatağında Piliç",
+    "Karnabahar Kızartma",
+    "Pirinç Pilavı (Şehriyeli)"
   ],
   "akademikKulupFiyatli": [
-    "Şehriyeli Tavuk Suyu Çorbası — 115 ₺",
-    "Akademi Burger — 320 ₺",
-    "Salsa Soslu Piliç Pirzola — 260 ₺",
-    "Taze Fasülye — 150 ₺",
-    "Sebzeli Erişte Pilavı — 90 ₺"
+    "Erişteli Yeşil Mercimek Çorbası — 90 ₺",
+    "Beydağ Köfte — 300 ₺",
+    "Ispanak Yatağında Piliç — 260 ₺",
+    "Karnabahar Kızartma — 150 ₺",
+    "Pirinç Pilavı (Şehriyeli) — 90 ₺"
   ],
   "akademikKulupFiyatlar": {
-    "Şehriyeli Tavuk Suyu Çorbası": "115 ₺",
-    "Akademi Burger": "320 ₺",
-    "Salsa Soslu Piliç Pirzola": "260 ₺",
-    "Taze Fasülye": "150 ₺",
-    "Sebzeli Erişte Pilavı": "90 ₺"
+    "Erişteli Yeşil Mercimek Çorbası": "90 ₺",
+    "Beydağ Köfte": "300 ₺",
+    "Ispanak Yatağında Piliç": "260 ₺",
+    "Karnabahar Kızartma": "150 ₺",
+    "Pirinç Pilavı (Şehriyeli)": "90 ₺"
   },
-  "generatedAt": "2026-12-17T14:38:22+03:00",
+  "generatedAt": "2026-12-18T14:14:53+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
