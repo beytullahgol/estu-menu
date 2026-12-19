@@ -1,51 +1,19 @@
 {
   "ok": true,
-  "status": "ok",
-  "date": "18.12.2026",
-  "isoDate": "2026-12-18",
-  "weekday": 5,
-  "isWeekend": false,
-  "message": null,
-  "shortcutText": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Erişteli Yeşil Mercimek Çorbası — 90 ₺\n• Beydağ Köfte — 300 ₺\n• Ispanak Yatağında Piliç — 260 ₺\n• Karnabahar Kızartma — 150 ₺\n• Pirinç Pilavı (Şehriyeli) — 90 ₺",
-  "shortcutTextSade": "18.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• BOLONEZ SOSLU MAKARNA\n• SOSLU MAKARNA*\n• ZY. ISPANAK\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Erişteli Yeşil Mercimek Çorbası\n• Beydağ Köfte\n• Ispanak Yatağında Piliç\n• Karnabahar Kızartma\n• Pirinç Pilavı (Şehriyeli)",
+  "status": "weekend_closed",
+  "date": "19.12.2026",
+  "isoDate": "2026-12-19",
+  "weekday": 6,
+  "isWeekend": true,
+  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
+  "shortcutText": "19.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
+  "shortcutTextSade": "19.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
   "retrySchedule": [],
-  "anaYemekhane": [
-    "EZOGELİN ÇORBA",
-    "BOLONEZ SOSLU MAKARNA",
-    "SOSLU MAKARNA*",
-    "ZY. ISPANAK",
-    "MEYVE"
-  ],
-  "akademikKulup": [
-    "Erişteli Yeşil Mercimek Çorbası",
-    "Beydağ Köfte",
-    "Ispanak Yatağında Piliç",
-    "Karnabahar Kızartma",
-    "Pirinç Pilavı (Şehriyeli)"
-  ],
-  "akademikKulupFiyatli": [
-    "Erişteli Yeşil Mercimek Çorbası — 90 ₺",
-    "Beydağ Köfte — 300 ₺",
-    "Ispanak Yatağında Piliç — 260 ₺",
-    "Karnabahar Kızartma — 150 ₺",
-    "Pirinç Pilavı (Şehriyeli) — 90 ₺"
-  ],
-  "akademikKulupFiyatlar": {
-    "Erişteli Yeşil Mercimek Çorbası": "90 ₺",
-    "Beydağ Köfte": "300 ₺",
-    "Ispanak Yatağında Piliç": "260 ₺",
-    "Karnabahar Kızartma": "150 ₺",
-    "Pirinç Pilavı (Şehriyeli)": "90 ₺"
-  },
-  "generatedAt": "2026-12-18T14:14:53+03:00",
-  "sources": {
-    "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
-    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
-    "anaYemekhanePdfLabel": "Yemek Menüsü (Aralık-2026)",
-    "akademikKulupPage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
-    "akademikKulupMethod": "html",
-    "akademikKulupWeek": "14 – 18 Aralık 2026",
-    "akademikKulupPdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-14.pdf"
-  },
+  "anaYemekhane": [],
+  "akademikKulup": [],
+  "akademikKulupFiyatli": [],
+  "akademikKulupFiyatlar": {},
+  "generatedAt": "2026-12-19T13:43:11+03:00",
+  "sources": {},
   "errors": []
 }
