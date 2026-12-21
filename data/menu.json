@@ -1,19 +1,51 @@
 {
   "ok": true,
-  "status": "weekend_closed",
-  "date": "19.12.2026",
-  "isoDate": "2026-12-19",
-  "weekday": 6,
-  "isWeekend": true,
-  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
-  "shortcutText": "19.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
-  "shortcutTextSade": "19.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
+  "status": "ok",
+  "date": "21.12.2026",
+  "isoDate": "2026-12-21",
+  "weekday": 1,
+  "isWeekend": false,
+  "message": null,
+  "shortcutText": "21.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Germeç Çorbası — 115 ₺\n• Izgara Antrikot — 450 ₺\n• Soya Soslu Piliç — 260 ₺\n• Semizotlu Yemeği — 150 ₺\n• Pirinç Pilavı (Tereyağlı) — 90 ₺",
+  "shortcutTextSade": "21.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Germeç Çorbası\n• Izgara Antrikot\n• Soya Soslu Piliç\n• Semizotlu Yemeği\n• Pirinç Pilavı (Tereyağlı)",
   "retrySchedule": [],
-  "anaYemekhane": [],
-  "akademikKulup": [],
-  "akademikKulupFiyatli": [],
-  "akademikKulupFiyatlar": {},
-  "generatedAt": "2026-12-19T13:43:11+03:00",
-  "sources": {},
+  "anaYemekhane": [
+    "TARHANA ÇORBA",
+    "ŞİNİTZEL+GARN.",
+    "ZY. KARNABAHAR*",
+    "PİRİNÇ PİLAVI",
+    "MEYVE SUYU"
+  ],
+  "akademikKulup": [
+    "Germeç Çorbası",
+    "Izgara Antrikot",
+    "Soya Soslu Piliç",
+    "Semizotlu Yemeği",
+    "Pirinç Pilavı (Tereyağlı)"
+  ],
+  "akademikKulupFiyatli": [
+    "Germeç Çorbası — 115 ₺",
+    "Izgara Antrikot — 450 ₺",
+    "Soya Soslu Piliç — 260 ₺",
+    "Semizotlu Yemeği — 150 ₺",
+    "Pirinç Pilavı (Tereyağlı) — 90 ₺"
+  ],
+  "akademikKulupFiyatlar": {
+    "Germeç Çorbası": "115 ₺",
+    "Izgara Antrikot": "450 ₺",
+    "Soya Soslu Piliç": "260 ₺",
+    "Semizotlu Yemeği": "150 ₺",
+    "Pirinç Pilavı (Tereyağlı)": "90 ₺"
+  },
+  "generatedAt": "2026-12-21T08:01:09+03:00",
+  "sources": {
+    "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
+    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
+    "anaYemekhanePdfLabel": "Yemek Menüsü (Aralık-2026)",
+    "akademikKulupPage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
+    "akademikKulupMethod": "html",
+    "akademikKulupWeek": "21 – 25 Aralık 2026",
+    "akademikKulupPdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-21.pdf"
+  },
   "errors": []
 }
