@@ -1,43 +1,43 @@
 {
   "ok": true,
   "status": "ok",
-  "date": "21.12.2026",
-  "isoDate": "2026-12-21",
-  "weekday": 1,
+  "date": "22.12.2026",
+  "isoDate": "2026-12-22",
+  "weekday": 2,
   "isWeekend": false,
   "message": null,
-  "shortcutText": "21.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Germeç Çorbası — 115 ₺\n• Izgara Antrikot — 450 ₺\n• Soya Soslu Piliç — 260 ₺\n• Semizotlu Yemeği — 150 ₺\n• Pirinç Pilavı (Tereyağlı) — 90 ₺",
-  "shortcutTextSade": "21.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• ŞİNİTZEL+GARN.\n• ZY. KARNABAHAR*\n• PİRİNÇ PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\n• Germeç Çorbası\n• Izgara Antrikot\n• Soya Soslu Piliç\n• Semizotlu Yemeği\n• Pirinç Pilavı (Tereyağlı)",
+  "shortcutText": "22.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\n✨ AKADEMİK KULÜP\n• Tandır Çorbası — 115 ₺\n• Çoban Kavurma — 400 ₺\n• Köri Soslu Piliç — 260 ₺\n• Biber Dolması — 175 ₺\n• Kuskus — 90 ₺",
+  "shortcutTextSade": "22.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\n✨ AKADEMİK KULÜP\n• Tandır Çorbası\n• Çoban Kavurma\n• Köri Soslu Piliç\n• Biber Dolması\n• Kuskus",
   "retrySchedule": [],
   "anaYemekhane": [
-    "TARHANA ÇORBA",
-    "ŞİNİTZEL+GARN.",
-    "ZY. KARNABAHAR*",
-    "PİRİNÇ PİLAVI",
-    "MEYVE SUYU"
+    "BALKABAĞI ÇORBA",
+    "ÖZBEK PİLAVI",
+    "ZY. BRÜKSEL LAHANA*",
+    "YOĞURTLU KÖZ KAPYA",
+    "MADEN SUYU"
   ],
   "akademikKulup": [
-    "Germeç Çorbası",
-    "Izgara Antrikot",
-    "Soya Soslu Piliç",
-    "Semizotlu Yemeği",
-    "Pirinç Pilavı (Tereyağlı)"
+    "Tandır Çorbası",
+    "Çoban Kavurma",
+    "Köri Soslu Piliç",
+    "Biber Dolması",
+    "Kuskus"
   ],
   "akademikKulupFiyatli": [
-    "Germeç Çorbası — 115 ₺",
-    "Izgara Antrikot — 450 ₺",
-    "Soya Soslu Piliç — 260 ₺",
-    "Semizotlu Yemeği — 150 ₺",
-    "Pirinç Pilavı (Tereyağlı) — 90 ₺"
+    "Tandır Çorbası — 115 ₺",
+    "Çoban Kavurma — 400 ₺",
+    "Köri Soslu Piliç — 260 ₺",
+    "Biber Dolması — 175 ₺",
+    "Kuskus — 90 ₺"
   ],
   "akademikKulupFiyatlar": {
-    "Germeç Çorbası": "115 ₺",
-    "Izgara Antrikot": "450 ₺",
-    "Soya Soslu Piliç": "260 ₺",
-    "Semizotlu Yemeği": "150 ₺",
-    "Pirinç Pilavı (Tereyağlı)": "90 ₺"
+    "Tandır Çorbası": "115 ₺",
+    "Çoban Kavurma": "400 ₺",
+    "Köri Soslu Piliç": "260 ₺",
+    "Biber Dolması": "175 ₺",
+    "Kuskus": "90 ₺"
   },
-  "generatedAt": "2026-12-21T08:01:09+03:00",
+  "generatedAt": "2026-12-22T15:38:38+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
