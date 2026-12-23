@@ -1,43 +1,43 @@
 {
   "ok": true,
   "status": "ok",
-  "date": "22.12.2026",
-  "isoDate": "2026-12-22",
-  "weekday": 2,
+  "date": "23.12.2026",
+  "isoDate": "2026-12-23",
+  "weekday": 3,
   "isWeekend": false,
   "message": null,
-  "shortcutText": "22.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\n✨ AKADEMİK KULÜP\n• Tandır Çorbası — 115 ₺\n• Çoban Kavurma — 400 ₺\n• Köri Soslu Piliç — 260 ₺\n• Biber Dolması — 175 ₺\n• Kuskus — 90 ₺",
-  "shortcutTextSade": "22.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• BALKABAĞI ÇORBA\n• ÖZBEK PİLAVI\n• ZY. BRÜKSEL LAHANA*\n• YOĞURTLU KÖZ KAPYA\n• MADEN SUYU\n\n✨ AKADEMİK KULÜP\n• Tandır Çorbası\n• Çoban Kavurma\n• Köri Soslu Piliç\n• Biber Dolması\n• Kuskus",
+  "shortcutText": "23.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Kış Çorbası — 90 ₺\n• Kuzu Pirzola — 500 ₺\n• Mantarlı Piliç Kavurma — 260 ₺\n• Patlıcan Musakka — 160 ₺\n• Meyane Pilavı — 100 ₺",
+  "shortcutTextSade": "23.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Kış Çorbası\n• Kuzu Pirzola\n• Mantarlı Piliç Kavurma\n• Patlıcan Musakka\n• Meyane Pilavı",
   "retrySchedule": [],
   "anaYemekhane": [
-    "BALKABAĞI ÇORBA",
-    "ÖZBEK PİLAVI",
-    "ZY. BRÜKSEL LAHANA*",
-    "YOĞURTLU KÖZ KAPYA",
-    "MADEN SUYU"
+    "ŞEHRİYE ÇORBA",
+    "MEVSİM TÜRLÜ",
+    "MEVSİM TÜRLÜ*",
+    "KIYMALI TALAŞ BÖREĞİ",
+    "MEYVE"
   ],
   "akademikKulup": [
-    "Tandır Çorbası",
-    "Çoban Kavurma",
-    "Köri Soslu Piliç",
-    "Biber Dolması",
-    "Kuskus"
+    "Kış Çorbası",
+    "Kuzu Pirzola",
+    "Mantarlı Piliç Kavurma",
+    "Patlıcan Musakka",
+    "Meyane Pilavı"
   ],
   "akademikKulupFiyatli": [
-    "Tandır Çorbası — 115 ₺",
-    "Çoban Kavurma — 400 ₺",
-    "Köri Soslu Piliç — 260 ₺",
-    "Biber Dolması — 175 ₺",
-    "Kuskus — 90 ₺"
+    "Kış Çorbası — 90 ₺",
+    "Kuzu Pirzola — 500 ₺",
+    "Mantarlı Piliç Kavurma — 260 ₺",
+    "Patlıcan Musakka — 160 ₺",
+    "Meyane Pilavı — 100 ₺"
   ],
   "akademikKulupFiyatlar": {
-    "Tandır Çorbası": "115 ₺",
-    "Çoban Kavurma": "400 ₺",
-    "Köri Soslu Piliç": "260 ₺",
-    "Biber Dolması": "175 ₺",
-    "Kuskus": "90 ₺"
+    "Kış Çorbası": "90 ₺",
+    "Kuzu Pirzola": "500 ₺",
+    "Mantarlı Piliç Kavurma": "260 ₺",
+    "Patlıcan Musakka": "160 ₺",
+    "Meyane Pilavı": "100 ₺"
   },
-  "generatedAt": "2026-12-22T15:38:38+03:00",
+  "generatedAt": "2026-12-23T15:15:00+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
