@@ -1,43 +1,43 @@
 {
   "ok": true,
   "status": "ok",
-  "date": "23.12.2026",
-  "isoDate": "2026-12-23",
-  "weekday": 3,
+  "date": "24.12.2026",
+  "isoDate": "2026-12-24",
+  "weekday": 4,
   "isWeekend": false,
   "message": null,
-  "shortcutText": "23.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Kış Çorbası — 90 ₺\n• Kuzu Pirzola — 500 ₺\n• Mantarlı Piliç Kavurma — 260 ₺\n• Patlıcan Musakka — 160 ₺\n• Meyane Pilavı — 100 ₺",
-  "shortcutTextSade": "23.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• MEVSİM TÜRLÜ\n• MEVSİM TÜRLÜ*\n• KIYMALI TALAŞ BÖREĞİ\n• MEYVE\n\n✨ AKADEMİK KULÜP\n• Kış Çorbası\n• Kuzu Pirzola\n• Mantarlı Piliç Kavurma\n• Patlıcan Musakka\n• Meyane Pilavı",
+  "shortcutText": "24.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• ZY. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Çeşmi Nigar Çorbası — 90 ₺\n• Püreli Dana Kavurma — 400 ₺\n• Çupra — 350 ₺\n• Kabak Burrito — 150 ₺\n• Arpa Şehriye Pilavı — 90 ₺",
+  "shortcutTextSade": "24.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• ZY. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Çeşmi Nigar Çorbası\n• Püreli Dana Kavurma\n• Çupra\n• Kabak Burrito\n• Arpa Şehriye Pilavı",
   "retrySchedule": [],
   "anaYemekhane": [
-    "ŞEHRİYE ÇORBA",
-    "MEVSİM TÜRLÜ",
-    "MEVSİM TÜRLÜ*",
-    "KIYMALI TALAŞ BÖREĞİ",
-    "MEYVE"
+    "MERCİMEK ÇORBA",
+    "İZMİR KÖFTE",
+    "ZY. KEREVİZ*",
+    "SOSLU MAKARNA",
+    "YOĞURT"
   ],
   "akademikKulup": [
-    "Kış Çorbası",
-    "Kuzu Pirzola",
-    "Mantarlı Piliç Kavurma",
-    "Patlıcan Musakka",
-    "Meyane Pilavı"
+    "Çeşmi Nigar Çorbası",
+    "Püreli Dana Kavurma",
+    "Çupra",
+    "Kabak Burrito",
+    "Arpa Şehriye Pilavı"
   ],
   "akademikKulupFiyatli": [
-    "Kış Çorbası — 90 ₺",
-    "Kuzu Pirzola — 500 ₺",
-    "Mantarlı Piliç Kavurma — 260 ₺",
-    "Patlıcan Musakka — 160 ₺",
-    "Meyane Pilavı — 100 ₺"
+    "Çeşmi Nigar Çorbası — 90 ₺",
+    "Püreli Dana Kavurma — 400 ₺",
+    "Çupra — 350 ₺",
+    "Kabak Burrito — 150 ₺",
+    "Arpa Şehriye Pilavı — 90 ₺"
   ],
   "akademikKulupFiyatlar": {
-    "Kış Çorbası": "90 ₺",
-    "Kuzu Pirzola": "500 ₺",
-    "Mantarlı Piliç Kavurma": "260 ₺",
-    "Patlıcan Musakka": "160 ₺",
-    "Meyane Pilavı": "100 ₺"
+    "Çeşmi Nigar Çorbası": "90 ₺",
+    "Püreli Dana Kavurma": "400 ₺",
+    "Çupra": "350 ₺",
+    "Kabak Burrito": "150 ₺",
+    "Arpa Şehriye Pilavı": "90 ₺"
   },
-  "generatedAt": "2026-12-23T15:15:00+03:00",
+  "generatedAt": "2026-12-24T15:23:12+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
