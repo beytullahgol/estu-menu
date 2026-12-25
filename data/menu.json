@@ -1,43 +1,43 @@
 {
   "ok": true,
   "status": "ok",
-  "date": "24.12.2026",
-  "isoDate": "2026-12-24",
-  "weekday": 4,
+  "date": "25.12.2026",
+  "isoDate": "2026-12-25",
+  "weekday": 5,
   "isWeekend": false,
   "message": null,
-  "shortcutText": "24.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• ZY. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Çeşmi Nigar Çorbası — 90 ₺\n• Püreli Dana Kavurma — 400 ₺\n• Çupra — 350 ₺\n• Kabak Burrito — 150 ₺\n• Arpa Şehriye Pilavı — 90 ₺",
-  "shortcutTextSade": "24.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• İZMİR KÖFTE\n• ZY. KEREVİZ*\n• SOSLU MAKARNA\n• YOĞURT\n\n✨ AKADEMİK KULÜP\n• Çeşmi Nigar Çorbası\n• Püreli Dana Kavurma\n• Çupra\n• Kabak Burrito\n• Arpa Şehriye Pilavı",
+  "shortcutText": "25.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n• MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\n✨ AKADEMİK KULÜP\n• Domates Çorbası — 90 ₺\n• İnegöl Köfte — 280 ₺\n• Piliç Külbastı — 260 ₺\n• Mevsim Türlüsü — 150 ₺\n• Pirinç Pilavı (Nohutlu) — 90 ₺",
+  "shortcutTextSade": "25.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n• MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\n✨ AKADEMİK KULÜP\n• Domates Çorbası\n• İnegöl Köfte\n• Piliç Külbastı\n• Mevsim Türlüsü\n• Pirinç Pilavı (Nohutlu)",
   "retrySchedule": [],
   "anaYemekhane": [
-    "MERCİMEK ÇORBA",
-    "İZMİR KÖFTE",
-    "ZY. KEREVİZ*",
-    "SOSLU MAKARNA",
-    "YOĞURT"
+    "KÖYLÜ ÇORBA",
+    "MANTARLI TAVUK SOTE",
+    "MANTAR SOTE*",
+    "ŞEHRİYELİ PİRİNÇ PİLAVI",
+    "LİMONATA"
   ],
   "akademikKulup": [
-    "Çeşmi Nigar Çorbası",
-    "Püreli Dana Kavurma",
-    "Çupra",
-    "Kabak Burrito",
-    "Arpa Şehriye Pilavı"
+    "Domates Çorbası",
+    "İnegöl Köfte",
+    "Piliç Külbastı",
+    "Mevsim Türlüsü",
+    "Pirinç Pilavı (Nohutlu)"
   ],
   "akademikKulupFiyatli": [
-    "Çeşmi Nigar Çorbası — 90 ₺",
-    "Püreli Dana Kavurma — 400 ₺",
-    "Çupra — 350 ₺",
-    "Kabak Burrito — 150 ₺",
-    "Arpa Şehriye Pilavı — 90 ₺"
+    "Domates Çorbası — 90 ₺",
+    "İnegöl Köfte — 280 ₺",
+    "Piliç Külbastı — 260 ₺",
+    "Mevsim Türlüsü — 150 ₺",
+    "Pirinç Pilavı (Nohutlu) — 90 ₺"
   ],
   "akademikKulupFiyatlar": {
-    "Çeşmi Nigar Çorbası": "90 ₺",
-    "Püreli Dana Kavurma": "400 ₺",
-    "Çupra": "350 ₺",
-    "Kabak Burrito": "150 ₺",
-    "Arpa Şehriye Pilavı": "90 ₺"
+    "Domates Çorbası": "90 ₺",
+    "İnegöl Köfte": "280 ₺",
+    "Piliç Külbastı": "260 ₺",
+    "Mevsim Türlüsü": "150 ₺",
+    "Pirinç Pilavı (Nohutlu)": "90 ₺"
   },
-  "generatedAt": "2026-12-24T15:23:12+03:00",
+  "generatedAt": "2026-12-25T15:08:54+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
