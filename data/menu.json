@@ -1,51 +1,19 @@
 {
   "ok": true,
-  "status": "ok",
-  "date": "25.12.2026",
-  "isoDate": "2026-12-25",
-  "weekday": 5,
-  "isWeekend": false,
-  "message": null,
-  "shortcutText": "25.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n• MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\n✨ AKADEMİK KULÜP\n• Domates Çorbası — 90 ₺\n• İnegöl Köfte — 280 ₺\n• Piliç Külbastı — 260 ₺\n• Mevsim Türlüsü — 150 ₺\n• Pirinç Pilavı (Nohutlu) — 90 ₺",
-  "shortcutTextSade": "25.12.2026 Cuma\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• MANTARLI TAVUK SOTE\n• MANTAR SOTE*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• LİMONATA\n\n✨ AKADEMİK KULÜP\n• Domates Çorbası\n• İnegöl Köfte\n• Piliç Külbastı\n• Mevsim Türlüsü\n• Pirinç Pilavı (Nohutlu)",
+  "status": "weekend_closed",
+  "date": "26.12.2026",
+  "isoDate": "2026-12-26",
+  "weekday": 6,
+  "isWeekend": true,
+  "message": "Bugün hafta sonu, yemekhaneler kapalı.",
+  "shortcutText": "26.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
+  "shortcutTextSade": "26.12.2026 Cumartesi\n\nBugün hafta sonu, yemekhaneler kapalı.",
   "retrySchedule": [],
-  "anaYemekhane": [
-    "KÖYLÜ ÇORBA",
-    "MANTARLI TAVUK SOTE",
-    "MANTAR SOTE*",
-    "ŞEHRİYELİ PİRİNÇ PİLAVI",
-    "LİMONATA"
-  ],
-  "akademikKulup": [
-    "Domates Çorbası",
-    "İnegöl Köfte",
-    "Piliç Külbastı",
-    "Mevsim Türlüsü",
-    "Pirinç Pilavı (Nohutlu)"
-  ],
-  "akademikKulupFiyatli": [
-    "Domates Çorbası — 90 ₺",
-    "İnegöl Köfte — 280 ₺",
-    "Piliç Külbastı — 260 ₺",
-    "Mevsim Türlüsü — 150 ₺",
-    "Pirinç Pilavı (Nohutlu) — 90 ₺"
-  ],
-  "akademikKulupFiyatlar": {
-    "Domates Çorbası": "90 ₺",
-    "İnegöl Köfte": "280 ₺",
-    "Piliç Külbastı": "260 ₺",
-    "Mevsim Türlüsü": "150 ₺",
-    "Pirinç Pilavı (Nohutlu)": "90 ₺"
-  },
-  "generatedAt": "2026-12-25T15:08:54+03:00",
-  "sources": {
-    "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
-    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
-    "anaYemekhanePdfLabel": "Yemek Menüsü (Aralık-2026)",
-    "akademikKulupPage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
-    "akademikKulupMethod": "html",
-    "akademikKulupWeek": "21 – 25 Aralık 2026",
-    "akademikKulupPdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-21.pdf"
-  },
+  "anaYemekhane": [],
+  "akademikKulup": [],
+  "akademikKulupFiyatli": [],
+  "akademikKulupFiyatlar": {},
+  "generatedAt": "2026-12-26T14:38:17+03:00",
+  "sources": {},
   "errors": []
 }
