@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28T08:01:10+03:00",
+  "updatedAt": "2026-12-29T10:01:16+03:00",
   "monthsLoaded": [
     "2026-12"
   ],
@@ -19,7 +19,7 @@
       "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
       "method": "html",
       "weekLabel": "28 – 31 Aralık 2026",
-      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-28.pdf"
+      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-28-v2.pdf"
     }
   },
   "days": {
