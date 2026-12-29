@@ -1,13 +1,13 @@
 {
   "ok": true,
   "status": "partial",
-  "date": "28.12.2026",
-  "isoDate": "2026-12-28",
-  "weekday": 1,
+  "date": "29.12.2026",
+  "isoDate": "2026-12-29",
+  "weekday": 2,
   "isWeekend": false,
   "message": "Menülerin bir kısmı henüz ESTÜ sitesinde yayımlanmadı.",
-  "shortcutText": "28.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• KIŞ ÇORBA\n• ET DÖNER+GARN.\n• ZY. TAZE FASULYE*\n• SEBZELİ BULGUR PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-  "shortcutTextSade": "28.12.2026 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• KIŞ ÇORBA\n• ET DÖNER+GARN.\n• ZY. TAZE FASULYE*\n• SEBZELİ BULGUR PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+  "shortcutText": "29.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• TAVUK HAŞLAMA\n• GEMİCİ BARBUNYA*\n• MISIRLI PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+  "shortcutTextSade": "29.12.2026 Salı\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• TAVUK HAŞLAMA\n• GEMİCİ BARBUNYA*\n• MISIRLI PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
   "retrySchedule": [
     "08:15",
     "09:17",
@@ -16,16 +16,16 @@
     "15:17"
   ],
   "anaYemekhane": [
-    "KIŞ ÇORBA",
-    "ET DÖNER+GARN.",
-    "ZY. TAZE FASULYE*",
-    "SEBZELİ BULGUR PİLAVI",
-    "AYRAN"
+    "YAYLA ÇORBA",
+    "TAVUK HAŞLAMA",
+    "GEMİCİ BARBUNYA*",
+    "MISIRLI PİRİNÇ PİLAVI",
+    "MEVSİM SALATA"
   ],
   "akademikKulup": [],
   "akademikKulupFiyatli": [],
   "akademikKulupFiyatlar": {},
-  "generatedAt": "2026-12-28T08:01:10+03:00",
+  "generatedAt": "2026-12-29T08:01:10+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
