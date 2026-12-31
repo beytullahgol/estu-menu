@@ -1,13 +1,13 @@
 {
   "ok": true,
   "status": "partial",
-  "date": "30.12.2026",
-  "isoDate": "2026-12-30",
-  "weekday": 3,
+  "date": "31.12.2026",
+  "isoDate": "2026-12-31",
+  "weekday": 4,
   "isWeekend": false,
   "message": "Menülerin bir kısmı henüz ESTÜ sitesinde yayımlanmadı.",
-  "shortcutText": "30.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• KIRKAĞAÇ KÖFTE\n• YOĞURTLU ISPANAK*\n• TEREYAĞLI MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-  "shortcutTextSade": "30.12.2026 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• KIRKAĞAÇ KÖFTE\n• YOĞURTLU ISPANAK*\n• TEREYAĞLI MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+  "shortcutText": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+  "shortcutTextSade": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
   "retrySchedule": [
     "08:15",
     "09:17",
@@ -16,16 +16,16 @@
     "15:17"
   ],
   "anaYemekhane": [
-    "KREMALI MANTAR ÇORBA",
-    "KIRKAĞAÇ KÖFTE",
-    "YOĞURTLU ISPANAK*",
-    "TEREYAĞLI MAKARNA",
-    "MEYVE"
+    "HAVUÇ ÇORBA",
+    "KIYMALI PATATES OTURTMA",
+    "KAŞARLI PATATES OTURTMA*",
+    "BULGUR PİLAVI",
+    "GAZOZ"
   ],
   "akademikKulup": [],
   "akademikKulupFiyatli": [],
   "akademikKulupFiyatlar": {},
-  "generatedAt": "2026-12-30T08:01:10+03:00",
+  "generatedAt": "2026-12-31T08:01:18+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
