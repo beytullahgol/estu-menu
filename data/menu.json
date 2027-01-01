@@ -1,13 +1,13 @@
 {
   "ok": true,
   "status": "partial",
-  "date": "31.12.2026",
-  "isoDate": "2026-12-31",
-  "weekday": 4,
+  "date": "01.01.2027",
+  "isoDate": "2027-01-01",
+  "weekday": 5,
   "isWeekend": false,
   "message": "Menülerin bir kısmı henüz ESTÜ sitesinde yayımlanmadı.",
-  "shortcutText": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
-  "shortcutTextSade": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+  "shortcutText": "01.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• RESMİ TATİL\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+  "shortcutTextSade": "01.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• RESMİ TATİL\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
   "retrySchedule": [
     "08:15",
     "09:17",
@@ -16,20 +16,16 @@
     "15:17"
   ],
   "anaYemekhane": [
-    "HAVUÇ ÇORBA",
-    "KIYMALI PATATES OTURTMA",
-    "KAŞARLI PATATES OTURTMA*",
-    "BULGUR PİLAVI",
-    "GAZOZ"
+    "RESMİ TATİL"
   ],
   "akademikKulup": [],
   "akademikKulupFiyatli": [],
   "akademikKulupFiyatlar": {},
-  "generatedAt": "2026-12-31T08:01:18+03:00",
+  "generatedAt": "2027-01-01T16:36:45+03:00",
   "sources": {
     "anaYemekhanePage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
-    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
-    "anaYemekhanePdfLabel": "Yemek Menüsü (Aralık-2026)",
+    "anaYemekhanePdf": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf",
+    "anaYemekhanePdfLabel": "/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf",
     "akademikKulupPage": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
     "akademikKulupMethod": "html",
     "akademikKulupWeek": "28 – 31 Aralık 2026",

@@ -2,12 +2,12 @@
   "anaYemekhane": {
     "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
     "finalPageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
-    "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
-    "finalPdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
-    "pdfLabel": "Yemek Menüsü (Aralık-2026)",
-    "pdfSha256": "aa4fcea68c7465eebe3dfbcbd9da39b31ddf12f8ca14dd2899acf839210ff4c5",
-    "pdfEtag": "\"b12dacd6a7ddd1:0\"",
-    "pdfLastModified": "Thu, 26 Nov 2026 05:55:56 GMT"
+    "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf",
+    "finalPdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf",
+    "pdfLabel": "/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf",
+    "pdfSha256": "ab8718cacd90eb63d19c253f4a41d792ab45cd3eccdb06f53f5a9c6429c8a59f",
+    "pdfEtag": "\"6fa432d9c28edd1:0\"",
+    "pdfLastModified": "Fri, 18 Dec 2026 07:39:00 GMT"
   },
   "akademikKulup": {
     "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
@@ -15,6 +15,6 @@
     "method": "html",
     "weekLabel": "28 – 31 Aralık 2026",
     "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/Haftalik-Menu-2026-12-28-v2.pdf",
-    "pageSha256": "fbb8a94099502056746fa6b9583ca19ad004941961fe8b316ba0044372fb53d4"
+    "pageSha256": "4a6ebfb7d18db824a96586d0529d5e256f8fce9a5d6acf2a4e9561cc1b2fa510"
   }
 }

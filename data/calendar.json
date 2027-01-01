@@ -1,8 +1,9 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T10:01:16+03:00",
+  "updatedAt": "2027-01-01T16:36:45+03:00",
   "monthsLoaded": [
-    "2026-12"
+    "2026-12",
+    "2027-01"
   ],
   "clubWeeksLoaded": [
     "2026-12-07",
@@ -12,8 +13,8 @@
   "sources": {
     "anaYemekhane": {
       "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/yemekhaneler",
-      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/ARALIK%2026%20MEN%c3%9c.pdf",
-      "pdfLabel": "Yemek Menüsü (Aralık-2026)"
+      "pdfUrl": "https://saglikkulturspor.eskisehir.edu.tr/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf",
+      "pdfLabel": "/Uploads/saglikkulturspor/files/OCAK%2027%20YEMEK%20MEN%c3%9c%20(1).pdf"
     },
     "akademikKulup": {
       "pageUrl": "https://saglikkulturspor.eskisehir.edu.tr/tr/Icerik/Detay/akademik-kulup#akp-menu",
@@ -621,6 +622,275 @@
       "akademikKulup": [],
       "shortcutText": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
       "shortcutTextSade": "31.12.2026 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• KIYMALI PATATES OTURTMA\n• KAŞARLI PATATES OTURTMA*\n• BULGUR PİLAVI\n• GAZOZ\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-01": {
+      "date": "01.01.2027",
+      "anaYemekhane": [
+        "RESMİ TATİL"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "01.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• RESMİ TATİL\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "01.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• RESMİ TATİL\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-04": {
+      "date": "04.01.2027",
+      "anaYemekhane": [
+        "TARHANA ÇORBA",
+        "TAVUK DÖNER+GARN.",
+        "ZY. BAMYA*",
+        "ŞEHRİYELİ PİRİNÇ PİLAVI",
+        "AYRAN"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "04.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• TAVUK DÖNER+GARN.\n• ZY. BAMYA*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "04.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• TAVUK DÖNER+GARN.\n• ZY. BAMYA*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-05": {
+      "date": "05.01.2027",
+      "anaYemekhane": [
+        "MERCİMEK ÇORBA",
+        "KIYMALI PIRASA YEMEĞİ",
+        "ZY. PIRASA*",
+        "FIRIN MAKARNA",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "05.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• KIYMALI PIRASA YEMEĞİ\n• ZY. PIRASA*\n• FIRIN MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "05.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• KIYMALI PIRASA YEMEĞİ\n• ZY. PIRASA*\n• FIRIN MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-06": {
+      "date": "06.01.2027",
+      "anaYemekhane": [
+        "BROKOLİ ÇORBA",
+        "TAS KEBABI",
+        "PATATES YEMEĞİ*",
+        "İÇ PİLAV",
+        "MEVSİM SALATA"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "06.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• BROKOLİ ÇORBA\n• TAS KEBABI\n• PATATES YEMEĞİ*\n• İÇ PİLAV\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "06.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• BROKOLİ ÇORBA\n• TAS KEBABI\n• PATATES YEMEĞİ*\n• İÇ PİLAV\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-07": {
+      "date": "07.01.2027",
+      "anaYemekhane": [
+        "KÖYLÜ ÇORBA",
+        "SEBZELİ KÖFTE",
+        "GEMİCİ BARBUNYA*",
+        "ŞEHRİYE PİLAVI",
+        "SUPANGLE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "07.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• SEBZELİ KÖFTE\n• GEMİCİ BARBUNYA*\n• ŞEHRİYE PİLAVI\n• SUPANGLE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "07.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• KÖYLÜ ÇORBA\n• SEBZELİ KÖFTE\n• GEMİCİ BARBUNYA*\n• ŞEHRİYE PİLAVI\n• SUPANGLE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-08": {
+      "date": "08.01.2027",
+      "anaYemekhane": [
+        "TOYGA ÇORBA",
+        "FIRINDA TAVUK",
+        "ZY. BRÜKSEL LAHANA*",
+        "TEREYAĞLI ERİŞTE",
+        "PEMBE SULTAN"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "08.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• TOYGA ÇORBA\n• FIRINDA TAVUK\n• ZY. BRÜKSEL LAHANA*\n• TEREYAĞLI ERİŞTE\n• PEMBE SULTAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "08.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• TOYGA ÇORBA\n• FIRINDA TAVUK\n• ZY. BRÜKSEL LAHANA*\n• TEREYAĞLI ERİŞTE\n• PEMBE SULTAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-11": {
+      "date": "11.01.2027",
+      "anaYemekhane": [
+        "KIŞ ÇORBA",
+        "ETLİ NOHUT",
+        "GEMİCİ NOHUT*",
+        "PİRİNÇ PİLAVI",
+        "YOĞURT"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "11.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• KIŞ ÇORBA\n• ETLİ NOHUT\n• GEMİCİ NOHUT*\n• PİRİNÇ PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "11.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• KIŞ ÇORBA\n• ETLİ NOHUT\n• GEMİCİ NOHUT*\n• PİRİNÇ PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-12": {
+      "date": "12.01.2027",
+      "anaYemekhane": [
+        "ŞEHRİYE ÇORBA",
+        "KIYMALI PATLICAN MUSAKKA",
+        "KAŞARLI PATLICAN MUSAKKA*",
+        "ŞEHRİYELİ BULGUR PİLAVI",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "12.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• KIYMALI PATLICAN MUSAKKA\n• KAŞARLI PATLICAN MUSAKKA*\n• ŞEHRİYELİ BULGUR PİLAVI\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "12.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• KIYMALI PATLICAN MUSAKKA\n• KAŞARLI PATLICAN MUSAKKA*\n• ŞEHRİYELİ BULGUR PİLAVI\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-13": {
+      "date": "13.01.2027",
+      "anaYemekhane": [
+        "SEBZE ÇORBA",
+        "MANTI (SOS+YOĞURT)",
+        "KARNABAHAR TAVA*",
+        "KISIR",
+        "KEŞKÜL"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "13.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• MANTI (SOS+YOĞURT)\n• KARNABAHAR TAVA*\n• KISIR\n• KEŞKÜL\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "13.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• MANTI (SOS+YOĞURT)\n• KARNABAHAR TAVA*\n• KISIR\n• KEŞKÜL\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-14": {
+      "date": "14.01.2027",
+      "anaYemekhane": [
+        "DOMATES ÇORBA",
+        "TAVUKLU PİLAV",
+        "ZY. ISPANAK*",
+        "FIRIN MÜCVER",
+        "AYRAN"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "14.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• DOMATES ÇORBA\n• TAVUKLU PİLAV\n• ZY. ISPANAK*\n• FIRIN MÜCVER\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "14.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• DOMATES ÇORBA\n• TAVUKLU PİLAV\n• ZY. ISPANAK*\n• FIRIN MÜCVER\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-15": {
+      "date": "15.01.2027",
+      "anaYemekhane": [
+        "KREMALI MANTAR ÇORBA",
+        "KIYMALI BEZELYE YEMEĞİ",
+        "BEZELYE YEMEĞİ*",
+        "PİRİNÇ PİLAVI",
+        "MEVSİM SALATA"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "15.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• KIYMALI BEZELYE YEMEĞİ\n• BEZELYE YEMEĞİ*\n• PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "15.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• KIYMALI BEZELYE YEMEĞİ\n• BEZELYE YEMEĞİ*\n• PİRİNÇ PİLAVI\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-18": {
+      "date": "18.01.2027",
+      "anaYemekhane": [
+        "TARHANA ÇORBA",
+        "CORDON BLEU+ GARN.",
+        "ZY. BRÜKSEL LAHANA*",
+        "MERCİMEKLİ BULGUR PİLAVI",
+        "MEYVE SUYU"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "18.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• CORDON BLEU+ GARN.\n• ZY. BRÜKSEL LAHANA*\n• MERCİMEKLİ BULGUR PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "18.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• CORDON BLEU+ GARN.\n• ZY. BRÜKSEL LAHANA*\n• MERCİMEKLİ BULGUR PİLAVI\n• MEYVE SUYU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-19": {
+      "date": "19.01.2027",
+      "anaYemekhane": [
+        "MERCİMEK ÇORBA",
+        "PÜRELİ HASANPAŞA KÖFTE",
+        "MANTAR SOTE*",
+        "PİRİNÇ PİLAVI",
+        "YOĞURT"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "19.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• MANTAR SOTE*\n• PİRİNÇ PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "19.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• MERCİMEK ÇORBA\n• PÜRELİ HASANPAŞA KÖFTE\n• MANTAR SOTE*\n• PİRİNÇ PİLAVI\n• YOĞURT\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-20": {
+      "date": "20.01.2027",
+      "anaYemekhane": [
+        "YAYLA ÇORBA",
+        "KIYMALI ISPANAK YEMEĞİ",
+        "YOĞURTLU ISPANAK*",
+        "SOSLU MAKARNA",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "20.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• KIYMALI ISPANAK YEMEĞİ\n• YOĞURTLU ISPANAK*\n• SOSLU MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "20.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• YAYLA ÇORBA\n• KIYMALI ISPANAK YEMEĞİ\n• YOĞURTLU ISPANAK*\n• SOSLU MAKARNA\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-21": {
+      "date": "21.01.2027",
+      "anaYemekhane": [
+        "ŞEHRİYE ÇORBA",
+        "ETLİ PATATES YEMEĞİ*",
+        "ZY. TAZE FASULYE*",
+        "BULGUR PİLAVI",
+        "İRMİK HELVASI"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "21.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• ETLİ PATATES YEMEĞİ*\n• ZY. TAZE FASULYE*\n• BULGUR PİLAVI\n• İRMİK HELVASI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "21.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• ŞEHRİYE ÇORBA\n• ETLİ PATATES YEMEĞİ*\n• ZY. TAZE FASULYE*\n• BULGUR PİLAVI\n• İRMİK HELVASI\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-22": {
+      "date": "22.01.2027",
+      "anaYemekhane": [
+        "EZOGELİN ÇORBA",
+        "SEBZELİ TAVUK GRATEN",
+        "SEBZE GRATEN*",
+        "SOSLU MAKARNA",
+        "YOĞURTLU KÖZ KAPYA"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "22.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• SEBZELİ TAVUK GRATEN\n• SEBZE GRATEN*\n• SOSLU MAKARNA\n• YOĞURTLU KÖZ KAPYA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "22.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• EZOGELİN ÇORBA\n• SEBZELİ TAVUK GRATEN\n• SEBZE GRATEN*\n• SOSLU MAKARNA\n• YOĞURTLU KÖZ KAPYA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-25": {
+      "date": "25.01.2027",
+      "anaYemekhane": [
+        "DOMATES ÇORBA",
+        "ETLİ KURU FASULYE",
+        "GEMİCİ KURU FASULYE*",
+        "PİRİNÇ PİLAVI",
+        "TURŞU"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "25.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• DOMATES ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "25.01.2027 Pazartesi\n\n🍽️ ANA YEMEKHANE\n• DOMATES ÇORBA\n• ETLİ KURU FASULYE\n• GEMİCİ KURU FASULYE*\n• PİRİNÇ PİLAVI\n• TURŞU\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-26": {
+      "date": "26.01.2027",
+      "anaYemekhane": [
+        "SEBZE ÇORBA",
+        "SAHAN KÖFTE",
+        "PATATES YEMEĞİ*",
+        "FESLEĞEN SOSLU MAKARNA",
+        "AYRAN"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "26.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• SAHAN KÖFTE\n• PATATES YEMEĞİ*\n• FESLEĞEN SOSLU MAKARNA\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "26.01.2027 Salı\n\n🍽️ ANA YEMEKHANE\n• SEBZE ÇORBA\n• SAHAN KÖFTE\n• PATATES YEMEĞİ*\n• FESLEĞEN SOSLU MAKARNA\n• AYRAN\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-27": {
+      "date": "27.01.2027",
+      "anaYemekhane": [
+        "KREMALI MANTAR ÇORBA",
+        "PAPAZ YAHNİ",
+        "ZY. PIRASA*",
+        "BULGUR PİLAVI",
+        "ISLAK KEK"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "27.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• PAPAZ YAHNİ\n• ZY. PIRASA*\n• BULGUR PİLAVI\n• ISLAK KEK\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "27.01.2027 Çarşamba\n\n🍽️ ANA YEMEKHANE\n• KREMALI MANTAR ÇORBA\n• PAPAZ YAHNİ\n• ZY. PIRASA*\n• BULGUR PİLAVI\n• ISLAK KEK\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-28": {
+      "date": "28.01.2027",
+      "anaYemekhane": [
+        "HAVUÇ ÇORBA",
+        "TAVUK HAŞLAMA",
+        "ZY. BAMYA*",
+        "TEREYAĞLI ERİŞTE",
+        "MEVSİM SALATA"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "28.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• TAVUK HAŞLAMA\n• ZY. BAMYA*\n• TEREYAĞLI ERİŞTE\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "28.01.2027 Perşembe\n\n🍽️ ANA YEMEKHANE\n• HAVUÇ ÇORBA\n• TAVUK HAŞLAMA\n• ZY. BAMYA*\n• TEREYAĞLI ERİŞTE\n• MEVSİM SALATA\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
+    },
+    "2027-01-29": {
+      "date": "29.01.2027",
+      "anaYemekhane": [
+        "TARHANA ÇORBA",
+        "PÜRELİ TİFTİK ET",
+        "ZY. KEREVİZ*",
+        "ŞEHRİYELİ PİRİNÇ PİLAVI",
+        "MEYVE"
+      ],
+      "akademikKulup": [],
+      "shortcutText": "29.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• PÜRELİ TİFTİK ET\n• ZY. KEREVİZ*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı.",
+      "shortcutTextSade": "29.01.2027 Cuma\n\n🍽️ ANA YEMEKHANE\n• TARHANA ÇORBA\n• PÜRELİ TİFTİK ET\n• ZY. KEREVİZ*\n• ŞEHRİYELİ PİRİNÇ PİLAVI\n• MEYVE\n\n✨ AKADEMİK KULÜP\nHenüz yayımlanmadı veya bugün kapalı."
     }
   }
 }
